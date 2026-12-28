@@ -2,7 +2,7 @@
 
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
-**Development status:** the integration foundation, strict schema-v1 validator/serializer, typed Core metadata report builder/adapter, and explicit local-only report service are implemented on open draft PRs. PR #5 exact-head CI passed both HA test matrix legs and Home Assistant validation on head `f7239778b1d8f311b8a4639fc86e2304c834e6d3` (run `52389135692`); HACS was skipped because the repository is private. PR #6's first exact-head run `52390079083` passed Home Assistant validation but both Python test legs exposed a lifecycle-test setup-order issue. The test has been corrected on head `6ab6eb35a451faa592940d87c155e329cdfa6383`; exact-head run `52390839074` is queued. General HA data collection and GitHub upload are not implemented.
+**Development status:** the integration foundation, strict schema-v1 validator/serializer, typed Core metadata report builder/adapter, and explicit local-only report service are implemented on open draft PRs. PR #5 exact-head CI passed both HA test matrix legs and Home Assistant validation on head `f7239778b1d8f311b8a4639fc86e2304c834e6d3` (run `52389135692`); HACS was skipped because the repository is private. PR #6's first exact-head run `52390079083` passed Home Assistant validation but both Python test legs exposed a lifecycle-test setup-order issue. The test has been corrected by commit `6ab6eb35a451faa592940d87c155e329cdfa6383`. Exact-head run `52391077992` is in progress on the subsequent reconciled documentation head `c2ad03729756d3474f4cae070d8988d8ece39f67`. General HA data collection and GitHub upload are not implemented.
 
 ## Scope
 
