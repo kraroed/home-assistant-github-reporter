@@ -91,3 +91,11 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add independent JSON Schema Draft 2020-12 meta-validation and format-aware contract tests using a test-only dependency.
 - [ ] Pass CI on the new schema-parity commit's exact head.
 - [ ] Implement and test the typed Core metadata report builder, still isolated from integration startup and all upload paths.
+
+
+## PR #4 JSON Schema integer semantics correction
+- [x] Diagnose run `52384057375`: one test incorrectly expected JSON Schema to reject numeric `1.0`.
+- [x] Align runtime validator with Draft 2020-12 integer semantics for numeric value 1; continue rejecting booleans and non-integral values.
+- [x] Test integral numeric version acceptance and non-integral version rejection in both schema and runtime validator.
+- [x] Clarify schema contract and testing documentation.
+- [ ] Pass CI on the correction's exact PR head.
