@@ -45,3 +45,12 @@ This is a quality-gated roadmap, not a deadline commitment. Each phase advances 
 
 ## Phase 7 — Release readiness
 **Goal:** publish only after reproducible quality and privacy gates, live installation tests, and explicit user approval.
+
+
+## Phase 3 — typed Core metadata report construction (PR #5)
+**Status:** pure schema-v1 report factory and focused tests implemented on `feature/core-metadata-report-builder`, stacked on PR #4. Exact-head CI is pending.
+
+- Factory accepts only explicit Core/integration version strings; no raw Home Assistant objects or arbitrary dictionaries.
+- Constructs the fixed v1 allowlist, fresh UUIDv4, UTC timestamp, and validates before returning.
+- No HA runtime adapter, setup wiring, collection, scheduler, GitHub write client, or upload is included.
+- Acceptance still requires exact-head Python tests and hassfest, then a separately reviewed metadata adapter and user-approved live HA validation.
