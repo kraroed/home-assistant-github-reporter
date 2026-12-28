@@ -345,3 +345,87 @@ async def test_unloaded_destination_is_rejected_before_network(hass):
 
     session.put.assert_not_called()
     session.get.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_authenticated_administrator_can_invoke_upload_service(hass, hass_admin_user):
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    response = {
+        "destination": "selected-owner/selected-repo",
+        "branch": "reports",
+        "path": "ha-reports/v1/2026/12/28/report.json",
+        "report_id": "report-id",
+        "content_sha": "blob-sha",
+        "commit_sha": "commit-sha",
+    }
+    with patch(
+        "custom_components.github_reporter.services.async_upload_report",
+        return_value=response,
+    ) as upload:
+        result = await hass.services.async_call(
+            DOMAIN,
+            SERVICE_UPLOAD_REPORT,
+            {"config_entry": entry.entry_id, "report": _report()},
+            blocking=True,
+            return_response=True,
+            context=Context(user_id=hass_admin_user.id),
+        )
+
+    assert result == response
+    upload.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_non_admin_cannot_invoke_upload_service(hass, hass_read_only_user):
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+
+    with (
+        patch(
+            "custom_components.github_reporter.services.async_upload_report",
+        ) as upload,
+        pytest.raises(Unauthorized),
+    ):
+        await hass.services.async_call(
+            DOMAIN,
+            SERVICE_UPLOAD_REPORT,
+            {"config_entry": entry.entry_id, "report": _report()},
+            blocking=True,
+            return_response=True,
+            context=Context(user_id=hass_read_only_user.id),
+        )
+
+    upload.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("data", "options"),
+    [
+        ({"owner": "../bad", "repository": "repo", "token": "token"}, {"branch": "main", "report_directory": "reports"}),
+        ({"owner": "owner", "repository": "../bad", "token": "token"}, {"branch": "main", "report_directory": "reports"}),
+        ({"owner": "owner", "repository": "repo", "token": " "}, {"branch": "main", "report_directory": "reports"}),
+        ({"owner": "owner", "repository": "repo", "token": "token"}, {"branch": "../bad", "report_directory": "reports"}),
+        ({"owner": "owner", "repository": "repo", "token": "token"}, {"branch": "main", "report_directory": "../bad"}),
+    ],
+)
+@pytest.mark.asyncio
+async def test_each_malformed_persisted_destination_field_is_rejected(hass, data, options):
+    entry = MockConfigEntry(domain=DOMAIN, data=data, options=options, title="invalid")
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    session = MagicMock()
+
+    with (
+        patch(
+            "custom_components.github_reporter.github_upload.async_get_clientsession",
+            return_value=session,
+        ),
+        pytest.raises(UploadError, match="invalid settings"),
+    ):
+        await async_upload_report(hass, entry, _report())
+
+    session.put.assert_not_called()
+    session.get.assert_not_called()
