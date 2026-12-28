@@ -36,7 +36,7 @@ The initial workflow defines:
 - Home Assistant hassfest.
 - HACS integration validation when the repository is public; the upstream HACS action explicitly refuses private repositories.
 
-The HACS job is intentionally skipped while this repository remains private; this is an upstream validator limitation, not a successful HACS validation. Each PR must be validated at its exact head SHA. Record workflow/run identifiers and individual job results in `CURRENT_STATUS.md`.
+The HACS job is intentionally skipped while this repository remains private; this is an upstream validator limitation, not a successful HACS validation. Each PR must be validated at its exact head SHA. The current foundation PR head is `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9`; run `52380728107` has passed hassfest and is still running Python tests. Record workflow/run identifiers and individual job results in `CURRENT_STATUS.md`.
 
 ## Live test evidence
 Record HA Core/OS versions, integration version/commit, destination visibility, explicitly enabled sources, exact action, upload result, and report schema version. Do not include credentials or actual private diagnostic contents in the public repository docs. Distinguish CI and mocked API tests from live Home Assistant behavior.
