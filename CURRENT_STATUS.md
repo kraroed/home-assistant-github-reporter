@@ -65,6 +65,6 @@ Current foundation is **implemented** on the feature branch. Tests and CI remain
 - Repository and PR #1: verified.
 - Feature branch and initial scaffold commit: verified.
 - Automated tests: authored, not yet run in CI.
-- CI workflow: authored; exact-head run pending.
-- HACS/hassfest: pending.
+- CI workflow: authored. Python test and hassfest jobs are active; HACS validation is conditionally skipped while the repository is private because the upstream HACS action rejects private repositories.
+- HACS: deferred until the repository is public; hassfest: exact-head run pending.
 - Live Home Assistant installation/configuration/runtime validation: not performed.
