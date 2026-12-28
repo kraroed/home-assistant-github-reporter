@@ -55,7 +55,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 ## Quality and release
 - [x] Add initial unit/config-flow tests for the integration foundation.
 - [x] Add CI workflow for Python tests, hassfest, and HACS validation.
-- [ ] Pass CI on the exact feature branch/PR head.
+- [ ] Pass Python tests and hassfest on the exact feature branch/PR head.\n- [ ] Run HACS validation after the repository becomes public; do not change repository visibility just to satisfy CI.
 - [ ] Expand privacy and GitHub API failure tests.
 - [ ] Install on user's HA OS and validate initial disabled/no-upload behavior.
 - [ ] Validate private test-repository report upload after implementation and explicit approval.
