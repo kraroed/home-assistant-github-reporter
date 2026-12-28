@@ -196,3 +196,7 @@ The report collector, Core metadata provider, Home Assistant service, GitHub wri
 - The typed pure factory and narrow runtime adapter are implemented and covered by automated tests. The adapter reads only Core version and this integration's manifest-backed version, then passes those scalar values to the fixed schema-v1 builder.
 - The adapter remains disconnected from `async_setup_entry`, startup, config-entry reads, scheduling, network access, and GitHub writes. No report upload or live HA validation has occurred.
 - Next milestone: design and review an explicitly invoked, local report-generation workflow before implementing any GitHub write path. Keep report generation and upload separate; no startup or automatic collection.
+
+
+## Documentation follow-up CI gate
+The implementation head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` passed run `52385808696` (Python tests and Home Assistant validation passed; HACS skipped because the repository is private). Subsequent documentation reconciliation commits have advanced PR #5 to `6fcb700e476029faba4ce84317b0d3f7697c4f70` and will require a fresh exact-head CI result before the current PR head is considered validated. No live HA runtime validation or upload has occurred.
