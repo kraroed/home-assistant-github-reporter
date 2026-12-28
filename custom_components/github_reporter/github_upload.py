@@ -99,6 +99,7 @@ async def _verify_existing(
         headers=headers,
         timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS),
         params={"ref": branch},
+        allow_redirects=False,
     ) as response:
         if response.status == 404:
             return None
@@ -154,6 +155,7 @@ async def async_upload_report(
             headers=headers,
             json=request_body,
             timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS),
+            allow_redirects=False,
         ) as response:
             status = response.status
             if status in (409, 422):
@@ -166,7 +168,9 @@ async def async_upload_report(
                 ambiguous = True
             else:
                 raise UploadError("GitHub rejected the report upload")
-    except (aiohttp.ClientError, asyncio.TimeoutError):
+    except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
+        # A malformed/unreadable 201 response may follow a committed write.
+        # Verify the target once instead of incorrectly reporting a safe rejection.
         ambiguous = True
 
     if status == 201 and isinstance(response_payload, dict):
