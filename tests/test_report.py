@@ -164,3 +164,30 @@ def test_exact_payload_limit_and_overflow(monkeypatch) -> None:
     monkeypatch.setattr(report_module, "MAX_PAYLOAD_BYTES", len(serialized) - 1)
     with pytest.raises(ReportValidationError):
         serialize_report(VALID_REPORT)
+
+
+def test_fractional_utc_timestamp_is_valid() -> None:
+    report = deepcopy(VALID_REPORT)
+    report["generated_at"] = "2026-12-28T20:00:00.123Z"
+    validate_report(report)
+
+
+def test_non_utc_offset_is_rejected() -> None:
+    report = deepcopy(VALID_REPORT)
+    report["generated_at"] = "2026-12-28T20:00:00.000+01:00"
+    with pytest.raises(ReportValidationError):
+        validate_report(report)
+
+
+def test_schema_artifact_is_json_and_matches_v1_contract() -> None:
+    from pathlib import Path
+
+    schema_path = Path(__file__).parents[1] / "custom_components" / "github_reporter" / "report.py"
+    assert schema_path.is_file()
+    # The normative JSON Schema is checked in alongside the runtime validator.
+    schema_file = Path(__file__).parents[1] / "docs" / "schemas" / "report-v1.schema.json"
+    schema = json.loads(schema_file.read_text(encoding="utf-8"))
+    assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+    assert schema["properties"]["schema_version"]["const"] == 1
+    assert schema["additionalProperties"] is False
+    assert schema["properties"]["report_id"]["pattern"].startswith("^[0-9a-fA-F]")
