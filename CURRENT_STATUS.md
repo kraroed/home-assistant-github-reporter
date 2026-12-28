@@ -7,7 +7,7 @@
 - Visibility: private; default branch: main.
 - Handbook PR #1: https://github.com/kraroed/home-assistant-github-reporter/pull/1 — open, draft, unmerged.
 - Implementation branch: `feature/integration-foundation`, stacked on `docs/project-handbook`.
-- Implementation PR #2 is planned after the initial scaffold and documentation are reconciled.
+- Implementation PR #2: https://github.com/kraroed/home-assistant-github-reporter/pull/2 — open, draft, unmerged; stacked on PR #1.
 - No release or live HA installation has been performed.
 
 ## Current milestone
@@ -41,7 +41,7 @@ Phase 2 — integration foundation, initial implementation in progress.
 - **Installed:** user installed an identified version/commit.
 - **Live-confirmed:** user verified behavior in their Home Assistant instance.
 
-Current foundation is **implemented** on the feature branch. Tests and CI remain pending exact-head execution. It is not installed or live-confirmed.
+Current foundation is **implemented** on `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9`. Exact-head CI run `52380728107` is in progress: hassfest passed; Python tests are running; HACS validation is skipped because the repository is private. It is not installed or live-confirmed.
 
 ## Current decisions
 - Home Assistant-only product boundary; RustGIS and unrelated projects are out of scope.
@@ -64,7 +64,7 @@ Current foundation is **implemented** on the feature branch. Tests and CI remain
 ## Validation status
 - Repository and PR #1: verified.
 - Feature branch and initial scaffold commit: verified.
-- Automated tests: authored, not yet run in CI.
-- CI workflow: authored. Python test and hassfest jobs are active; HACS validation is conditionally skipped while the repository is private because the upstream HACS action rejects private repositories.
-- HACS: deferred until the repository is public; hassfest: exact-head run pending.
+- Automated tests: 24 tests were observed passing with one failing startup-setup assertion at the prior head; the setup stub was corrected to return `True`, and the exact current head is under test.
+- CI workflow: exact-head run `52380728107`; hassfest passed, Python tests pending, HACS validation skipped while private because the upstream HACS action rejects private repositories.
+- HACS: deferred until the repository is public; hassfest: passed on current exact head.
 - Live Home Assistant installation/configuration/runtime validation: not performed.
