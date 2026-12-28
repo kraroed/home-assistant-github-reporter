@@ -1,6 +1,4 @@
-> **Latest update — 2026-12-28:** PR #7 remains open, draft, and unmerged. The upload design now records source-level context propagation and administrator-service behavior confirmed against Home Assistant Core 2026.11.0 and 2026.12.4, plus a mocked Contents API acceptance matrix and selected-destination revalidation test matrix. Wording was reconciled throughout the design: the handler requires a non-empty authenticated admin user context, but frontend-started scripts may inherit it; no direct-service-UI-only guarantee is made. Frontend-started scripts preserve the authenticated administrator context; no direct-UI-only guarantee is claimed. Latest design commit: `ead7acdeb44e7d8ae70b7ed447deb834f55624c7`. The earlier successful CI run `52392477968` validates an earlier design head only; no CI result is yet established for this latest revision. Mobile UI validation and automated context/API tests remain outstanding. No uploader or real GitHub write is authorized.
-
-> **Latest update — 2026-12-28:** PR #7 remains open, draft, and unmerged. The latest documentation revision is on the PR branch; use the live PR head as the authoritative SHA. Prior exact-head run [52392477968](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52392477968) passed the required checks on the earlier design head `7565d974938711c2eb558b486533492491ce178a`; HACS was skipped because the repository is private. No workflow run or commit status is currently visible for the current PR branch head, so that head is not yet CI-validated. The design now documents frontend selector behavior, mobile UI checks still needed, the Core admin-helper context-free-call gap, non-null admin user-context policy (a parent-ID UI-only guard was rejected after tracing frontend script context propagation), and conservative Contents API response handling. No upload implementation or real GitHub write is authorized.
+> **Latest verified update — 2026-12-28:** PR #7 remains open, draft, and unmerged at head `1a2a9ea2cb943138531bd1f1a73f2716006ad3a0`. Exact-head CI run [52394226525](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52394226525) completed successfully: Home Assistant validation and Python tests on Core 2026.11.0 and 2026.12.4 passed; HACS was skipped because the repository is private. PRs #1–#7 are open, draft, and unmerged. The PR #7 proposal remains design-only; mobile UI validation and automated authorization, destination-revalidation, and mocked Contents API tests remain outstanding. No uploader, HA runtime change, or GitHub write is authorized.
 
 # Current project status
 
@@ -15,7 +13,7 @@ Repository: https://github.com/kraroed/home-assistant-github-reporter
 Visibility: private; default branch: `main`.
 
 ## Pull request stack
-PRs #1–#6 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Preserve the stack; do not merge or release without explicit approval.
+PRs #1–#7 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Preserve the stack; do not merge or release without explicit approval.
 
 | PR | Branch | Last known head | Purpose |
 |---|---|---|---|
@@ -25,7 +23,7 @@ PRs #1–#6 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Pre
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
 | [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `f7239778b1d8f311b8a4639fc86e2304c834e6d3` | Typed metadata builder, adapter, official test harness and compatibility matrix |
 | [#6](https://github.com/kraroed/home-assistant-github-reporter/pull/6) | `feature/manual-local-report-service` | `8bfb65b39b2eab3394e315a3b10b0ad51da81e3d` | Explicit local-only report-generation service |
-| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | see live PR head | Manual GitHub upload design only |
+| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | `1a2a9ea2cb943138531bd1f1a73f2716006ad3a0` | Manual GitHub upload design only |
 
 ## Implemented
 - Explicit `github_reporter.generate_report` response service on PR #6. It is invoked manually, returns a validated JSON-native schema-v1 report, and does not upload or persist it.
@@ -43,6 +41,7 @@ The repository metadata `permissions.push` check proves account-level repository
 - PR #3 head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`, run `52382455049`: Python tests and Home Assistant validation passed.
 - PR #4 head `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`, run `52384461440`: Python tests and Home Assistant validation passed.
 - PR #5 exact head `f7239778b1d8f311b8a4639fc86e2304c834e6d3`, run `52389135692`: HA 2026.11.0 tests, HA 2026.12.4 tests, and Home Assistant validation passed; HACS was skipped because the repository is private.
+- PR #7 exact head `1a2a9ea2cb943138531bd1f1a73f2716006ad3a0`, run `52394226525`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private.
 - HACS was skipped because the repository is private; it was not passed.
 
 ## Scope and safety boundary
@@ -57,9 +56,9 @@ The repository metadata `permissions.push` check proves account-level repository
 Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newer**. The second tested Core version is **2026.12.4**. PR #5 exact-head CI passed both version-matched official `pytest-homeassistant` legs. PR #6's corrected implementation exact-head run `52391237345` passed; later docs-only commits are not covered by that run. Python setup uses selector `3.14`; setup-python selects an available patch satisfying the Core minimum. Each test leg explicitly installs the `habluetooth` version pinned by that Core release's Bluetooth manifest: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4.
 
 ## Next work
-1. Validate PR #6's corrected lifecycle test and reconciled documentation on exact head `c2ad03729756d3474f4cae070d8988d8ece39f67`, run `52391077992`: both HA Python matrix legs and Home Assistant validation must pass.
-2. If any checks fail, inspect logs, correct the issue, and reconcile documentation/PR description before a new exact-head run.
-3. Keep the service local-only. Design GitHub upload as a separate milestone with a separate explicit approval gate.
+1. Continue the PR #7 design review without implementing upload: validate the destination selector labels and JSON-object editor/paste behavior in the user's mobile Home Assistant UI when available.
+2. After design approval, implement the documented authorization/context, selected-config-entry validation, and mocked Contents API tests; obtain exact-head CI before considering implementation complete.
+3. Obtain separate explicit approval before implementing a live uploader or performing any GitHub write.
 4. Live HA installation/invocation remains a separate user-approved validation gate.
 
 ## Open decisions beyond the next slice
@@ -73,5 +72,5 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 ## Manual GitHub upload design phase
 - Draft PR #7 adds `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md` only; it does not implement an uploader or authorize a write. Latest source review confirms Core config-entry selector availability and documents admin-helper context-free semantics. The current exact-head CI is tracked in PR #7; HACS is skipped because the repository is private.
 - Proposed workflow keeps `generate_report` local-only and introduces a distinct `upload_report` action that accepts and revalidates a supplied schema-v1 report.
-- Core source review confirms the config-entry selector exists in both supported Core tags; design now proposes a JSON-native object input and records the admin-helper context-free-call behavior. Frontend selector presentation, UI input ergonomics, automation-context policy, and mocked Contents API failure behavior remain to be checked before implementation.
+- Core source review confirms the config-entry selector exists in both supported Core tags; design now proposes a JSON-native object input and records the admin-helper context-free-call behavior. Mobile selector/editor usability still needs a real UI check; automated authorization/context, destination-revalidation, and mocked Contents API tests remain required before implementation. PR #7 exact-head CI run `52394226525` passed the current documentation head.
 - PR #7 is stacked on PR #6. Keep PRs #1–#7 open, draft, and unmerged.
