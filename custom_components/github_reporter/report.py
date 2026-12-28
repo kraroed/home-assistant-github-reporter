@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime
-from typing import Any
+from typing import Any, TypedDict
 from uuid import UUID
 
 SCHEMA_ID = "urn:github:kraroed:home-assistant-github-reporter:report:1"
@@ -36,6 +36,36 @@ _VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}$")
 _TIMESTAMP_RE = re.compile(
     r"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
 )
+
+
+
+
+class CoverageRecord(TypedDict):
+    """Allowlisted source coverage record."""
+
+    source_id: str
+    status: str
+
+
+class OmissionRecord(TypedDict):
+    """Allowlisted omission counter."""
+
+    source_id: str
+    reason: str
+    count: int
+
+
+class ReportV1(TypedDict):
+    """Static type contract for the closed schema v1 document."""
+
+    schema_id: str
+    schema_version: int
+    report_id: str
+    generated_at: str
+    home_assistant: dict[str, str]
+    reporter: dict[str, str]
+    source_coverage: list[CoverageRecord]
+    omissions: list[OmissionRecord]
 
 
 class ReportValidationError(ValueError):
