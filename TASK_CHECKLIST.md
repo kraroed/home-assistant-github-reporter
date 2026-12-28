@@ -157,3 +157,15 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 
 ## Documentation update CI gate
 - [ ] Pass Python tests and Home Assistant validation on the new documentation/design head; the successful run `52386272374` tested the prior head `6c5481e4748d81c68aff887ebf827a0f77e86a42` only.
+
+
+## Official HA test harness migration — 2026-12-28
+- [x] Replace legacy `pytest-homeassistant-custom-component` dependency with version-selected official `pytest-homeassistant` in CI.
+- [x] Change `MockConfigEntry` import to `pytest_homeassistant.common`.
+- [x] Remove obsolete custom Bluetooth fixture override.
+- [x] Remove redundant `enable_custom_integrations` fixture parameters from config-flow tests.
+- [x] Add minimum HA 2026.8.0 and current HA 2026.12.4 matrix on Python 3.14.2.
+- [ ] Pass both version-matched Python test matrix legs at exact PR #5 head.
+- [ ] Fix any version-specific incompatibilities and rerun exact-head CI.
+- [ ] Reconcile status, README, architecture, testing, and PR description after the matrix result.
+- [ ] Only then implement the local report-generation action in a separate draft PR.
