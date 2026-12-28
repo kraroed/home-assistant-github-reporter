@@ -1,5 +1,7 @@
 # Manual local report generation
 
+> **Superseding status — 2026-12-28:** The local-only report-generation service is implemented on draft PR #6 and exact-head CI passed in run `52391237345` on head `7b7179926204229faef159b19e79122967228c1f`: HA 2026.11.0 tests, HA 2026.12.4 tests, and Home Assistant validation passed. HACS was skipped because the repository is private. Older pending/queued CI references later in this document are historical. This does not claim live installation or invocation in the user's HA instance; that still requires explicit approval. GitHub upload remains a separate future design.
+
 **Status:** the local-only service is implemented in draft PR #6; exact-head CI and review are pending. This document records its normative contract. It does not authorize a live Home Assistant installation, a report upload, or an automatic collection path.
 
 ## Goal
