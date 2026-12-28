@@ -82,15 +82,14 @@ Current Home Assistant developer guidance documents response-capable actions thr
 
 **Proposed minimum supported runtime:** Home Assistant Core 2026.11.0 and Python 3.14.2 or newer. The upstream Core tag `2026.11.0` was inspected directly: it contains `homeassistant.core.SupportsResponse.ONLY` and `homeassistant.helpers.service.async_register_admin_service`; its `pyproject.toml` declares `requires-python = ">=3.14.2"`.
 
-The test suite is being migrated to Home Assistant's official version-matched `pytest-homeassistant` package. CI will test package/HA versions 2026.11.0 (minimum) and 2026.12.4 (current release as of 2026-12-28), both on Python 3.14, allowing setup-python to select an available patch release that meets the HA minimum of 3.14.2. An initial run exposed that setup-python cannot resolve the literal patch selector `3.14.2` on the current Ubuntu 26.04 runner image; CI now uses the `3.14` selector. The corrected matrix is pending exact-head CI; do not claim compatibility until both legs pass.
+The test suite has migrated to Home Assistant's official version-matched `pytest-homeassistant` package. Exact-head run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both Core/package versions 2026.11.0 (minimum) and 2026.12.4 (current as of 2026-12-28), plus Home Assistant validation. CI uses Python selector `3.14`, allowing setup-python to select an available patch release satisfying Core's >=3.14.2 requirement. It explicitly pins `habluetooth` to the corresponding Core Bluetooth manifest version (7.1.2 and 7.2.1). HACS was skipped because the repository is private.
 
 The official package migration replaces `pytest-homeassistant-custom-component`, changes imports to `pytest_homeassistant`, and removes the obsolete Bluetooth fixture override. The `hass` fixture enables custom integrations by default, so redundant `enable_custom_integrations` fixture parameters are removed.
 
 ### Remaining implementation gates
-1. Pass the minimum/current HA test matrix and resolve any compatibility failures.
-2. Verify the service-response behavior and lifecycle through automated tests on both matrix versions.
-3. Implement service registration and lifecycle in a separate draft PR, with focused unit and lifecycle tests.
-4. Keep live installation and invocation in the user's HA instance behind a separate explicit approval gate.
+1. Verify the service-response behavior and lifecycle API contract against Core 2026.11.0 and 2026.12.4 source.
+2. Implement service registration and lifecycle in a separate draft PR, with focused unit and lifecycle tests on both matrix versions.
+3. Keep live installation and invocation in the user's HA instance behind a separate explicit approval gate.
 
 The service should be registered once while at least one config entry is loaded and removed when the final active config entry unloads. Additional entries must not register duplicate handlers. Registration must not call the metadata adapter or generate a report. The handler delegates to the existing metadata adapter, factory, validator, and serializer; it must not duplicate schema construction.
 
