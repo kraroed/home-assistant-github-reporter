@@ -11,7 +11,7 @@
 - Handbook branch: `docs/project-handbook`.
 - Handbook PR: [#1 — Establish Home Assistant GitHub Reporter project handbook](https://github.com/kraroed/home-assistant-github-reporter/pull/1), open, draft, unmerged.
 - The PR head advances with documentation reconciliation commits; the live PR page is the source of truth for its current SHA.
-- PR #1 contains 11 added files and 575 additions: living handbook, architecture/security/data-source/testing docs, and MIT license.
+- PR #1 contains the living handbook, architecture decisions, architecture/security/data-source/testing docs, and MIT license; use the live PR page for exact file and commit totals.
 - No integration implementation, config flow, GitHub API client, report collector, scheduler, automated tests, CI workflow, HACS validation, release, or live HA installation has been established yet.
 
 ## Current milestone
