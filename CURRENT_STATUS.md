@@ -1,8 +1,8 @@
-> **Current update — 2026-12-28:** PR #7's uploader implementation head `5866c6d36f314c10c4ef19e9d1b32e392c0848e4` passed exact-head run [52402635771](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52402635771): Home Assistant validation and Python tests on Core 2026.11.0 and 2026.12.4 passed; HACS was skipped because the repository is private. Follow-up documentation commits will be revalidated at their exact head. PRs #1–#7 remain open, draft, and unmerged. No live HA change or real GitHub report write has occurred.
+> **Current update — 2026-12-28:** Documentation-inclusive PR #7 head `e4677b38b860294365ab2b96f84679c3f11f7884` passed exact-head run [52402924667](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52402924667): HA validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private. A subsequent transport hardening change and malformed-response regression test are now on the branch; their new exact-head CI is pending. PRs #1–#7 remain open, draft, and unmerged. No live HA change or real GitHub report write has occurred.
 
 # Current project status
 
-> **Superseding update — 2026-12-28:** PR #6 head `7b7179926204229faef159b19e79122967228c1f` passed exact-head run `52391237345`. Home Assistant validation, HA 2026.11.0 tests, and HA 2026.12.4 tests all passed. HACS was skipped because the repository is private. PR #6 remains open, draft, and unmerged. Older pending/in-progress run references below are historical and superseded by this result. Live HA installation/invocation remains unvalidated and requires separate approval. Next work: a separate design-only milestone for explicit manual GitHub upload; no upload implementation or operation is authorized by this status.
+
 
 **Last reconciled:** 2026-12-28. Verify live GitHub before relying on this snapshot.
 
@@ -57,10 +57,9 @@ The repository metadata `permissions.push` check proves account-level repository
 Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newer**. The second tested Core version is **2026.12.4**. PR #5 exact-head CI passed both version-matched official `pytest-homeassistant` legs. PR #6's corrected implementation exact-head run `52391237345` passed; later docs-only commits are not covered by that run. Python setup uses selector `3.14`; setup-python selects an available patch satisfying the Core minimum. Each test leg explicitly installs the `habluetooth` version pinned by that Core release's Bluetooth manifest: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4.
 
 ## Next work
-1. Run exact-head CI for the PR #7 uploader implementation; inspect and correct failures, then reconcile docs and rerun.
-2. Extend automated tests for authenticated administrator success, non-admin rejection, and malformed persisted destination fields.
-3. After CI passes, validate destination labels and JSON-object paste behavior in the user's mobile Home Assistant service editor.
-4. Obtain separate explicit approval before any live HA installation/invocation or real GitHub report write.
+1. Complete exact-head CI for the latest transport hardening and malformed-201 regression test; correct any failures and reconcile status.
+2. After CI passes, validate destination labels and JSON-object paste behavior in the user's mobile Home Assistant service editor.
+3. Keep live HA installation/invocation and real GitHub report writes behind separate explicit approval.
 
 ## Open decisions beyond the next slice
 - GitHub Contents write behavior, conflict/rate-limit policy, and upload verification.
@@ -71,9 +70,9 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 
 
 ## Manual GitHub upload design phase
-- Draft PR #7 adds `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md` only; it does not implement an uploader or authorize a write. Latest source review confirms Core config-entry selector availability and documents admin-helper context-free semantics. The current exact-head CI is tracked in PR #7; HACS is skipped because the repository is private.
+- Historical design phase: PR #7 initially added `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md`; it has since been approved and implemented as a separate manual uploader. The design document is retained as decision history. Latest source review confirms Core config-entry selector availability and documents admin-helper context-free semantics. The current exact-head CI is tracked in PR #7; HACS is skipped because the repository is private.
 - Proposed workflow keeps `generate_report` local-only and introduces a distinct `upload_report` action that accepts and revalidates a supplied schema-v1 report.
-- Core source review confirms the config-entry selector exists in both supported Core tags; design now proposes a JSON-native object input and records the admin-helper context-free-call behavior. Mobile selector/editor usability still needs a real UI check; automated authorization/context, destination-revalidation, and mocked Contents API tests remain required before implementation. PR #7 exact-head CI run `52394226525` passed the current documentation head.
+- The implemented config-entry selector and JSON-native object input passed Home Assistant validation and mocked service tests. Actual mobile selector/editor usability remains unvalidated; see the implementation section below.
 - PR #7 is stacked on PR #6. Keep PRs #1–#7 open, draft, and unmerged.
 
 
@@ -95,5 +94,9 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 - [x] Add mocked tests for create-only success, idempotency, byte conflict, unexpected 200, timeout, server error, missing file, invalid report/destination, unloaded destination, and missing user context.
 - [x] Extend tests for authenticated administrator success, non-admin rejection, and malformed owner/repository/token/branch/report-directory settings.
 - [x] Pass exact-head CI for uploader implementation head `5866c6d36f314c10c4ef19e9d1b32e392c0848e4`, run `52402635771`: both HA Core test legs and Home Assistant validation passed; HACS was skipped because the repository is private.
+- [x] Pass documentation-inclusive exact-head CI on `e4677b38b860294365ab2b96f84679c3f11f7884`, run `52402924667`: both HA Core test legs and Home Assistant validation passed; HACS was skipped because the repository is private.
+- [x] Harden ambiguous create response handling: malformed 201 JSON now triggers one verification GET; disable redirects for PUT and verification GET.
+- [x] Add a regression test for malformed 201 JSON and verify redirects are disabled.
+- [ ] Pass exact-head CI for the latest transport-hardening code and regression test.
 - [ ] Validate the service selectors and report paste workflow in the user's mobile HA frontend.
 - [ ] Obtain separate explicit approval before any live report upload. No upload has occurred.
