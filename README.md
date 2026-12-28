@@ -2,7 +2,7 @@
 
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
-**Development status:** the integration foundation, strict schema-v1 validator/serializer, and isolated typed Core metadata report builder/adapter are implemented on open draft PRs. Python tests and Home Assistant validation passed on the implementation head; documentation follow-up commits are awaiting their own exact-head CI. General collection, a report-generation service, and upload are not implemented.
+**Development status:** the integration foundation, strict schema-v1 validator/serializer, and isolated typed Core metadata report builder/adapter are implemented on open draft PRs. Python tests and Home Assistant validation passed on the latest PR #5 head in CI run `52386272374`; HACS was skipped because the repository is private. General collection, a report-generation service, and upload are not implemented.
 
 ## Scope
 
@@ -31,12 +31,17 @@ Create a fine-grained personal access token restricted to the one private destin
 
 The initial config flow only reads repository metadata to verify private visibility and push access. It does not create a test file or upload a report.
 
+## Next milestone
+
+An explicit local-only report-generation service is designed in [docs/MANUAL_REPORT_GENERATION.md](docs/MANUAL_REPORT_GENERATION.md), but is not implemented. It would return one minimal Core-metadata report only when explicitly invoked; no file persistence, startup collection, scheduling, or GitHub upload is part of that milestone.
+
 ## Documentation
 
 - Project scope: PROJECT_SCOPE.md
 - Architecture: docs/ARCHITECTURE.md
 - Report schema: docs/REPORT_SCHEMA.md
 - Architecture decisions: docs/DECISIONS.md
+- Manual local report generation design: docs/MANUAL_REPORT_GENERATION.md
 - Security and privacy: docs/SECURITY_AND_PRIVACY.md
 - Data sources: docs/DATA_SOURCES.md
 - Testing: docs/TESTING.md
@@ -44,4 +49,4 @@ The initial config flow only reads repository metadata to verify private visibil
 
 ## Safety
 
-Reporting is not implemented. Setup only validates the selected repository. No report is sent on setup, startup, restart, or options changes. No Home Assistant configuration or devices are modified.
+Report generation and upload are not yet implemented as user-facing actions. The isolated metadata builder is not invoked during setup or startup. The proposed manual generation service is design-only; it would not upload or persist reports. No Home Assistant configuration or devices are modified.
