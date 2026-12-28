@@ -93,7 +93,7 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 - [x] Add one create-only Contents API PUT with no `sha`, fixed API host, shared HA aiohttp session, and bounded timeout.
 - [x] Add at most one verification GET for ambiguous outcomes; compare exact bytes; never retry PUT automatically.
 - [x] Add mocked tests for create-only success, idempotency, byte conflict, unexpected 200, timeout, server error, missing file, invalid report/destination, unloaded destination, and missing user context.
-- [ ] Extend tests for authenticated administrator success, non-admin rejection, and each malformed stored destination field.
+- [x] Extend tests for authenticated administrator success, non-admin rejection, and malformed owner/repository/token/branch/report-directory settings.
 - [ ] Pass exact-head CI for the implementation revision on HA Core 2026.11.0 and 2026.12.4 plus Home Assistant validation; HACS remains skipped while private.
 - [ ] Validate the service selectors and report paste workflow in the user's mobile HA frontend.
 - [ ] Obtain separate explicit approval before any live report upload. No upload has occurred.
