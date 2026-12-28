@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from unittest.mock import AsyncMock, patch
+from uuid import uuid4
 
 import pytest
 import voluptuous as vol
@@ -21,6 +22,7 @@ def _entry() -> MockConfigEntry:
         domain=DOMAIN,
         data={"owner": "private-owner", "repository": "private-repo", "token": "secret"},
         title="private-owner/private-repo",
+        entry_id=str(uuid4()),
     )
 
 
