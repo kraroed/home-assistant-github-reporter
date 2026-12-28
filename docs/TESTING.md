@@ -2,14 +2,17 @@
 
 ## Current automated coverage
 
-The initial test suite is under `tests/`:
+The initial test suite is under `tests/` and currently contains 24 tests:
 - GitHub repository validation success, invalid token, public destination rejection, missing push permission, and unsafe repository path.
 - Git branch and report-directory validation.
 - Config flow calls the validator before creating a config entry.
+- Config flow rejects an empty token without a network request.
 - Options flow stores non-secret destination preferences.
 - Integration setup does not invoke GitHub validation or contact GitHub.
 
-These tests are authored but must not be described as passed until the exact commit runs in CI.
+Code commit `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` passed all 24 tests in CI run `52380728107`; hassfest passed in the same run. HACS validation was skipped because the repository is private.
+
+The CI test environment uses Python 3.14.11. `pytest-homeassistant-custom-component` resolved Home Assistant 2026.10.4 for that run, so the user's Home Assistant 2026.12.0 runtime is not yet validated. `tests/conftest.py` overrides the plugin's unrelated Bluetooth autouse fixture because the installed plugin expects a removed `habluetooth.util.recover_adapter` attribute; this integration has no Bluetooth dependency.
 
 ## Test layers
 1. **Pure unit tests:** schema validation, normalization, deterministic serialization, redaction, limits, path validation, content hashing, duplicate detection, retry policy.
@@ -36,7 +39,7 @@ The initial workflow defines:
 - Home Assistant hassfest.
 - HACS integration validation when the repository is public; the upstream HACS action explicitly refuses private repositories.
 
-The HACS job is intentionally skipped while this repository remains private; this is an upstream validator limitation, not a successful HACS validation. Each PR must be validated at its exact head SHA. The current foundation PR head is `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9`; run `52380728107` has passed hassfest and is still running Python tests. Record workflow/run identifiers and individual job results in `CURRENT_STATUS.md`.
+The HACS job is intentionally skipped while this repository remains private; this is an upstream validator limitation, not a successful HACS validation. Each PR must be validated at its exact head SHA. Code commit `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` passed 24 Python tests and hassfest in run `52380728107`. Record workflow/run identifiers and individual job results in `CURRENT_STATUS.md`.
 
 ## Live test evidence
 Record HA Core/OS versions, integration version/commit, destination visibility, explicitly enabled sources, exact action, upload result, and report schema version. Do not include credentials or actual private diagnostic contents in the public repository docs. Distinguish CI and mocked API tests from live Home Assistant behavior.
