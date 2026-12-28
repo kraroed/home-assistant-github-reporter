@@ -178,11 +178,15 @@ async def test_service_does_not_read_config_entries_or_destination_data(hass) ->
 @pytest.mark.asyncio
 async def test_service_stays_registered_until_last_entry_unloads(hass) -> None:
     first = _entry()
-    second = _entry()
     first.add_to_hass(hass)
-    second.add_to_hass(hass)
 
+    # Setting up the first entry initializes the integration domain and can
+    # also load entries that were already added to Home Assistant. Add the
+    # second entry only after the first setup to exercise the later-entry path.
     assert await hass.config_entries.async_setup(first.entry_id)
+
+    second = _entry()
+    second.add_to_hass(hass)
     assert await hass.config_entries.async_setup(second.entry_id)
     assert hass.services.has_service(DOMAIN, SERVICE_GENERATE_REPORT)
 
