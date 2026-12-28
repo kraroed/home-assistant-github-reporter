@@ -223,3 +223,17 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Confirm existing config-entry data/options and safe report-directory validation can be reused without config-flow changes.
 - [ ] Review and approve the upload design before implementation.
 - [ ] Obtain separate explicit approval before implementing upload or performing any live upload.
+
+
+## Manual GitHub upload design review — 2026-12-28 follow-up
+- [x] Pass PR #7 exact-head required CI run `52392477968` on earlier design head `7565d974938711c2eb558b486533492491ce178a`: HA validation and both Python matrix legs passed; HACS skipped because private.
+- [x] Verify official Home Assistant frontend documentation for the config-entry selector and its integration filter.
+- [x] Verify official object-selector behavior: without `fields`, it is a syntax-highlighted YAML editor; retain strict runtime report validation.
+- [x] Inspect Core `Context` and admin-service wrapper semantics; document that missing `user_id` is not rejected by the helper and that `parent_id` is only a provisional direct-call discriminator.
+- [x] Review official Contents API status codes and correct the design so it does not assume a single duplicate-path response or treat every 422 as an existing file.
+- [x] Update design document and PR description with the findings and exact CI boundary.
+- [ ] Obtain exact-head CI for latest PR #7 documentation head `0b8984f3a0d27e104ac4477c844c53d14417cc11`; no run/status is currently visible for this commit.
+- [ ] Verify multi-destination labels and paste/edit of a complete schema-v1 JSON object in the user's actual mobile HA service UI.
+- [ ] Add automated service-context tests across Core 2026.11.0 and 2026.12.4 before choosing a `parent_id` guard.
+- [ ] Add mocked Contents API response/timeout tests before implementation.
+- [ ] Review and approve the upload design before any uploader implementation; obtain separate approval before a real upload.
