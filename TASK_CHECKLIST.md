@@ -232,7 +232,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Inspect Core `Context` and admin-service wrapper semantics; document that missing `user_id` is not rejected by the helper and that `parent_id` is only a provisional direct-call discriminator.
 - [x] Review official Contents API status codes and correct the design so it does not assume a single duplicate-path response or treat every 422 as an existing file.
 - [x] Update design document and PR description with the findings and exact CI boundary.
-- [ ] Obtain exact-head CI for latest PR #7 documentation head `0b8984f3a0d27e104ac4477c844c53d14417cc11`; no run/status is currently visible for this commit.
+- [ ] Obtain exact-head CI for the current PR #7 branch head; no run/status is currently visible for the latest documentation revision.
 - [ ] Verify multi-destination labels and paste/edit of a complete schema-v1 JSON object in the user's actual mobile HA service UI.
 - [ ] Add automated service-context tests across Core 2026.11.0 and 2026.12.4 before choosing a `parent_id` guard.
 - [ ] Add mocked Contents API response/timeout tests before implementation.
