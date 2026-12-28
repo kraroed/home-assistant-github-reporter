@@ -6,6 +6,7 @@ import json
 from copy import deepcopy
 
 import pytest
+from jsonschema import Draft202012Validator, FormatChecker
 
 from custom_components.github_reporter.report import (
     MAX_PAYLOAD_BYTES,
@@ -77,6 +78,7 @@ def test_unknown_fields_are_rejected_at_every_level(mutate) -> None:
     [
         ("schema_version", True),
         ("schema_version", 2),
+        ("schema_version", 1.0),
         ("schema_id", "other"),
         ("report_id", "not-a-uuid"),
         ("report_id", "8d3f8c2e-1e44-4f9b-0f3c-8d9c2f5a6b71"),
@@ -191,3 +193,35 @@ def test_schema_artifact_is_json_and_matches_v1_contract() -> None:
     assert schema["properties"]["schema_version"]["const"] == 1
     assert schema["additionalProperties"] is False
     assert schema["properties"]["report_id"]["pattern"].startswith("^[0-9a-fA-F]")
+
+def test_timestamp_longer_than_schema_maximum_is_rejected() -> None:
+    report = deepcopy(VALID_REPORT)
+    report["generated_at"] = "2026-12-28T20:00:00." + ("1" * 21) + "Z"
+    with pytest.raises(ReportValidationError):
+        validate_report(report)
+
+
+def test_json_schema_is_valid_and_accepts_the_runtime_contract() -> None:
+    from pathlib import Path
+
+    schema_file = Path(__file__).parents[1] / "docs" / "schemas" / "report-v1.schema.json"
+    schema = json.loads(schema_file.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    validator.validate(VALID_REPORT)
+
+    float_version = deepcopy(VALID_REPORT)
+    float_version["schema_version"] = 1.0
+    assert list(validator.iter_errors(float_version))
+
+
+def test_schema_rejects_overlong_timestamp() -> None:
+    from pathlib import Path
+
+    schema_file = Path(__file__).parents[1] / "docs" / "schemas" / "report-v1.schema.json"
+    schema = json.loads(schema_file.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    report = deepcopy(VALID_REPORT)
+    report["generated_at"] = "2026-12-28T20:00:00." + ("1" * 21) + "Z"
+    assert list(validator.iter_errors(report))
+
