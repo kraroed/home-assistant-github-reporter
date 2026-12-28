@@ -276,3 +276,13 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Verify multi-destination selector labels and JSON-object editor/paste behavior in the actual mobile Home Assistant UI.
 - [ ] After design approval, implement and test authenticated-context enforcement, selected config-entry validation, and the mocked Contents API response/timeout matrix on both supported Core versions.
 - [ ] Obtain separate explicit approval before uploader implementation or any live GitHub write.
+
+
+## PR #7 design clarification and exact-head CI closure — 2026-12-28
+- [x] Complete exact-head CI run `52400504388` on `7158db5b67254fd4252f59fa905f0c2069366242`: HA validation and both supported Core Python test legs passed; HACS skipped because the repository is private.
+- [x] Resolve initial success-response scope: omit browser URL; return only destination, branch, path, report ID, content SHA, and commit SHA when available.
+- [x] Clarify that the 256 KiB bound is applied to canonical UTF-8 serialization of the parsed JSON-native service object before network access; do not claim raw input rejection before Home Assistant parsing.
+- [ ] Verify destination selector labels and JSON-object editor/paste behavior in the actual mobile Home Assistant UI.
+- [ ] Review and approve design before uploader implementation.
+- [ ] After design approval, implement authorization/context, destination revalidation, and mocked Contents API tests across both supported Core versions.
+- [ ] Obtain separate explicit approval before any real GitHub write.
