@@ -67,7 +67,7 @@ The destination selector avoids ambiguity when multiple repository config entrie
 
 - Reject a missing or non-dictionary report input before any network access.
 - Validate the complete JSON-native object using the existing schema-v1 runtime validator; its exact-key checks reject extra fields and its bounded list/string/count checks constrain the accepted structure.
-- Re-serialize using the existing deterministic UTF-8 serializer before any network access; the final encoded bytes must remain within the existing 256 KiB limit.
+- Re-serialize using the existing deterministic UTF-8 serializer before any network access; the final encoded bytes must remain within the existing 256 KiB limit. The service receives an already-parsed JSON-native object, so the integration cannot claim to reject the original request body before Home Assistant parses it. Enforce the canonical serialized-byte ceiling before opening any network request.
 - Do not accept a serialized string, YAML, or arbitrary object type in this first version. Reject unknown keys, invalid UUID/timestamp/version values, unknown source/status/reason values, and invalid omission counts.
 - Upload exactly the canonical serialized bytes. Never upload a caller-provided serialized representation.
 - Accept only a JSON-native `dict` as the report value; the existing exact-key validator defines the complete allowed shape. Do not coerce arbitrary Python objects or Home Assistant objects into JSON.
@@ -157,7 +157,7 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 
 ### Pure unit tests
 - Strict JSON parsing, duplicate-key rejection, schema-v1 allowlist, UUID/timestamp validation, and 256 KiB canonical byte cap.
-- Oversized input rejected before parse/network.
+- Canonical serialized payload exceeding 256 KiB is rejected before network access (the service input has already been parsed by Home Assistant).
 - Path generation from validated UTC timestamp and UUID.
 - Path traversal and branch/path confusion rejection.
 - Exact success-response allowlist; no report body or credential leakage.
@@ -191,7 +191,7 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 2. Require a non-null admin user context. The admin helper alone permits context-free calls. Do not treat `parent_id` as a reliable direct-UI discriminator: Home Assistant's frontend can start a script with an admin user context, and the script runner propagates that same context to its service actions. The supported contract should be admin-authorized, user-originated invocation, not direct-service-UI-only. Triggered/context-free automation calls must be tested and rejected when they lack an authenticated user context.
 3. Use a JSON-native object input with Home Assistant's object selector. Without `fields`, the documented selector is a YAML editor with syntax highlighting and accepts arbitrary YAML values; JSON-formatted report text is valid YAML input. Validate the pasted value as a dictionary and run the strict schema-v1 validator/serializer. A phone UI paste/edit check is still required. Do not use a serialized JSON string selector as the default contract.
 4. Confirm the GitHub Contents API's exact existing-path and ambiguous-timeout response behavior with mocked fixtures based on current official documentation.
-5. Decide whether the first upload result should include a browser URL or only the repository/path/commit identifiers.
+5. Resolved: omit a browser URL from the first upload result; return only the fixed metadata allowlist (destination, branch, path, report ID, content SHA, and commit SHA when available).
 6. Reuse the existing report-directory default (`home-assistant-reports`) and existing options; no config-flow change is expected.
 
 ## References
@@ -335,3 +335,10 @@ Required mocked/config-entry tests:
 8. Two entries targeting the same repository: config flow's existing unique ID prevents duplicate setup; runtime must still use the selected entry rather than infer a destination from repository text.
 
 These checks complement, rather than replace, the report schema validator and administrator authorization. No config flow, runtime, or live Home Assistant changes were made.
+
+## 19. Upload response and input-size contract clarification (2026-12-28)
+
+- Resolve the optional browser-URL question: the first upload response will not include a browser URL. The selected destination label, branch, repository-relative path, report ID, content SHA, and commit SHA when available are sufficient. This avoids introducing URL construction/encoding behavior and keeps the response allowlist small. A browser URL can be reconsidered only if a later user workflow demonstrates a need.
+- Clarify the size boundary for the JSON-native object service input. Home Assistant has already parsed the service payload before the integration handler receives the dictionary, so the integration cannot truthfully promise to reject the raw request body before parsing. It must validate the parsed dictionary, deterministically serialize it, enforce the 262,144-byte UTF-8 ceiling, and complete all of those steps before any network request.
+- The 256 KiB limit is therefore a canonical outbound-payload/network boundary, not a claim about Home Assistant's pre-parse request-body handling. Tests must assert that oversized canonical serialized payloads cause zero HTTP requests.
+- These are design/documentation clarifications only; no service implementation, HA runtime change, or GitHub request was made.
