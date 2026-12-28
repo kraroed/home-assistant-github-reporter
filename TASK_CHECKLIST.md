@@ -48,7 +48,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 
 ## Home Assistant data providers
 - [x] Specify Core metadata as the sole initial report source.
-- [ ] Implement Core version metadata provider.
+- [x] Implement isolated Core/integration version metadata adapter; no broader Core data collection.
 - [ ] Config-entry/integration setup summaries (separate privacy review first).
 - [ ] Entity availability aggregates and explicit allowlisted metadata.
 - [ ] Automation/script status summaries.
@@ -79,7 +79,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add tests confirming the checked-in JSON Schema artifact is parseable and has closed-object/version constraints.
 - [ ] Pass Python tests and Home Assistant validation on PR #4's latest exact head.
 - [x] Reconcile implementation and tests with the JSON Schema using independent Draft 2020-12 conformance and format checks (corrective exact-head CI pending).
-- [ ] Implement a typed Core metadata provider and report construction factory; keep it separate from integration startup.
+- [x] Implement typed Core metadata report factory and narrow HA metadata adapter; keep both separate from integration startup.
 - [ ] Wire no automatic collection or upload; manual generation/upload remains a later milestone.
 
 
@@ -116,8 +116,8 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Normalize timezone-aware timestamps to UTC; reject naive timestamps.
 - [x] Generate a fresh UUIDv4 by default and permit deterministic injection only for tests.
 - [x] Add builder tests for exact output, timestamp handling, UUID handling, invalid versions, and fresh identifiers.
-- [ ] Pass Python tests and Home Assistant validation on PR #5's exact head.
-- [ ] Implement a narrowly scoped HA runtime metadata adapter using verified supported version APIs; keep it disconnected from setup and upload until separately reviewed.
+- [x] Pass Python tests and Home Assistant validation on PR #5 exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` in run `52385808696`.
+- [x] Implement and unit-test the narrow HA runtime metadata adapter using Core `__version__` and loader-backed `Integration.version`; keep it disconnected from setup and upload.
 - [ ] Perform a real HA installation/runtime test only after user approval; no upload without separate explicit approval.
 
 
@@ -128,5 +128,15 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Test successful version sourcing and allowlisted output.
 - [x] Test missing manifest version rejection and loader failure propagation.
 - [x] Keep adapter disconnected from `async_setup_entry`, collection scheduling, GitHub transport, and uploads.
-- [ ] Pass Python tests and Home Assistant validation on PR #5's latest exact head.
+- [x] Pass Python tests and Home Assistant validation on PR #5 latest exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` in run `52385808696`.
 - [ ] Perform live HA runtime verification only after user approval; do not upload data.
+
+
+## PR #5 exact-head CI closure — 2026-12-28
+- [x] Python tests passed on exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06`, run `52385808696`, job `162037589443`.
+- [x] Home Assistant validation passed on the same exact head, job `162037589949`.
+- [x] Record HACS validation as skipped because the repository is private; do not describe it as passed (job `162037592007`).
+- [x] Reconcile current status, architecture, roadmap, testing guide, and README with the implemented adapter and exact-head result.
+- [ ] Review/design an explicit local report-generation action with no startup or scheduled collection.
+- [ ] Only after that design is reviewed, design a separate manual GitHub upload action and its least-privilege, privacy, idempotency, and failure tests.
+- [ ] Live HA runtime verification and any report upload remain separate user-approved gates.
