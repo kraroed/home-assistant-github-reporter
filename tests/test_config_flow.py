@@ -88,3 +88,24 @@ async def test_setup_entry_does_not_contact_github(hass, enable_custom_integrati
     ) as validate:
         assert await hass.config_entries.async_setup(entry.entry_id)
         validate.assert_not_awaited()
+
+@pytest.mark.asyncio
+async def test_config_flow_rejects_empty_token_without_request(hass) -> None:
+    with patch(
+        "custom_components.github_reporter.config_flow.async_validate_repository"
+    ) as validate:
+        result = await hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": SOURCE_USER}
+        )
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"],
+            user_input={
+                CONF_OWNER: "sample-owner",
+                CONF_REPOSITORY: "private-reports",
+                CONF_TOKEN: "",
+            },
+        )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"]["base"] == "invalid_token"
+    validate.assert_not_awaited()
