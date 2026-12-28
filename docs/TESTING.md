@@ -88,12 +88,12 @@ Current test coverage includes:
 - Valid minimal report and every allowed coverage status.
 - Every omission reason.
 - Unknown fields at root and nested levels.
-- Unsupported schema identity/version, malformed/non-v4 UUID, invalid and non-UTC timestamps.
+- Unsupported schema identity/version (including boolean and non-integral numeric versions), malformed/non-v4 UUID, invalid and non-UTC timestamps.
 - Invalid version strings, duplicate source IDs, duplicate omission pairs, and invalid omission counts including booleans/floats.
 - Duplicate keys in incoming JSON.
 - Deterministic compact UTF-8 serialization and round-trip parsing.
 - Exact payload limit acceptance and one-byte-over-limit rejection.
-- JSON Schema artifact parses and exposes closed-object/version constraints.
+- JSON Schema artifact passes Draft 2020-12 meta-validation and format-aware validation; integral numeric version representations follow JSON Schema integer semantics.
 
 The PR #4 exact-head CI result must be recorded only after the latest branch SHA completes. PR #3 run `52382455049` passed on its own exact head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`; that run does not validate PR #4 implementation.
 
