@@ -11,7 +11,7 @@
 - No release or live HA installation has been performed.
 
 ## Current milestone
-Phase 3 — versioned report contract, isolated strict validator, deterministic serializer, and independent schema checks implemented. Core metadata collection and upload are not implemented.
+Phase 3 — versioned report contract, isolated strict validator, deterministic serializer, and independent schema checks implemented. Core metadata-only report construction is implemented in PR #5, but it is not wired to a Home Assistant service, startup, collection schedule, or upload.
 
 ### Foundation implemented in `feature/integration-foundation`
 - Custom integration domain `github_reporter` with manifest and config flow enabled.
@@ -35,8 +35,8 @@ Phase 3 — versioned report contract, isolated strict validator, deterministic 
 - Isolated runtime validator and deterministic JSON serializer are implemented in PR #4; independent Draft 2020-12 schema validation is included in test dependencies. No collector or upload path is connected.
 
 ## Explicitly not implemented
-- No Home Assistant data collection or report generation.
-- No report collector/provider or GitHub Contents write client. The current schema v1 has no text-bearing fields and therefore no report text-redaction implementation.
+- No broad Home Assistant data collection; only the explicitly allowlisted Core/integration version metadata report can currently be constructed through an isolated adapter.
+- No general report collector/provider framework or GitHub Contents write client. The isolated Core metadata adapter is implemented; schema v1 remains metadata-only and has no text-bearing fields or report text-redaction implementation.
 - No upload service, schedule, retries, upload history, entities, or dashboard.
 - No token reauthentication flow yet; add when runtime GitHub operations are implemented.
 - No public-repository support.
@@ -80,10 +80,10 @@ Earlier exact-head run `52381459661` also passed 24 Python tests and hassfest on
 - HACS brand submission and public Marketplace eligibility.
 
 ## Validation status
-- PR #1: open, draft, unmerged.
-- PR #2: open, draft, unmerged; exact-head CI passed as detailed above.
+- PRs #1–#5: open, draft, unmerged. PR #5 is the current implementation tip.
 - HACS validation: skipped, not passed.
-- Report schema: documented; runtime validator/serializer and independent schema tests are implemented on PR #4. Latest exact-head CI is pending after a test correction.
+- Report schema: documented; runtime validator/serializer and independent schema tests are implemented on PR #4. PR #4 exact-head run `52384461440` passed Python tests and Home Assistant validation; HACS was skipped because the repository is private.
+- PR #5 exact-head run `52385808696` (#51) on `3aea05cdcc3e1e72e975e6e723883821a0e6ea06`: Python tests job `162037589443` passed; Home Assistant validation job `162037589949` passed; HACS job `162037592007` skipped because the repository is private. Overall workflow conclusion: success.
 - Live Home Assistant installation/configuration/runtime validation: not performed.
 
 
@@ -184,3 +184,15 @@ The report collector, Core metadata provider, Home Assistant service, GitHub wri
 - Added `tests/test_metadata.py` covering version sourcing, exact output allowlist, missing manifest version rejection, and propagation of loader failures.
 - The adapter is not imported or called by `async_setup_entry`; it performs no network I/O, config-entry reads, scheduling, or upload.
 - Exact-head CI for the adapter commit and documentation updates is pending. No live HA runtime validation has occurred.
+
+
+## Latest continuation — 2026-12-28 (PR #5 exact-head CI closure)
+
+- PR #5 remains open, draft, and unmerged; branch `feature/core-metadata-report-builder`.
+- Exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` passed workflow run `52385808696` (#51).
+- Python tests job `162037589443`: passed, including compilation and pytest.
+- Home Assistant validation job `162037589949`: passed.
+- HACS validation job `162037592007`: skipped because the repository is private; this is not a pass.
+- The typed pure factory and narrow runtime adapter are implemented and covered by automated tests. The adapter reads only Core version and this integration's manifest-backed version, then passes those scalar values to the fixed schema-v1 builder.
+- The adapter remains disconnected from `async_setup_entry`, startup, config-entry reads, scheduling, network access, and GitHub writes. No report upload or live HA validation has occurred.
+- Next milestone: design and review an explicitly invoked, local report-generation workflow before implementing any GitHub write path. Keep report generation and upload separate; no startup or automatic collection.
