@@ -90,7 +90,7 @@ async def test_setup_entry_does_not_contact_github(hass, enable_custom_integrati
         validate.assert_not_awaited()
 
 @pytest.mark.asyncio
-async def test_config_flow_rejects_empty_token_without_request(hass) -> None:
+async def test_config_flow_rejects_empty_token_without_request(hass, enable_custom_integrations) -> None:
     with patch(
         "custom_components.github_reporter.config_flow.async_validate_repository"
     ) as validate:
