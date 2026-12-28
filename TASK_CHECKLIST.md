@@ -81,3 +81,13 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Reconcile implementation and tests with the JSON Schema using a full JSON Schema conformance validator or equivalent independent check.
 - [ ] Implement a typed Core metadata provider and report construction factory; keep it separate from integration startup.
 - [ ] Wire no automatic collection or upload; manual generation/upload remains a later milestone.
+
+
+## PR #4 CI and schema parity follow-up
+- [x] PR #4 exact-head workflow run `52383205414`: Python tests passed and Home Assistant validation passed.
+- [x] Record HACS validation as skipped while repository remains private; not a pass.
+- [x] Align runtime timestamp maximum length with the JSON Schema's 40-character bound.
+- [x] Require integer type for `schema_version` in the JSON Schema, in addition to the constant value.
+- [x] Add independent JSON Schema Draft 2020-12 meta-validation and format-aware contract tests using a test-only dependency.
+- [ ] Pass CI on the new schema-parity commit's exact head.
+- [ ] Implement and test the typed Core metadata report builder, still isolated from integration startup and all upload paths.
