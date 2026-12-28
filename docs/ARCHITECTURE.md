@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** integration foundation and report schema v1 contract are implemented on their stacked draft branches. PR #4 adds an isolated runtime validator and deterministic serializer with independent schema tests. Report collection and upload do not exist yet.
+**Status:** integration foundation, strict report schema v1 validator/serializer, and typed Core metadata factory/adapter are implemented on stacked draft branches. PR #5 exact-head run `52386272374` passed Python tests and Home Assistant validation; HACS was skipped because the repository is private. No user-facing report-generation service or upload path is implemented.
 
 ## Implemented foundation
 
@@ -95,7 +95,7 @@ Schema v1 permits only the `core_metadata` source. Additional providers require 
 - Separate collection failures from upload failures in the result model.
 - Keep failed uploads retryable without recollecting sensitive data unnecessarily; define whether a sanitized payload may be retained locally and cap its retention before implementation.
 
-## GitHub write model
+## Explicit local report generation (proposed; not implemented)\n\nThe proposed first user-facing reporting action is documented in [MANUAL_REPORT_GENERATION.md](MANUAL_REPORT_GENERATION.md). It is an administrator-invoked Home Assistant service that returns one validated schema-v1 Core metadata document as a service response. It must not persist the report, read destination credentials, make network requests, or run during setup/startup. Implementation is blocked on declaring the minimum supported Home Assistant version and verifying the service-response and authorization APIs on that version. The service-response design must be revised before implementation if those APIs are not supported.\n\n## GitHub write model
 
 - Use GitHub REST Contents API create/update for a dedicated report file path.
 - The first implementation uses a fine-grained personal access token scoped to the single selected repository and Contents: write. Do not request workflow, administration, issues, pull requests, or other write permissions.
