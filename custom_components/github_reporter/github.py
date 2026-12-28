@@ -12,6 +12,7 @@ from .const import GITHUB_API_BASE, GITHUB_API_VERSION, REQUEST_TIMEOUT_SECONDS
 
 _OWNER_PATTERN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 _REPOSITORY_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
+_PATH_SEGMENT_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 
 class GitHubValidationError(Exception):
@@ -46,6 +47,41 @@ def is_valid_owner(owner: str) -> bool:
 def is_valid_repository(repository: str) -> bool:
     """Return whether repository is a single safe GitHub repository name."""
     return bool(_REPOSITORY_PATTERN.fullmatch(repository)) and repository not in {".", ".."}
+
+
+def is_valid_branch(branch: str) -> bool:
+    """Reject unsafe Git refs before they can become upload targets."""
+    if (
+        not branch
+        or len(branch) > 100
+        or branch.startswith("/")
+        or branch.endswith("/")
+        or branch.endswith(".")
+        or ".." in branch
+        or "//" in branch
+        or "@{" in branch
+    ):
+        return False
+    parts = branch.split("/")
+    return all(
+        _PATH_SEGMENT_PATTERN.fullmatch(part) and not part.endswith(".lock")
+        for part in parts
+    )
+
+
+def is_valid_report_directory(directory: str) -> bool:
+    """Allow only safe relative path segments for the report directory."""
+    if (
+        not directory
+        or len(directory) > 200
+        or directory.startswith("/")
+        or directory.endswith("/")
+    ):
+        return False
+    return all(
+        _PATH_SEGMENT_PATTERN.fullmatch(part) and part not in {".", ".."}
+        for part in directory.split("/")
+    )
 
 
 async def async_validate_repository(
