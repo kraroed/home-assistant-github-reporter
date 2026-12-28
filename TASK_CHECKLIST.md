@@ -140,3 +140,8 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Review/design an explicit local report-generation action with no startup or scheduled collection.
 - [ ] Only after that design is reviewed, design a separate manual GitHub upload action and its least-privilege, privacy, idempotency, and failure tests.
 - [ ] Live HA runtime verification and any report upload remain separate user-approved gates.
+
+
+## Documentation follow-up CI gate
+- [x] Reconcile the README and living project documentation with PR #5 implementation and prior CI evidence.
+- [ ] Pass Python tests and Home Assistant validation on the new documentation-only PR #5 head; do not rely on run `52385808696`, which tested the earlier implementation head.
