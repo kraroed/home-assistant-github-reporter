@@ -96,7 +96,7 @@ def _validate_version(value: Any, path: str) -> None:
 
 
 def _validate_timestamp(value: Any) -> None:
-    if type(value) is not str or not _TIMESTAMP_RE.fullmatch(value):
+    if type(value) is not str or len(value) > 40 or not _TIMESTAMP_RE.fullmatch(value):
         raise ReportValidationError("generated_at: expected RFC 3339 UTC timestamp")
     try:
         parsed = datetime.fromisoformat(value[:-1] + "+00:00")
