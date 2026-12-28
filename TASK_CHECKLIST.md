@@ -119,3 +119,14 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Pass Python tests and Home Assistant validation on PR #5's exact head.
 - [ ] Implement a narrowly scoped HA runtime metadata adapter using verified supported version APIs; keep it disconnected from setup and upload until separately reviewed.
 - [ ] Perform a real HA installation/runtime test only after user approval; no upload without separate explicit approval.
+
+
+## Home Assistant Core metadata runtime adapter — 2026-12-28
+- [x] Confirm Home Assistant Core version source: `homeassistant.const.__version__`.
+- [x] Confirm integration version source: `homeassistant.loader.async_get_integration(hass, DOMAIN)` and its manifest-backed `Integration.version`.
+- [x] Add a narrow adapter that passes only those two scalar values to the typed report factory.
+- [x] Test successful version sourcing and allowlisted output.
+- [x] Test missing manifest version rejection and loader failure propagation.
+- [x] Keep adapter disconnected from `async_setup_entry`, collection scheduling, GitHub transport, and uploads.
+- [ ] Pass Python tests and Home Assistant validation on PR #5's latest exact head.
+- [ ] Perform live HA runtime verification only after user approval; do not upload data.
