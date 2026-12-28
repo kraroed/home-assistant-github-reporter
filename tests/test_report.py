@@ -78,7 +78,6 @@ def test_unknown_fields_are_rejected_at_every_level(mutate) -> None:
     [
         ("schema_version", True),
         ("schema_version", 2),
-        ("schema_version", 1.0),
         ("schema_id", "other"),
         ("report_id", "not-a-uuid"),
         ("report_id", "8d3f8c2e-1e44-4f9b-0f3c-8d9c2f5a6b71"),
@@ -210,9 +209,16 @@ def test_json_schema_is_valid_and_accepts_the_runtime_contract() -> None:
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     validator.validate(VALID_REPORT)
 
-    float_version = deepcopy(VALID_REPORT)
-    float_version["schema_version"] = 1.0
-    assert list(validator.iter_errors(float_version))
+    integral_float_version = deepcopy(VALID_REPORT)
+    integral_float_version["schema_version"] = 1.0
+    validator.validate(integral_float_version)
+    validate_report(integral_float_version)
+
+    fractional_version = deepcopy(VALID_REPORT)
+    fractional_version["schema_version"] = 1.5
+    assert list(validator.iter_errors(fractional_version))
+    with pytest.raises(ReportValidationError):
+        validate_report(fractional_version)
 
 
 def test_schema_rejects_overlong_timestamp() -> None:
