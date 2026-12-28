@@ -56,7 +56,7 @@ def _destination(entry: ConfigEntry) -> tuple[str, str, str, str, str]:
         or type(repository) is not str
         or not is_valid_repository(repository)
         or type(token) is not str
-        or not token
+        or not token.strip()
         or len(token) > 512
         or type(branch) is not str
         or not is_valid_branch(branch)
@@ -175,7 +175,7 @@ async def async_upload_report(
         returned_path = content.get("path") if isinstance(content, dict) else None
         content_sha = content.get("sha") if isinstance(content, dict) else None
         commit_sha = commit.get("sha") if isinstance(commit, dict) else None
-        if returned_path == path and isinstance(content_sha, str) and isinstance(commit_sha, str):
+        if returned_path == path and isinstance(content_sha, str) and bool(content_sha) and isinstance(commit_sha, str) and bool(commit_sha):
             return {
                 "destination": f"{owner}/{repository}",
                 "branch": branch,
