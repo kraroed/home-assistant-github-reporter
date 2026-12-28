@@ -21,7 +21,7 @@ PRs #1–#6 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Pre
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
 | [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `f7239778b1d8f311b8a4639fc86e2304c834e6d3` | Typed metadata builder, adapter, official test harness and compatibility matrix |
 | [#6](https://github.com/kraroed/home-assistant-github-reporter/pull/6) | `feature/manual-local-report-service` | `8bfb65b39b2eab3394e315a3b10b0ad51da81e3d` | Explicit local-only report-generation service |
-| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | `7822ce025c2106303878087f46f15d1912ee2669` | Manual GitHub upload design only |
+| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | see live PR head | Manual GitHub upload design only |
 
 ## Implemented
 - Explicit `github_reporter.generate_report` response service on PR #6. It is invoked manually, returns a validated JSON-native schema-v1 report, and does not upload or persist it.
@@ -50,7 +50,7 @@ The repository metadata `permissions.push` check proves account-level repository
 - No HA configuration, devices, or user data have been modified.
 
 ## Supported runtime
-Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newer**. The second tested Core version is **2026.12.4**. PR #5 exact-head CI passed both version-matched official `pytest-homeassistant` legs. PR #6's exact-head CI is still pending. Python setup uses selector `3.14`; setup-python selects an available patch satisfying the Core minimum. Each test leg explicitly installs the `habluetooth` version pinned by that Core release's Bluetooth manifest: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4.
+Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newer**. The second tested Core version is **2026.12.4**. PR #5 exact-head CI passed both version-matched official `pytest-homeassistant` legs. PR #6's corrected implementation exact-head run `52391237345` passed; later docs-only commits are not covered by that run. Python setup uses selector `3.14`; setup-python selects an available patch satisfying the Core minimum. Each test leg explicitly installs the `habluetooth` version pinned by that Core release's Bluetooth manifest: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4.
 
 ## Next work
 1. Validate PR #6's corrected lifecycle test and reconciled documentation on exact head `c2ad03729756d3474f4cae070d8988d8ece39f67`, run `52391077992`: both HA Python matrix legs and Home Assistant validation must pass.
@@ -67,7 +67,7 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 
 
 ## Manual GitHub upload design phase
-- Draft PR #7 adds `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md` only; it does not implement an uploader or authorize a write.
+- Draft PR #7 adds `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md` only; it does not implement an uploader or authorize a write. Latest source review confirms Core config-entry selector availability and documents admin-helper context-free semantics. The current exact-head CI is tracked in PR #7; HACS is skipped because the repository is private.
 - Proposed workflow keeps `generate_report` local-only and introduces a distinct `upload_report` action that accepts and revalidates a supplied schema-v1 report.
 - Core source review confirms the config-entry selector exists in both supported Core tags; design now proposes a JSON-native object input and records the admin-helper context-free-call behavior. Frontend selector presentation, UI input ergonomics, automation-context policy, and mocked Contents API failure behavior remain to be checked before implementation.
 - PR #7 is stacked on PR #6. Keep PRs #1–#7 open, draft, and unmerged.
