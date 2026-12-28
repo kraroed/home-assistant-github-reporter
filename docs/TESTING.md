@@ -103,3 +103,8 @@ Independent Draft 2020-12 schema validation is included in the test suite throug
 ## Typed Core metadata builder tests
 
 PR #5 adds `tests/test_report_builder.py`. The factory tests assert the exact schema-v1 allowlist and verify UTC normalization, rejection of naive timestamps and non-v4 IDs, validator rejection of malformed version strings, and fresh UUIDv4 generation. The builder remains pure and is not wired into Home Assistant setup or GitHub transport. Exact-head CI for PR #5 is required before this milestone is CI-passed; no live HA validation is implied.
+
+
+## Home Assistant Core metadata adapter tests
+
+PR #5 adds `tests/test_metadata.py` for the runtime adapter. Tests verify that the adapter uses the Core version constant and loader-provided integration version, produces only the schema-v1 allowlisted fields, rejects a missing/non-string integration version, and propagates loader errors. The loader is mocked; these are automated unit tests, not a live Home Assistant installation test. Exact-head CI must pass after all adapter and documentation commits.
