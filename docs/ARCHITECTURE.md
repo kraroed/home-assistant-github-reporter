@@ -125,3 +125,10 @@ The pure module `custom_components/github_reporter/report.py` now implements:
 - Final encoded payload-size enforcement.
 
 The module is deliberately isolated: it does not access Home Assistant objects, config entries, network clients, or GitHub. Integration setup does not call it. It is not a collector, report factory, service, or uploader. Automated tests are in `tests/test_report.py`; exact-head CI evidence is recorded in `CURRENT_STATUS.md` after completion.
+
+
+## Typed Core metadata report construction
+
+PR #5 adds `custom_components/github_reporter/report_builder.py`, a pure factory that accepts only two explicit scalar version strings: Home Assistant Core version and reporter integration version. It constructs the exact schema-v1 document, creates a fresh UUIDv4, timestamps in UTC, and calls the shared validator before returning the report. Deterministic timestamp/UUID injection is available for tests.
+
+The factory does not inspect Home Assistant objects or config entries and is not called by `async_setup_entry`. The caller responsible for obtaining the two version strings has not yet been implemented; that adapter must use verified Home Assistant metadata APIs and must not pass arbitrary metadata dictionaries. No collection, service, scheduler, GitHub client, or upload path is connected.
