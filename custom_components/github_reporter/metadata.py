@@ -28,8 +28,10 @@ async def async_build_core_metadata_report(
     Integration metadata, rather than a separately hard-coded version.
     """
     integration = await async_get_integration(hass, DOMAIN)
-    integration_version = integration.version
-    if not isinstance(integration_version, str):
+    # Home Assistant exposes this manifest version as AwesomeVersion, not a
+    # built-in str. Convert the trusted scalar explicitly for schema v1.
+    integration_version = str(integration.version) if integration.version is not None else None
+    if not isinstance(integration_version, str) or not integration_version:
         raise ValueError("Integration manifest must declare a version string")
 
     return build_core_metadata_report(
