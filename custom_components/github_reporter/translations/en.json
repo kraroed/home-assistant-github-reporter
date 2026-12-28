@@ -18,6 +18,7 @@
     },
     "error": {
       "invalid_repository": "Enter a valid GitHub owner and repository name.",
+      "invalid_token": "Enter a non-empty GitHub token of 512 characters or fewer.",
       "invalid_auth": "GitHub rejected this token. Check that it is active.",
       "repository_not_found": "The repository was not found or is not visible to this token.",
       "insufficient_permissions": "The authenticated GitHub account must have push access. The token's Contents: write scope cannot be verified until an actual report upload.",
