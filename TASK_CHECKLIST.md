@@ -260,3 +260,9 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 
 ## Documentation consistency correction
 - [x] Reconcile introductory access statement and test-plan language with the confirmed cross-version behavior: explicit non-empty user ID plus admin helper; no direct-UI-only claim.
+
+## Selected destination validation review
+- [x] Specify server-side config-entry lookup and fail-closed checks for existence, integration domain, and usable state.
+- [x] Specify revalidation of stored owner/repository/token/branch/report-directory values before network access.
+- [x] Add tests for unknown/foreign/unloaded entry IDs, malformed persisted settings, multiple destinations, payload destination injection, and duplicate repository setup.
+- [ ] Implement and pass destination/config-entry tests after design approval.
