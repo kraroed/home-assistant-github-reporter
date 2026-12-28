@@ -48,6 +48,6 @@ The report schema remains Core metadata only. Errors are generic and do not incl
 
 Mocked tests cover create-only success, exact-byte idempotency, different-byte conflict, unexpected 200, timeout-after-commit, server-error with missing target, 422 with missing target, verification failure, invalid report rejection before network, invalid persisted destination, unloaded destination, and rejection of missing authenticated user context. Service registration/unregistration is also tested.
 
-The supported CI matrix remains HA Core 2026.11.0 and 2026.12.4. Exact-head CI for the implementation revision is pending. Additional test work should extend malformed destination-field coverage and authenticated administrator success/non-admin rejection for the upload service.
+The supported CI matrix remains HA Core 2026.11.0 and 2026.12.4. Exact-head CI for the implementation revision is pending. The mocked suite also exercises authenticated administrator success, non-admin rejection, missing user context, and malformed owner/repository/token/branch/report-directory settings.
 
 After exact-head CI passes, the next separate validation is a user-side Home Assistant mobile service-editor check: distinguish multiple configured destinations and paste a complete schema-v1 JSON object into the object selector. Live HA installation/invocation and any real GitHub write require separate explicit approval. PRs #1–#7 remain open, draft, and unmerged.
