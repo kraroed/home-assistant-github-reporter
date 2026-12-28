@@ -9,7 +9,7 @@ Repository: https://github.com/kraroed/home-assistant-github-reporter
 Visibility: private; default branch: `main`.
 
 ## Pull request stack
-All five pull requests remain **open, draft, and unmerged**. Preserve the stack; do not merge or release without explicit approval.
+PRs #1–#6 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Preserve the stack; do not merge or release without explicit approval.
 
 | PR | Branch | Last known head | Purpose |
 |---|---|---|---|
@@ -38,7 +38,7 @@ The repository metadata `permissions.push` check proves account-level repository
 
 ## Scope and safety boundary
 - No broad HA data collection; schema v1 permits only `core_metadata`.
-- No user-facing report-generation action yet. A local-only, administrator-invoked response action is designed in `docs/MANUAL_REPORT_GENERATION.md`.
+- The local-only `github_reporter.generate_report` response service is implemented on draft PR #6; exact-head CI validation is pending. It performs explicit invocation only and does not upload or persist.
 - No GitHub Contents write client, upload action, scheduler, retries, history, entities, dashboard, or automatic triggers.
 - No startup/setup/reload report generation or upload.
 - No live HA installation or runtime validation has been performed.
