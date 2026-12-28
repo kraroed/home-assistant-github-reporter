@@ -335,3 +335,13 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add a mocked regression test asserting malformed `201` response is verified once and neither request follows redirects.
 - [ ] Pass exact-head CI on the latest branch head; do not rely on the prior run because this follow-up includes code and test changes.
 - [ ] Validate mobile service-editor selector labels and JSON-object paste behavior after CI passes.
+
+
+## PR #7 malformed-201 regression fixture correction — 2026-12-28
+- [x] Inspect completed exact-head CI run `52403437030` on `4b7b578912354f642f93b9a5c3fe41ca335fcabd`.
+- [x] Confirm Home Assistant validation passed and both Core 2026.11.0 / 2026.12.4 test legs failed only at test fixture construction: `_MalformedJsonResponse()` omitted required `status`; each leg otherwise reported 112 passed, 1 failed.
+- [x] Correct the malformed-response fixture to instantiate `_MalformedJsonResponse(201)`.
+- [x] Reconcile manual upload documentation, README, current status, and checklist with the failure and correction.
+- [ ] Pass new exact-head CI for the corrected fixture; do not treat run `52403437030` as a pass.
+- [ ] After CI passes, proceed to user-side mobile HA service-editor validation without invoking upload.
+- [ ] Real GitHub report upload remains a separate explicit approval gate.
