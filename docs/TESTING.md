@@ -102,9 +102,13 @@ Independent Draft 2020-12 schema validation is included in the test suite throug
 
 ## Typed Core metadata builder tests
 
-PR #5 adds `tests/test_report_builder.py`. The factory tests assert the exact schema-v1 allowlist and verify UTC normalization, rejection of naive timestamps and non-v4 IDs, validator rejection of malformed version strings, and fresh UUIDv4 generation. The builder remains pure and is not wired into Home Assistant setup or GitHub transport. Exact-head CI for PR #5 is required before this milestone is CI-passed; no live HA validation is implied.
+PR #5 adds `tests/test_report_builder.py`. The factory tests assert the exact schema-v1 allowlist and verify UTC normalization, rejection of naive timestamps and non-v4 IDs, validator rejection of malformed version strings, and fresh UUIDv4 generation. The builder remains pure and is not wired into Home Assistant setup or GitHub transport. Exact-head CI run `52385808696` for PR #5 head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` passed the Python tests and Home Assistant validation jobs. HACS was skipped because the repository is private. No live HA validation is implied.
 
 
 ## Home Assistant Core metadata adapter tests
 
-PR #5 adds `tests/test_metadata.py` for the runtime adapter. Tests verify that the adapter uses the Core version constant and loader-provided integration version, produces only the schema-v1 allowlisted fields, rejects a missing/non-string integration version, and propagates loader errors. The loader is mocked; these are automated unit tests, not a live Home Assistant installation test. Exact-head CI must pass after all adapter and documentation commits.
+PR #5 adds `tests/test_metadata.py` for the runtime adapter. Tests verify that the adapter uses the Core version constant and loader-provided integration version, produces only the schema-v1 allowlisted fields, rejects a missing/non-string integration version, and propagates loader errors. The loader is mocked; these are automated unit tests, not a live Home Assistant installation test. Exact-head CI run `52385808696` passed after the adapter and documentation commits on `3aea05cdcc3e1e72e975e6e723883821a0e6ea06`; Python tests and Home Assistant validation passed, HACS skipped because the repository is private. These unit tests mock the loader and are not a live HA installation test.
+
+
+## PR #5 exact-head CI result
+Run `52385808696` validated exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06`: Python tests job `162037589443` passed and Home Assistant validation job `162037589949` passed. HACS job `162037592007` was skipped because the repository is private. The result does not establish live compatibility on the user's Home Assistant installation; no install or runtime change was performed.
