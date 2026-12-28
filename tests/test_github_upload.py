@@ -43,6 +43,19 @@ def _entry() -> MockConfigEntry:
     )
 
 
+class _MalformedJsonResponse(_Response if False else object):
+    """Response whose JSON body cannot be decoded."""
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *args):
+        return None
+
+    async def json(self, content_type=None):
+        raise ValueError("malformed JSON")
+
+
 class _Response:
     def __init__(self, status: int, payload: dict | None = None) -> None:
         self.status = status
@@ -463,8 +476,7 @@ async def test_malformed_created_response_is_verified_once(hass):
     report = _report()
     path = f"ha-reports/v1/2026/12/28/{report['report_id']}.json"
     session = MagicMock()
-    session.put.return_value = _Response(201)
-    session.put.return_value.json.side_effect = ValueError("malformed JSON")
+    session.put.return_value = _MalformedJsonResponse()
     session.get.return_value = _Response(200, _existing_payload(report, path))
 
     with patch(
