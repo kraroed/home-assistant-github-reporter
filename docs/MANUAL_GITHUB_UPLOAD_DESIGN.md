@@ -311,3 +311,27 @@ Test assertions:
 - Validation/serialization completes before the first network request.
 
 This matrix is a test specification only. No GitHub API calls or writes were made.
+
+## 18. Selected destination revalidation and configuration tests
+
+The config-entry selector is a convenience control, not an authorization or integrity boundary. At invocation, resolve the supplied ID through Home Assistant's config-entry manager and fail closed unless the entry exists, belongs to `github_reporter`, and is in the expected usable state. Do not trust a selector's integration filter or the ID's appearance in the service form.
+
+Revalidate the stored destination values before any network request:
+- owner and repository are non-empty strings and pass the existing owner/repository validators;
+- token is a non-empty string within the existing maximum length; never include it in errors/logs;
+- branch passes `is_valid_branch`;
+- report directory passes `is_valid_report_directory`;
+- API base remains the fixed `https://api.github.com` constant;
+- the selected entry's data/options are the sole source of destination settings.
+
+Required mocked/config-entry tests:
+1. Valid loaded `github_reporter` config entry: accepted and resolved to its own owner/repository/token/branch/report directory.
+2. Unknown entry ID: rejected before network access.
+3. Entry ID for another integration: rejected before network access.
+4. Entry exists but is not in the usable loaded state: rejected safely before network access.
+5. Malformed persisted owner, repository, token, branch, or report directory: rejected before network access.
+6. Multiple configured destinations: only the selected entry's credentials and options are used; no fallback to another entry.
+7. Report payload attempts to inject owner, repository, token, branch, path, API host, or permission scope: strict schema validation rejects it.
+8. Two entries targeting the same repository: config flow's existing unique ID prevents duplicate setup; runtime must still use the selected entry rather than infer a destination from repository text.
+
+These checks complement, rather than replace, the report schema validator and administrator authorization. No config flow, runtime, or live Home Assistant changes were made.
