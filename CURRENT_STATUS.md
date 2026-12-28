@@ -135,3 +135,16 @@ The report collector, Core metadata provider, Home Assistant service, GitHub wri
 - Added a test-only `jsonschema` dependency and independent Draft 2020-12 schema checks. No runtime dependency was added.
 - Added tests for schema meta-validation, format checking, valid report acceptance, float schema-version rejection, and overlong timestamp rejection.
 - The report builder/provider remains the next implementation milestone and is still not present. No collection or upload path has been wired into setup or startup.
+
+
+## Latest continuation — 2026-12-28 (PR #4 schema-validator test correction)
+
+### Exact-head run 52384057375
+- Workflow run `52384057375` tested PR #4 head `ed4f53379caa60e1e35f57d1d133a745c6593e87`.
+- Home Assistant validation job `162031655068`: passed.
+- Python tests job `162031655403`: failed, 71 passed and 1 failed.
+- HACS validation: skipped because the repository is private.
+- Failure: the new test incorrectly expected JSON Schema Draft 2020-12 `type: integer` to reject numeric `1.0`. JSON Schema defines integer mathematically, so a number with zero fractional part is valid as an integer. This was an incorrect test assumption, not a schema implementation failure.
+- Corrected the runtime validator to accept numeric 1 / 1.0 while continuing to reject booleans, unsupported values, and non-integral numbers. Updated tests to prove both runtime and schema agree; schema still requires integer type and const 1.
+- Updated schema documentation and testing guide to describe the precise JSON Schema semantics.
+- New correction commits require their own exact-head CI. No report builder or upload functionality has been added.
