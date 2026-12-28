@@ -17,7 +17,7 @@ All five pull requests remain **open, draft, and unmerged**. Preserve the stack;
 | [#2](https://github.com/kraroed/home-assistant-github-reporter/pull/2) | `feature/integration-foundation` | `f7e80be63339a0d6fd9976c0e0ad50236ed8894b` | Config flow and private GitHub destination foundation |
 | [#3](https://github.com/kraroed/home-assistant-github-reporter/pull/3) | `docs/report-schema-v1` | `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e` | Strict report schema v1 contract |
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
-| [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `8af0c855e35428ef0578d2bb679b35e7477b612d` | Typed metadata builder, adapter, official test harness and compatibility matrix |
+| [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `0a09a2370376e62c88c85197b21fad2f52d5305c` | Typed metadata builder, adapter, official test harness and compatibility matrix |
 
 ## Implemented
 - Home Assistant integration scaffold, private-repository config flow, token masking/storage, destination options, and read-only GitHub repository validation.
@@ -33,7 +33,7 @@ The repository metadata `permissions.push` check proves account-level repository
 - PR #2 head `f7e80be63339a0d6fd9976c0e0ad50236ed8894b`, run `52381703725`: Python tests and Home Assistant validation passed.
 - PR #3 head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`, run `52382455049`: Python tests and Home Assistant validation passed.
 - PR #4 head `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`, run `52384461440`: Python tests and Home Assistant validation passed.
-- PR #5 current head `8af0c855e35428ef0578d2bb679b35e7477b612d`, run `52388503976`: HA 2026.11.0 Python tests, HA 2026.12.4 Python tests, and Home Assistant validation all passed.
+- PR #5 implementation/configuration head `8af0c855e35428ef0578d2bb679b35e7477b612d`, run `52388503976`: HA 2026.11.0 Python tests, HA 2026.12.4 Python tests, and Home Assistant validation all passed. Subsequent documentation/PR-description reconciliation advanced the branch to `0a09a2370376e62c88c85197b21fad2f52d5305c`; fresh exact-head CI is required.
 - HACS was skipped because the repository is private; it was not passed.
 
 ## Scope and safety boundary
@@ -49,8 +49,8 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 
 ## Next work
 1. Verify service-response and administrator-only registration behavior and lifecycle against Core 2026.11.0 and 2026.12.4 source.
-2. Reconcile the PR #5 description and remaining documentation with the exact-head CI result.
-3. Obtain fresh exact-head CI after documentation commits.
+2. PR #5 description and living documentation have been reconciled with the passing implementation-head result.
+3. Obtain fresh exact-head CI on documentation head `0a09a2370376e62c88c85197b21fad2f52d5305c`.
 4. Implement the local-only `github_reporter.generate_report` action in a separate draft PR, with lifecycle, authorization, no-input, no-network, no-persistence, and response tests.
 5. Keep GitHub upload as a separate design and approval gate.
 
