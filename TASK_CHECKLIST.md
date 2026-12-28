@@ -217,6 +217,9 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Keep local `github_reporter.generate_report` separate from all GitHub network delivery.
 - [x] Add design-only proposal for a distinct `github_reporter.upload_report` action in `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md`.
 - [x] Specify supplied-report validation, configured-destination selection, least-privilege Contents: write, create-only paths, idempotent verification, bounded failures, privacy, and test gates.
-- [x] Record unresolved Core selector and user-context authorization questions instead of assuming compatibility.
+- [x] Verify Core `ConfigEntrySelector` with integration filter on 2026.11.0 and 2026.12.4; frontend display still requires UI validation.
+- [x] Verify `async_register_admin_service` behavior on both Core tags; missing user context bypasses the admin check, so handler must explicitly reject it.
+- [x] Align upload input with a JSON-native object and existing strict validator/serializer instead of requiring pasted JSON text.
+- [x] Confirm existing config-entry data/options and safe report-directory validation can be reused without config-flow changes.
 - [ ] Review and approve the upload design before implementation.
 - [ ] Obtain separate explicit approval before implementing upload or performing any live upload.
