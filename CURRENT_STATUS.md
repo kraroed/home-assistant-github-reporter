@@ -7,12 +7,15 @@
 - Visibility: private.
 - Default branch: `main`.
 - Repository was created by the user and was empty when inspected.
-- Initial documentation README commit on `main`: `f9e253b54b9f6c289f54f4c7e94b037c8bd8e66e`.
-- Documentation work branch: `docs/project-handbook`, created from that initial commit.
-- No integration implementation, config flow, GitHub API client, report collector, scheduler, tests, CI workflow, HACS validation, release, or live HA installation has been established yet.
+- Initial README commit on `main`: `f9e253b54b9f6c289f54f4c7e94b037c8bd8e66e`.
+- Handbook branch: `docs/project-handbook`.
+- Handbook PR: [#1 — Establish Home Assistant GitHub Reporter project handbook](https://github.com/kraroed/home-assistant-github-reporter/pull/1), open, draft, unmerged.
+- Current PR head: `75d9dec8cd5434ee55ce3031484d597c65b47f45`.
+- PR #1 contains 11 added files and 575 additions: living handbook, architecture/security/data-source/testing docs, and MIT license.
+- No integration implementation, config flow, GitHub API client, report collector, scheduler, automated tests, CI workflow, HACS validation, release, or live HA installation has been established yet.
 
 ## Current milestone
-Bootstrap the living project handbook and establish product boundaries before implementation. This is documentation/design work only.
+Documentation and architecture baseline is prepared in PR #1. Review the handbook and settle open architecture decisions before implementation.
 
 ## Evidence categories
 Track these independently:
@@ -41,14 +44,14 @@ Do not promote a feature to a later category without evidence.
 - Whether the first release supports one credential per account or per destination.
 - Supported GitHub Enterprise hosts: default target should be GitHub.com unless separately justified.
 - Exact first-party HA data providers and stable public APIs.
-- Whether scheduled uploads use HA's supported coordinator/time helpers or a dedicated scheduler.
+- Whether scheduled uploads use HA-supported coordinator/time helpers or a dedicated scheduler.
 - Report retention and local upload-history bounds.
 - Whether Markdown summaries are optional per profile or always paired with JSON.
 
 ## Validation status
 - Repository existence/private visibility/default branch: verified via GitHub.
-- Handbook changes: in progress on `docs/project-handbook`.
+- PR #1 branch/commit/files: verified; draft PR remains unmerged.
 - Automated tests: not implemented.
-- CI: not configured or verified.
+- CI: no workflow configured; validation not available yet.
 - HACS/hassfest: not run.
 - Live HA installation/configuration/runtime validation: not performed.
