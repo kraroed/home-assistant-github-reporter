@@ -6,6 +6,7 @@ import voluptuous as vol
 
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, OptionsFlow
 from homeassistant.core import callback
+from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import (
@@ -25,7 +26,9 @@ from .github import (
     GitHubPublicRepositoryError,
     GitHubRepositoryNotFoundError,
     async_validate_repository,
+    is_valid_branch,
     is_valid_owner,
+    is_valid_report_directory,
     is_valid_repository,
 )
 
@@ -43,7 +46,12 @@ class GitHubReporterConfigFlow(ConfigFlow, domain=DOMAIN):
             repository = user_input[CONF_REPOSITORY].strip()
             token = user_input[CONF_TOKEN].strip()
 
-            if not is_valid_owner(owner) or not is_valid_repository(repository):
+            if (
+                not is_valid_owner(owner)
+                or not is_valid_repository(repository)
+                or not token
+                or len(token) > 512
+            ):
                 errors["base"] = "invalid_repository"
             else:
                 try:
@@ -78,7 +86,11 @@ class GitHubReporterConfigFlow(ConfigFlow, domain=DOMAIN):
                 {
                     vol.Required(CONF_OWNER): str,
                     vol.Required(CONF_REPOSITORY): str,
-                    vol.Required(CONF_TOKEN): str,
+                    vol.Required(CONF_TOKEN): selector.TextSelector(
+                        selector.TextSelectorConfig(
+                            type=selector.TextSelectorType.PASSWORD
+                        )
+                    ),
                 }
             ),
             errors=errors,
@@ -88,34 +100,47 @@ class GitHubReporterConfigFlow(ConfigFlow, domain=DOMAIN):
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
         """Return the options flow for this destination."""
-        return GitHubReporterOptionsFlow(config_entry)
+        return GitHubReporterOptionsFlow()
 
 
 class GitHubReporterOptionsFlow(OptionsFlow):
     """Manage non-secret destination preferences."""
 
-    def __init__(self, config_entry: ConfigEntry) -> None:
-        """Initialize options flow."""
-        self.config_entry = config_entry
-
     async def async_step_init(self, user_input: dict | None = None):
         """Set the report branch and dedicated report directory."""
         if user_input is not None:
+            if not is_valid_branch(user_input[CONF_BRANCH]):
+                return self.async_show_form(
+                    step_id="init",
+                    data_schema=self._options_schema(),
+                    errors={"base": "invalid_branch"},
+                )
+            if not is_valid_report_directory(user_input[CONF_REPORT_DIRECTORY]):
+                return self.async_show_form(
+                    step_id="init",
+                    data_schema=self._options_schema(),
+                    errors={"base": "invalid_report_directory"},
+                )
             return self.async_create_entry(title="", data=user_input)
+
         return self.async_show_form(
             step_id="init",
-            data_schema=vol.Schema(
-                {
-                    vol.Required(
-                        CONF_BRANCH,
-                        default=self.config_entry.options.get(CONF_BRANCH, DEFAULT_BRANCH),
-                    ): str,
-                    vol.Required(
-                        CONF_REPORT_DIRECTORY,
-                        default=self.config_entry.options.get(
-                            CONF_REPORT_DIRECTORY, DEFAULT_REPORT_DIRECTORY
-                        ),
-                    ): str,
-                }
-            ),
+            data_schema=self._options_schema(),
+        )
+
+    def _options_schema(self) -> vol.Schema:
+        """Return the destination-preference schema."""
+        return vol.Schema(
+            {
+                vol.Required(
+                    CONF_BRANCH,
+                    default=self.config_entry.options.get(CONF_BRANCH, DEFAULT_BRANCH),
+                ): str,
+                vol.Required(
+                    CONF_REPORT_DIRECTORY,
+                    default=self.config_entry.options.get(
+                        CONF_REPORT_DIRECTORY, DEFAULT_REPORT_DIRECTORY
+                    ),
+                ): str,
+            }
         )
