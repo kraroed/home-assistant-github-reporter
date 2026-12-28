@@ -54,3 +54,7 @@ This is a quality-gated roadmap, not a deadline commitment. Each phase advances 
 - Constructs the fixed v1 allowlist, fresh UUIDv4, UTC timestamp, and validates before returning.
 - No HA runtime adapter, setup wiring, collection, scheduler, GitHub write client, or upload is included.
 - Acceptance still requires exact-head Python tests and hassfest, then a separately reviewed metadata adapter and user-approved live HA validation.
+
+
+### Runtime metadata adapter follow-up (PR #5)
+The pure report factory is now paired with a narrow Home Assistant adapter that reads only Core version and this integration's manifest-backed version, then passes those scalars to the factory. It remains disconnected from integration startup, data collection, scheduling, and GitHub writes. Exact-head CI is pending; live HA verification remains a separate user-approved gate.
