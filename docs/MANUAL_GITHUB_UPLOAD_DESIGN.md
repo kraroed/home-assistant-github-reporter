@@ -22,7 +22,7 @@ The first upload version supports only the existing schema-v1 Core metadata repo
 4. The integration validates the supplied JSON from scratch, resolves destination settings from the selected config entry, and uploads only if every check passes.
 5. The action returns upload metadata (destination, branch, path, report ID, and commit/content identifiers), never the report body or credential.
 
-The report must be supplied as JSON text to preserve the boundary between the two actions. A script may pass response data between actions, but that would bypass the human inspection step; it should not be the documented default workflow. The first version should not add a hidden “generate then upload” shortcut.
+The report should be supplied as a JSON-native object, not a serialized text field. This matches the response type returned by `generate_report`, avoids an unnecessary encode/decode round trip, and lets the upload handler use the existing strict object validator and deterministic serializer. The service schema should require `report` to be a dictionary and the `services.yaml` UI should use Home Assistant's object selector; the handler remains authoritative and rejects unknown or malformed nested keys. Passing the response directly through a script is technically possible but must not be the documented default, because the intended workflow includes local inspection before a separate explicit upload action. The first version must not add a hidden “generate then upload” shortcut.
 
 ## 3. Proposed action contract
 
@@ -37,20 +37,19 @@ The report must be supplied as JSON text to preserve the boundary between the tw
 | Field | Required | Contract |
 |---|---:|---|
 | `destination` | Yes | Home Assistant `config_entry` selector filtered to integration `github_reporter`; resolves to one config-entry ID. |
-| `report_json` | Yes | Serialized JSON text from the local report response; bounded before parsing and validated against schema v1. |
+| `report` | Yes | JSON-native object from the local report response, presented with Home Assistant's object selector and validated against the closed schema-v1 contract. |
 
 No input may override owner, repository, branch, report directory, API host, token, path, commit message, or permission scope. Those values come only from the selected, loaded config entry and its options. The handler must re-check the entry's domain and state; the UI selector is not a security boundary.
 
-The destination selector avoids ambiguity when multiple repository config entries exist. Home Assistant's selector implementation includes a config-entry selector with an integration filter. Confirm its exact availability and UI behavior on Core 2026.11.0 and 2026.12.4 before implementation.
+The destination selector avoids ambiguity when multiple repository config entries exist. Source inspection of Home Assistant Core tags `2026.11.0` and `2026.12.4` confirms `selector.ConfigEntrySelector` exists, accepts an optional `integration` filter, and validates the selected value as a string config-entry ID. This confirms the Core-side selector contract; the frontend presentation of multiple entry titles still needs a UI-level check before implementation.
 
 ## 4. Report validation and payload handling
 
-- Reject a missing, non-string, oversized, malformed, or non-UTF-8 report input.
-- Apply an early input-size bound to avoid parsing arbitrarily large service data.
-- Parse JSON with duplicate-object-key rejection.
-- Validate the complete document using the existing schema-v1 runtime validator. Reject unknown keys, invalid UUID/timestamp/version values, unknown source/status/reason values, and invalid omission counts.
-- Re-serialize using the existing deterministic UTF-8 serializer. The final encoded bytes must remain within the existing 256 KiB limit.
-- Upload exactly those canonical serialized bytes. Never upload the original caller string without validation and canonicalization.
+- Reject a missing or non-dictionary report input before any network access.
+- Validate the complete JSON-native object using the existing schema-v1 runtime validator; its exact-key checks reject extra fields and its bounded list/string/count checks constrain the accepted structure.
+- Re-serialize using the existing deterministic UTF-8 serializer before any network access; the final encoded bytes must remain within the existing 256 KiB limit.
+- Do not accept a serialized string, YAML, or arbitrary object type in this first version. Reject unknown keys, invalid UUID/timestamp/version values, unknown source/status/reason values, and invalid omission counts.
+- Upload exactly the canonical serialized bytes. Never upload a caller-provided serialized representation.
 - Do not accept report fields from a free-form mapping or serialize Home Assistant objects.
 - Do not enrich, redact, or silently modify a valid report in the upload handler. Schema v1 is already closed and contains no free text. Future text-bearing schemas require a separate privacy design.
 - Preserve the report's original UUIDv4 and UTC `generated_at`; do not generate a new report during upload.
@@ -66,7 +65,7 @@ The action must not access the report builder, metadata adapter, entity registry
 - Use Home Assistant's shared aiohttp session, bounded request timeouts, and normal integration async lifecycle.
 - Send the token only in the Authorization header over HTTPS. Never put it in a URL, report, response, exception text, or logs.
 - Request only fine-grained token **Contents: write** on the selected repository. Do not request Workflows, administration, issues, pull requests, or other permissions.
-- The existing read-only config-flow `permissions.push` check proves account-level push access, not that the fine-grained token has Contents: write. Do not add a test-file write or other preflight mutation. The first actual, user-requested report upload is the permission test; handle insufficient scope safely.
+- The existing read-only config-flow `permissions.push` check proves account-level push access, not that the fine-grained token has Contents: write. Do not add a test-file write or other preflight mutation. The first actual, user-requested report upload is the permission test; handle insufficient scope safely. The existing config flow stores the repository token in config-entry data and stores branch/report-directory preferences in options; the proposed action can use those existing fields without a config-flow change.
 - Never silently switch repositories, branches, tokens, accounts, or public/private visibility.
 
 GitHub's Contents API documentation states that fine-grained personal access tokens and GitHub App tokens can use the create/update endpoint with repository Contents: write. The Workflows permission is separately required when modifying workflow files; the reporter must never touch those paths. See [GitHub Contents API](https://docs.github.com/en/rest/repos/contents) and [fine-grained token guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
@@ -79,7 +78,7 @@ Use a create-only, one-file-per-report layout under the configured report direct
 
 - Derive the date from the report's validated UTC `generated_at`.
 - Use the validated UUIDv4 `report_id` as the filename.
-- Normalize and validate the configured root directory before joining segments. Reject absolute paths, dot segments, encoded traversal, backslashes, empty segments, and any path outside the dedicated report root.
+- Normalize and validate the configured root directory before joining segments. The existing `is_valid_report_directory` already rejects empty/overlong roots, absolute paths, trailing separators, invalid segments, `.` and `..`; reuse it and add path-join containment tests. Reject encoded traversal, backslashes, empty generated segments, and any path outside the dedicated report root.
 - Do not allow the report JSON to select its own destination path.
 - Do not write to `.github/`, workflow files, source code, or any path outside the dedicated report directory.
 - Use the GitHub REST Contents API create/update endpoint in create-only mode: send no existing-file `sha`. Never overwrite an existing report.
@@ -168,12 +167,12 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 
 ## 11. Open design decisions before implementation
 
-1. Confirm the `config_entry` selector works as expected in the minimum/current Core versions and presents destination titles clearly.
-2. Confirm the safest way to require a user-context administrator for upload while preserving the desired manual UI workflow; the existing admin helper alone permits context-free system/automation calls.
-3. Confirm the action schema can accept a bounded JSON string conveniently in the supported UI, or choose a structured object selector with equivalent strict validation.
+1. The Core-side `config_entry` selector contract is confirmed in Core 2026.11.0 and 2026.12.4; verify frontend display of entry titles and filter behavior in the service UI.
+2. Require a non-null user context and rely on the admin helper to reject non-admin users. The helper explicitly permits context-free calls, so the upload handler must reject missing `context.user_id`; determine whether parent-context checks are needed to prevent admin-context automation/script invocation without blocking an intentional UI-triggered workflow.
+3. Use a JSON-native object input with Home Assistant's object selector; verify the UI's ability to enter/paste nested schema-v1 data and retain strict runtime validation. Do not use a serialized JSON string as the default contract.
 4. Confirm the GitHub Contents API's exact existing-path and ambiguous-timeout response behavior with mocked fixtures based on current official documentation.
 5. Decide whether the first upload result should include a browser URL or only the repository/path/commit identifiers.
-6. Confirm the existing configured report directory default and whether any options-flow change is necessary; prefer no config-flow changes.
+6. Reuse the existing report-directory default (`home-assistant-reports`) and existing options; no config-flow change is expected.
 
 ## References
 
@@ -182,3 +181,11 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 - [Home Assistant — Actions in integrations](https://developers.home-assistant.io/docs/core/integration/actions/)
 - [Home Assistant — Action response data in automations and scripts](https://www.home-assistant.io/docs/automation/action)
 - [Home Assistant Core — config-entry selector implementation](https://github.com/home-assistant/core/blob/dev/homeassistant/helpers/selector.py)
+
+
+## 12. Source-level compatibility findings (2026-12-28)
+
+- Inspected Home Assistant Core `homeassistant/helpers/selector.py` at tags `2026.11.0` and `2026.12.4`: both define `ConfigEntrySelector`, support the `integration` filter, and validate a selected config-entry ID as a string. The Core-side selector contract is confirmed; frontend display behavior remains to be checked.
+- Inspected `homeassistant/helpers/service.py` at both tags: `async_register_admin_service` checks the caller's user when `context.user_id` is present and rejects unknown/non-admin users, but intentionally skips the check when `user_id` is absent. Therefore upload must explicitly reject a missing user context if context-free system/automation calls are to be disallowed. Admin-context automation/script calls remain an open policy/compatibility question; do not claim the helper alone enforces UI-only execution.
+- Inspected the existing integration config flow: destination owner/repository/token are in config-entry data; branch and report directory are in options. The current report directory default is `home-assistant-reports`; existing `is_valid_report_directory` rejects unsafe root segments. Reuse these contracts rather than adding new settings.
+- Inspected the existing `report.py`: `validate_report` enforces exact keys, UUIDv4, UTC timestamp, bounded versions and arrays, and closed source/reason enums; `serialize_report` validates again and enforces the 262,144-byte ceiling. A JSON-native object input is the better fit than requiring the user to paste a JSON string; use the existing validator and serializer rather than duplicate validation.
