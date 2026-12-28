@@ -30,7 +30,7 @@ async def _async_generate_report(call: ServiceCall) -> dict[str, object]:
 async def _async_upload_report(call: ServiceCall) -> dict[str, str]:
     """Upload only the report supplied by an authenticated administrator."""
     if not call.context.user_id:
-        raise Unauthorized("An authenticated administrator must invoke this service")
+        raise Unauthorized(context=call.context)
 
     entry = call.hass.config_entries.async_get_entry(call.data["config_entry"])
     if not isinstance(entry, ConfigEntry):
