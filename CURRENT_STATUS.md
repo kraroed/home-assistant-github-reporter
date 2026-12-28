@@ -11,20 +11,21 @@ Visibility: private; default branch: `main`.
 ## Pull request stack
 All five pull requests remain **open, draft, and unmerged**. Preserve the stack; do not merge or release without explicit approval.
 
-| PR | Branch | Latest known head before current test-harness work | Purpose |
+| PR | Branch | Last known head | Purpose |
 |---|---|---|---|
 | [#1](https://github.com/kraroed/home-assistant-github-reporter/pull/1) | `docs/project-handbook` | `b1039baa6e80f23f288aafaf249c2100c1abb585` | Project handbook and scope |
 | [#2](https://github.com/kraroed/home-assistant-github-reporter/pull/2) | `feature/integration-foundation` | `f7e80be63339a0d6fd9976c0e0ad50236ed8894b` | Config flow and private GitHub destination foundation |
 | [#3](https://github.com/kraroed/home-assistant-github-reporter/pull/3) | `docs/report-schema-v1` | `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e` | Strict report schema v1 contract |
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
-| [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `a0fa3bc4c735d6b2d307a5b9a24c3941dd5b8fa7` | Typed metadata builder; official test harness migration and version matrix now added, pending CI |
+| [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `8af0c855e35428ef0578d2bb679b35e7477b612d` | Typed metadata builder, adapter, official test harness and compatibility matrix |
 
 ## Implemented
 - Home Assistant integration scaffold, private-repository config flow, token masking/storage, destination options, and read-only GitHub repository validation.
 - Strict JSON schema v1 contract and matching runtime validator.
 - Deterministic compact UTF-8 serializer, duplicate-key rejection, fixed allowlists, and 256 KiB payload ceiling.
 - Pure typed Core metadata report factory and narrow HA adapter that reads only Core and integration version strings.
-- Automated tests for the above components.
+- Official version-matched `pytest-homeassistant` test harness and minimum/current compatibility matrix.
+- CI pins `habluetooth` to the exact Core Bluetooth manifest version for each matrix leg.
 
 The repository metadata `permissions.push` check proves account-level repository access, not the fine-grained token's Contents: write scope. The first future upload must verify the actual token permission safely.
 
@@ -32,9 +33,8 @@ The repository metadata `permissions.push` check proves account-level repository
 - PR #2 head `f7e80be63339a0d6fd9976c0e0ad50236ed8894b`, run `52381703725`: Python tests and Home Assistant validation passed.
 - PR #3 head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`, run `52382455049`: Python tests and Home Assistant validation passed.
 - PR #4 head `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`, run `52384461440`: Python tests and Home Assistant validation passed.
-- PR #5 pre-migration head `92235b2e6f2c928e85299abca5473266fcda1d95`, run `52386923886`: Python tests and Home Assistant validation passed; HACS skipped because the repository is private.
-- PR #5 now includes a test harness migration and version matrix; the new branch tip has **not yet been validated by CI**.
-- HACS is **skipped, not passed**, while the repository remains private.
+- PR #5 current head `8af0c855e35428ef0578d2bb679b35e7477b612d`, run `52388503976`: HA 2026.11.0 Python tests, HA 2026.12.4 Python tests, and Home Assistant validation all passed.
+- HACS was skipped because the repository is private; it was not passed.
 
 ## Scope and safety boundary
 - No broad HA data collection; schema v1 permits only `core_metadata`.
@@ -44,14 +44,14 @@ The repository metadata `permissions.push` check proves account-level repository
 - No live HA installation or runtime validation has been performed.
 - No HA configuration, devices, or user data have been modified.
 
-## Supported-version decision
-Proposed minimum: Home Assistant Core **2026.11.0** and Python **3.14.2**. The HA 2026.11.0 source tag contains `SupportsResponse.ONLY` and `async_register_admin_service`; its `pyproject.toml` requires Python `>=3.14.2`. The CI matrix tests `pytest-homeassistant==2026.11.0` and the current Core release `2026.12.4` (Python 3.14.2). The new matrix has not yet passed.
+## Supported runtime
+Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newer**. The second tested Core version is **2026.12.4**. Exact-head CI passed both version-matched official `pytest-homeassistant` legs. Python setup uses selector `3.14`; setup-python selects an available patch satisfying the Core minimum. Each test leg explicitly installs the `habluetooth` version pinned by that Core release's Bluetooth manifest: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4.
 
 ## Next work
-1. Obtain exact-head CI for the current PR #5 test-harness migration and HA-version matrix.
-2. Fix any package/API incompatibilities discovered by the matrix; keep minimum and current legs green.
-3. Reconcile all living docs with the resulting exact-head CI.
-4. Only then implement the local-only `github_reporter.generate_report` action in a separate draft PR, with lifecycle, authorization, no-input, no-network, no-persistence, and response tests.
+1. Verify service-response and administrator-only registration behavior and lifecycle against Core 2026.11.0 and 2026.12.4 source.
+2. Reconcile the PR #5 description and remaining documentation with the exact-head CI result.
+3. Obtain fresh exact-head CI after documentation commits.
+4. Implement the local-only `github_reporter.generate_report` action in a separate draft PR, with lifecycle, authorization, no-input, no-network, no-persistence, and response tests.
 5. Keep GitHub upload as a separate design and approval gate.
 
 ## Open decisions beyond the next slice
