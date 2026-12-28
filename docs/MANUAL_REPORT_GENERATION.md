@@ -95,7 +95,7 @@ The service should be registered once while at least one config entry is loaded 
 
 `async_register_admin_service` checks administrator access for callers with a user context. Context-free system/automation calls follow the helper's own semantics; tests and documentation must not claim that every context-free call is rejected.
 
-The service implementation is present only on open draft PR #6 and is not yet CI-validated. No live HA installation, report persistence, or upload is authorized.
+The service implementation is present only on open draft PR #6. Its first CI run found a manifest-version type mismatch and a duplicate test entry ID; both have been corrected on the branch. Corrected exact-head CI is pending. No live HA installation, report persistence, or upload is authorized.
 
 ## Home Assistant developer references
 - [Actions in integrations — response data and `SupportsResponse`](https://developers.home-assistant.io/docs/core/integration/actions/)
