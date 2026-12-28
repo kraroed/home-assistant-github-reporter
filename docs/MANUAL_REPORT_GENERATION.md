@@ -1,6 +1,6 @@
-# Manual local report generation — design
+# Manual local report generation
 
-**Status:** implemented in draft PR #6; exact-head CI and review pending. This design remains the normative contract for the isolated local-only service. It does not authorize a live Home Assistant installation, a report upload, or an automatic collection path.
+**Status:** the local-only service is implemented in draft PR #6; exact-head CI and review are pending. This document records its normative contract. It does not authorize a live Home Assistant installation, a report upload, or an automatic collection path.
 
 ## Goal
 
@@ -8,7 +8,7 @@ Allow a Home Assistant administrator to explicitly request a minimal schema-v1 r
 
 The first version contains only the already-approved `core_metadata` source: Home Assistant Core version and this integration's version. It must not read entities, devices, areas, labels, states, services, integrations inventory, configuration, logs, recorder data, or any other Home Assistant information.
 
-## Proposed interaction
+## Implemented interaction
 
 - Register one integration action named `github_reporter.generate_report` with `SupportsResponse.ONLY` and an empty schema that rejects extra fields.
 - Register it as an administrator-only action using Home Assistant's `async_register_admin_service` helper. The handler returns a JSON-serializable dictionary containing the report document; failures are raised as safe Home Assistant service exceptions.
@@ -95,7 +95,7 @@ The service should be registered once while at least one config entry is loaded 
 
 `async_register_admin_service` checks administrator access for callers with a user context. Context-free system/automation calls follow the helper's own semantics; tests and documentation must not claim that every context-free call is rejected.
 
-The service implementation is present only on open draft PR #6. Its first CI run found a manifest-version type mismatch and a duplicate test entry ID; both have been corrected on the branch. Corrected exact-head CI is pending. No live HA installation, report persistence, or upload is authorized.
+The service implementation is present only on open draft PR #6. CI run `52390079083` passed Home Assistant validation but exposed a lifecycle test-order issue on both Python matrix legs. The test now sets up the first entry before adding the second. Corrected exact-head run `52390928103` is queued on head `e7a51b557f38651d64446b131d028bb13f513b9a`; do not claim CI validation until both matrix legs and Home Assistant validation pass. No live HA installation, report persistence, or upload is authorized.
 
 ## Home Assistant developer references
 - [Actions in integrations — response data and `SupportsResponse`](https://developers.home-assistant.io/docs/core/integration/actions/)
