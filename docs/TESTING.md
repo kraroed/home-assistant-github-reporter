@@ -118,8 +118,8 @@ Run `52385808696` validated exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06
 
 The legacy `pytest-homeassistant-custom-component` dependency is being replaced with the official Home Assistant `pytest-homeassistant` package. The official contributor guide specifies matching the package release to the Home Assistant version under test, not installing both packages together, importing helpers from `pytest_homeassistant`, and relying on the `hass` fixture to enable custom integrations by default. The old Bluetooth fixture override is removed because this integration has no Bluetooth helper dependency.
 
-CI now has two Python test legs, both on Python 3.14.2:
+CI now has two Python test legs, both on Python 3.14 (latest available patch, satisfying the Core minimum of 3.14.2):
 - Home Assistant Core / pytest-homeassistant 2026.8.0 (proposed minimum).
 - Home Assistant Core / pytest-homeassistant 2026.12.4 (current release on 2026-12-28).
 
-The matrix was added after the last passing exact-head run and is pending. Do not claim either new leg passed until a workflow run against the resulting branch head completes successfully. Keep the HACS job status separate: it is skipped for this private repository.
+The matrix was added after the last passing exact-head run and is pending. An initial run failed during setup-python because the literal patch selector `3.14.2` was not available on the Ubuntu 26.04 image; the workflow now requests `3.14` so setup-python can select the installed latest patch. This was an environment-selection failure before dependency installation, not a test failure. Do not claim either new leg passed until a workflow run against the corrected branch head completes successfully. Keep the HACS job status separate: it is skipped for this private repository.
