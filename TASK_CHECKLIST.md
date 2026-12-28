@@ -266,3 +266,13 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Specify revalidation of stored owner/repository/token/branch/report-directory values before network access.
 - [x] Add tests for unknown/foreign/unloaded entry IDs, malformed persisted settings, multiple destinations, payload destination injection, and duplicate repository setup.
 - [ ] Implement and pass destination/config-entry tests after design approval.
+
+## PR #7 current documentation head — exact-head CI closure (2026-12-28)
+- [x] Confirm PR #7 remains open, draft, and unmerged at head `1a2a9ea2cb943138531bd1f1a73f2716006ad3a0`.
+- [x] Pass Home Assistant validation on that exact head in run `52394226525` (job `162066208792`).
+- [x] Pass the full Python test suite on HA Core 2026.11.0 (job `162066208878`) and 2026.12.4 (job `162066208516`) in the same run.
+- [x] Record HACS validation as skipped because the repository is private (job `162066210900`); it is not a pass.
+- [x] Reconcile README and CURRENT_STATUS with the exact-head CI result and current PR #7 head.
+- [ ] Verify multi-destination selector labels and JSON-object editor/paste behavior in the actual mobile Home Assistant UI.
+- [ ] After design approval, implement and test authenticated-context enforcement, selected config-entry validation, and the mocked Contents API response/timeout matrix on both supported Core versions.
+- [ ] Obtain separate explicit approval before uploader implementation or any live GitHub write.
