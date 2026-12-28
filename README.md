@@ -2,7 +2,7 @@
 
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
-**Development status:** the integration foundation, strict schema-v1 validator/serializer, and isolated typed Core metadata report builder/adapter are implemented on open draft PRs. Python tests and Home Assistant validation passed on the latest PR #5 head in CI run `52386272374`; HACS was skipped because the repository is private. General collection, a report-generation service, and upload are not implemented.
+**Development status:** the integration foundation, strict schema-v1 validator/serializer, and isolated typed Core metadata report builder/adapter are implemented on open draft PRs. The last passing PR #5 CI run (`52386923886`) validated head `92235b2e6f2c928e85299abca5473266fcda1d95`; Python tests and Home Assistant validation passed, while HACS was skipped because the repository is private. The branch now includes a migration to the official version-matched `pytest-homeassistant` package and a minimum/current HA test matrix; that newer head is pending CI. General collection, a report-generation service, and upload are not implemented.
 
 ## Scope
 
@@ -33,7 +33,7 @@ The initial config flow only reads repository metadata to verify private visibil
 
 ## Next milestone
 
-An explicit local-only report-generation service is designed in [docs/MANUAL_REPORT_GENERATION.md](docs/MANUAL_REPORT_GENERATION.md), but is not implemented. It would return one minimal Core-metadata report only when explicitly invoked; no file persistence, startup collection, scheduling, or GitHub upload is part of that milestone.
+An explicit local-only report-generation service is designed in [docs/MANUAL_REPORT_GENERATION.md](docs/MANUAL_REPORT_GENERATION.md), but is not implemented. The proposed minimum runtime is HA Core 2026.8.0 / Python 3.14.2; CI is being expanded to test 2026.8.0 and 2026.12.4 using the official version-matched `pytest-homeassistant` package. It would return one minimal Core-metadata report only when explicitly invoked; no file persistence, startup collection, scheduling, or GitHub upload is part of that milestone.
 
 ## Documentation
 
