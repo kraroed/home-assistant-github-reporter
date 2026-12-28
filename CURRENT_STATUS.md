@@ -17,9 +17,11 @@ PRs #1–#6 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Pre
 | [#2](https://github.com/kraroed/home-assistant-github-reporter/pull/2) | `feature/integration-foundation` | `f7e80be63339a0d6fd9976c0e0ad50236ed8894b` | Config flow and private GitHub destination foundation |
 | [#3](https://github.com/kraroed/home-assistant-github-reporter/pull/3) | `docs/report-schema-v1` | `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e` | Strict report schema v1 contract |
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
-| [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `0a09a2370376e62c88c85197b21fad2f52d5305c` | Typed metadata builder, adapter, official test harness and compatibility matrix |
+| [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `f7239778b1d8f311b8a4639fc86e2304c834e6d3` | Typed metadata builder, adapter, official test harness and compatibility matrix |
+| [#6](https://github.com/kraroed/home-assistant-github-reporter/pull/6) | `feature/manual-local-report-service` | `6ab6eb35a451faa592940d87c155e329cdfa6383` | Explicit local-only report-generation service |
 
 ## Implemented
+- Explicit `github_reporter.generate_report` response service on PR #6. It is invoked manually, returns a validated JSON-native schema-v1 report, and does not upload or persist it.
 - Home Assistant integration scaffold, private-repository config flow, token masking/storage, destination options, and read-only GitHub repository validation.
 - Strict JSON schema v1 contract and matching runtime validator.
 - Deterministic compact UTF-8 serializer, duplicate-key rejection, fixed allowlists, and 256 KiB payload ceiling.
@@ -33,26 +35,25 @@ The repository metadata `permissions.push` check proves account-level repository
 - PR #2 head `f7e80be63339a0d6fd9976c0e0ad50236ed8894b`, run `52381703725`: Python tests and Home Assistant validation passed.
 - PR #3 head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`, run `52382455049`: Python tests and Home Assistant validation passed.
 - PR #4 head `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`, run `52384461440`: Python tests and Home Assistant validation passed.
-- PR #5 implementation/configuration head `8af0c855e35428ef0578d2bb679b35e7477b612d`, run `52388503976`: HA 2026.11.0 Python tests, HA 2026.12.4 Python tests, and Home Assistant validation all passed. Subsequent documentation/PR-description reconciliation advanced the branch to `0a09a2370376e62c88c85197b21fad2f52d5305c`; fresh exact-head CI is required.
+- PR #5 exact head `f7239778b1d8f311b8a4639fc86e2304c834e6d3`, run `52389135692`: HA 2026.11.0 tests, HA 2026.12.4 tests, and Home Assistant validation passed; HACS was skipped because the repository is private.
 - HACS was skipped because the repository is private; it was not passed.
 
 ## Scope and safety boundary
 - No broad HA data collection; schema v1 permits only `core_metadata`.
-- The local-only `github_reporter.generate_report` response service is implemented on draft PR #6. Initial CI exposed a manifest-version type mismatch and duplicate test entry ID; both are corrected on the latest branch head and exact-head CI is pending. It performs explicit invocation only and does not upload or persist.
+- The local-only `github_reporter.generate_report` response service is implemented on draft PR #6. Run `52390079083` on head `68fe6848edfbf0ce99e19bbccdf113abee2a7e21` passed Home Assistant validation but both Python matrix legs failed in the multi-entry lifecycle test: Home Assistant had already loaded the second entry when both were added before the first setup. The test was corrected to add the second entry after the first setup. New exact-head run `52390839074` is queued on head `6ab6eb35a451faa592940d87c155e329cdfa6383`.
 - No GitHub Contents write client, upload action, scheduler, retries, history, entities, dashboard, or automatic triggers.
 - No startup/setup/reload report generation or upload.
 - No live HA installation or runtime validation has been performed.
 - No HA configuration, devices, or user data have been modified.
 
 ## Supported runtime
-Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newer**. The second tested Core version is **2026.12.4**. Exact-head CI passed both version-matched official `pytest-homeassistant` legs. Python setup uses selector `3.14`; setup-python selects an available patch satisfying the Core minimum. Each test leg explicitly installs the `habluetooth` version pinned by that Core release's Bluetooth manifest: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4.
+Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newer**. The second tested Core version is **2026.12.4**. PR #5 exact-head CI passed both version-matched official `pytest-homeassistant` legs. PR #6's exact-head CI is still pending. Python setup uses selector `3.14`; setup-python selects an available patch satisfying the Core minimum. Each test leg explicitly installs the `habluetooth` version pinned by that Core release's Bluetooth manifest: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4.
 
 ## Next work
-1. Verify service-response and administrator-only registration behavior and lifecycle against Core 2026.11.0 and 2026.12.4 source.
-2. PR #5 description and living documentation have been reconciled with the passing implementation-head result.
-3. Obtain fresh exact-head CI on documentation head `0a09a2370376e62c88c85197b21fad2f52d5305c`.
-4. Implement the local-only `github_reporter.generate_report` action in a separate draft PR, with lifecycle, authorization, no-input, no-network, no-persistence, and response tests.
-5. Keep GitHub upload as a separate design and approval gate.
+1. Validate PR #6 correction on exact head `6ab6eb35a451faa592940d87c155e329cdfa6383`, run `52390839074`: both HA Python matrix legs and Home Assistant validation must pass.
+2. If any checks fail, inspect logs, correct the issue, and reconcile documentation/PR description before a new exact-head run.
+3. Keep the service local-only. Design GitHub upload as a separate milestone with a separate explicit approval gate.
+4. Live HA installation/invocation remains a separate user-approved validation gate.
 
 ## Open decisions beyond the next slice
 - GitHub Contents write behavior, conflict/rate-limit policy, and upload verification.
