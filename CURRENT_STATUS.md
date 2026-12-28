@@ -1,5 +1,7 @@
 # Current project status
 
+> **Superseding update — 2026-12-28:** PR #6 head `7b7179926204229faef159b19e79122967228c1f` passed exact-head run `52391237345`. Home Assistant validation, HA 2026.11.0 tests, and HA 2026.12.4 tests all passed. HACS was skipped because the repository is private. PR #6 remains open, draft, and unmerged. Older pending/in-progress run references below are historical and superseded by this result. Live HA installation/invocation remains unvalidated and requires separate approval. Next work: a separate design-only milestone for explicit manual GitHub upload; no upload implementation or operation is authorized by this status.
+
 **Last reconciled:** 2026-12-28. Verify live GitHub before relying on this snapshot.
 
 ## Product boundary
