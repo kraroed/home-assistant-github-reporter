@@ -35,7 +35,7 @@ The initial config flow only reads repository metadata to verify private visibil
 
 ## Manual GitHub upload design status
 
-PR #7 remains design-only and open/draft/unmerged. The proposal now records the documented config-entry and object selector behavior, the administrator-service context-free-call gap, the cross-version Core context propagation findings (the handler requires an authenticated administrator context; frontend-started scripts may inherit it, so direct-service-UI-only enforcement is not claimed), a detailed mocked create-only Contents API acceptance matrix, and server-side selected-destination revalidation requirements. Mobile UI validation, implementation of the specified service-context, destination-revalidation and mocked API tests, and exact-head CI for the current PR branch head remain outstanding. See [docs/MANUAL_GITHUB_UPLOAD_DESIGN.md](docs/MANUAL_GITHUB_UPLOAD_DESIGN.md). No uploader or real GitHub write is authorized.
+PR #7 remains design-only and open/draft/unmerged. Exact-head run [52394226525](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52394226525) passed Home Assistant validation and both Python matrix legs on head `1a2a9ea2cb943138531bd1f1a73f2716006ad3a0`; HACS was skipped because the repository is private. The design records Core config-entry/object selector behavior, authenticated administrator-context requirements, script context propagation, a mocked create-only Contents API acceptance matrix, and selected-destination revalidation. Mobile UI validation and implementation of the specified authorization, destination, and mocked API tests remain outstanding. No uploader or real GitHub write is authorized.
 
 ## Next milestone
 
