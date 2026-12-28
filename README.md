@@ -2,7 +2,7 @@
 
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
-**Development status:** early foundation plus isolated report schema v1 validation/serialization. Report collection and upload are not implemented.
+**Development status:** the integration foundation, strict schema-v1 validator/serializer, and isolated typed Core metadata report builder/adapter are implemented on open draft PRs. Python tests and Home Assistant validation passed on the implementation head; documentation follow-up commits are awaiting their own exact-head CI. General collection, a report-generation service, and upload are not implemented.
 
 ## Scope
 
@@ -15,11 +15,11 @@ This project reports Home Assistant data only. Multiple GitHub destinations may 
 - Requires the authenticated GitHub account to have push access to the selected private repository. GitHub's read-only repository metadata response does not prove that the fine-grained token has Contents: write; the first actual upload will verify that token scope.
 - Stores the token in config-entry data and destination preferences in options.
 - Does not make a GitHub request on Home Assistant startup.
-- Does not collect or upload Home Assistant data. The standalone schema validator/serializer is not wired into startup or an upload path.
+- An isolated adapter can construct a minimal report containing only Core and reporter integration version strings. It is not called during startup, does not collect other HA data, and is not wired to a service or upload path.
 
 ## Report contract
 
-A strict, minimal JSON report schema v1 is documented in [docs/REPORT_SCHEMA.md](docs/REPORT_SCHEMA.md), with a machine-readable [JSON Schema](docs/schemas/report-v1.schema.json). The isolated standard-library runtime validator and deterministic serializer are implemented on draft PR #4, with independent Draft 2020-12 schema tests. No Home Assistant data collector or upload path is implemented. Version 1 contains only minimal version metadata, source coverage, and bounded omission metadata.
+A strict, minimal JSON report schema v1 is documented in [docs/REPORT_SCHEMA.md](docs/REPORT_SCHEMA.md), with a machine-readable [JSON Schema](docs/schemas/report-v1.schema.json). The isolated standard-library runtime validator and deterministic serializer are implemented on draft PR #4, with independent Draft 2020-12 schema tests. The typed factory and narrow HA metadata adapter are implemented on draft PR #5. No general Home Assistant data collector, explicit report-generation service, or upload path is implemented. Version 1 contains only minimal version metadata, source coverage, and bounded omission metadata.
 
 ## Installation for development
 
