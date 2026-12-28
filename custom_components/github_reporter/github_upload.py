@@ -92,7 +92,7 @@ async def _verify_existing(
     headers: dict[str, str],
     expected: bytes,
     branch: str,
-) -> tuple[str, str] | None:
+) -> tuple[str, str | None] | None:
     """Perform the single permitted verification GET; return exact blob metadata."""
     async with session.get(
         url,
@@ -117,9 +117,9 @@ async def _verify_existing(
         content = payload.get("sha")
         commit = payload.get("commit")
         commit_sha = commit.get("sha") if isinstance(commit, dict) else None
-        if not isinstance(content, str) or not isinstance(commit_sha, str):
+        if not isinstance(content, str):
             raise UploadError("Upload outcome could not be verified")
-        return content, commit_sha
+        return content, commit_sha if isinstance(commit_sha, str) else None
 
 
 async def async_upload_report(
@@ -193,14 +193,16 @@ async def async_upload_report(
             raise UploadError("Upload outcome is unknown; do not retry automatically") from None
         if verified is not None:
             content_sha, commit_sha = verified
-            return {
+            result = {
                 "destination": f"{owner}/{repository}",
                 "branch": branch,
                 "path": path,
                 "report_id": document["report_id"],
                 "content_sha": content_sha,
-                "commit_sha": commit_sha,
             }
+            if commit_sha is not None:
+                result["commit_sha"] = commit_sha
+            return result
         if status in (409, 422):
             raise UploadError("GitHub rejected the report upload; no matching file was found")
         raise UploadError("Upload outcome is unknown; do not retry automatically")
