@@ -112,3 +112,16 @@ Schema v1 permits only the `core_metadata` source. Additional providers require 
 - Whether private-only destinations are mandatory for the first release or public destinations can be supported safely with a strong disclosure gate.
 - First report path/rotation model and local upload-history retention.
 - Schedule model and event sources for later phases.
+
+
+## Implemented report v1 validation layer
+
+The pure module `custom_components/github_reporter/report.py` now implements:
+- Exact-key validation for the root, nested version objects, coverage records, and omission records.
+- Fixed schema identifier/version, UUIDv4 report ID, UTC timestamp shape and calendar validation.
+- Version string limits, source/status/reason allowlists, unique source IDs, unique omission pairs, and strict bounded integer counts.
+- JSON parsing with duplicate object-key rejection.
+- Deterministic compact UTF-8 serialization with stable key ordering and non-finite values disabled.
+- Final encoded payload-size enforcement.
+
+The module is deliberately isolated: it does not access Home Assistant objects, config entries, network clients, or GitHub. Integration setup does not call it. It is not a collector, report factory, service, or uploader. Automated tests are in `tests/test_report.py`; exact-head CI evidence is recorded in `CURRENT_STATUS.md` after completion.
