@@ -1,10 +1,10 @@
-> **Current PR #7 validation (2026-12-28):** Corrected latest head `12c0768d2a7ce7ea0418adf853a3ea9118058b26` passed exact-head run [52403756343](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52403756343): Home Assistant validation and Python tests on HA Core 2026.11.0 and 2026.12.4 all passed; HACS was skipped because the repository is private. This run includes the malformed-201 fixture correction (`_MalformedJsonResponse(201)`), malformed-response verification behavior, and redirect suppression. No real GitHub report upload or live Home Assistant change has occurred.
+> **Latest PR #7 exact-head CI — 2026-12-28:** Head `46a074f1c5c9ac668a8b224cf189966e8aca8847` passed run [52411498612](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52411498612): Home Assistant validation and Python tests on Core 2026.11.0 and 2026.12.4 passed. HACS validation was skipped because the repository is private; it has not passed. No live Home Assistant installation or real GitHub report upload has occurred.
 
 > **PR #6 implementation validation:** Exact-head run [52391237345](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52391237345) passed on implementation head `7b7179926204229faef159b19e79122967228c1f`: Home Assistant validation and both Python test legs passed; HACS was skipped because the repository is private. Later PR #6 documentation-only commits are not covered by that run.
 
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
-**Development status:** The integration foundation, strict schema-v1 validator/serializer, typed Core metadata report builder/adapter, and explicit local-only report service are implemented on open draft PRs. PR #5 and PR #6 implementation milestones have passed their recorded exact-head CI gates. The separate manual `github_reporter.upload_report` service is implemented on PR #7. Its latest corrected head `12c0768d2a7ce7ea0418adf853a3ea9118058b26` passed exact-head CI run `52403756343` (HA validation and both supported Core test legs; HACS skipped because private). General HA data collection remains out of scope for schema v1.
+**Development status:** The integration foundation, strict schema-v1 validator/serializer, typed Core metadata report builder/adapter, and explicit local-only report service are implemented on open draft PRs. PR #5 and PR #6 implementation milestones have passed their recorded exact-head CI gates. The separate manual `github_reporter.upload_report` service is implemented on PR #7. Latest PR #7 head `46a074f1c5c9ac668a8b224cf189966e8aca8847` passed exact-head CI run `52411498612` (HA validation and both supported Core test legs; HACS skipped because private). General HA data collection remains out of scope for schema v1.
 
 ## Scope
 
@@ -35,7 +35,7 @@ The initial config flow only reads repository metadata to verify private visibil
 
 ## Manual GitHub upload implementation
 
-The separate `github_reporter.upload_report` service is implemented on PR #7. It accepts a supplied schema-v1 JSON object and one explicitly selected configured destination, enforces authenticated administrator context, revalidates destination settings, and performs at most one create-only GitHub Contents PUT with at most one exact-byte verification GET. It never generates a report, overwrites a path, retries automatically, or uploads during startup. See [docs/MANUAL_GITHUB_UPLOAD.md](docs/MANUAL_GITHUB_UPLOAD.md). Exact-head CI passed on `e4677b38b860294365ab2b96f84679c3f11f7884` (run `52402924667`); newer transport hardening is awaiting its own exact-head CI. Mobile service-editor validation and live use remain separate gates.
+The separate `github_reporter.upload_report` service is implemented on PR #7. It accepts a supplied schema-v1 JSON object and one explicitly selected configured destination, enforces authenticated administrator context, revalidates destination settings, and performs at most one create-only GitHub Contents PUT with at most one exact-byte verification GET. It never generates a report, overwrites a path, retries automatically, or uploads during startup. See [docs/MANUAL_GITHUB_UPLOAD.md](docs/MANUAL_GITHUB_UPLOAD.md). Latest transport-hardening and documentation head passed exact-head CI run `52411498612`; HACS was skipped because the repository is private. Mobile service-editor validation and live use remain separate gates.
 
 ## Next milestone
 
@@ -53,6 +53,10 @@ The implemented local-only report-generation service is documented in [docs/LOCA
 - Data sources: docs/DATA_SOURCES.md
 - Testing: docs/TESTING.md
 - Current status: CURRENT_STATUS.md
+
+## Marketplace installation status
+
+The integration is not yet installable through Home Assistant Marketplace. The repository is private, and its default `main` branch currently contains only the original README; the complete integration and HACS metadata are on the stacked feature branch. Marketplace readiness requirements and the approval-gated distribution sequence are tracked in [docs/MARKETPLACE_READINESS.md](docs/MARKETPLACE_READINESS.md). Do not ask the user to validate the mobile service editor until Marketplace installation is available.
 
 ## Safety
 
