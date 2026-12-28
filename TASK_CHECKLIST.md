@@ -15,9 +15,12 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Confirm supported HA/Core/Python versions.
 - [x] Select provisional fine-grained PAT authentication and document token scope.
 - [x] Define one-config-entry-per-private-repository destination model.
-- [ ] Define versioned report schema and deterministic naming.
-- [ ] Define explicit source/field allowlists and record/payload limits.
-- [ ] Define redaction policy and adversarial tests.
+- [x] Specify versioned report schema v1 and stable schema identifier.
+- [x] Specify explicit top-level, source, and omission-reason allowlists for v1.
+- [x] Specify field bounds, strict unknown-field rejection, and 256 KiB serialized payload cap.
+- [x] Specify privacy exclusions and adversarial schema/serialization test cases.
+- [ ] Implement and execute schema validation and strict serialization tests.
+- [ ] Define redaction behavior for future text-bearing sources and test it.
 - [x] Add initial GitHub owner/repository and path validation.
 - [ ] Define API rate-limit, retry/backoff, idempotency, and upload-history behavior.
 - [ ] Define runtime unload and future event-listener lifecycle.
@@ -33,18 +36,20 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Add services/entities only where they improve usability.
 
 ## Reporting engine
-- [ ] Define schema-versioned JSON envelope.
+- [x] Document schema-versioned JSON envelope v1.
+- [ ] Implement strict version-1 model/validator from the checked-in JSON Schema.
 - [ ] Implement bounded collection interface and provider contracts.
-- [ ] Implement redaction before serialization.
-- [ ] Implement Markdown summary renderer.
-- [ ] Implement payload and record caps with omission metadata.
+- [ ] Implement redaction before serialization for any future text-bearing provider.
+- [ ] Implement deterministic UTF-8 JSON serialization.
+- [ ] Implement 256 KiB payload cap and bounded omission metadata.
 - [ ] Implement deterministic paths and idempotent upload.
 - [ ] Verify uploaded content without exposing credentials.
 - [ ] Implement local delivery history and retention.
 
 ## Home Assistant data providers
-- [ ] Core version and minimal platform metadata.
-- [ ] Config-entry/integration setup summaries.
+- [x] Specify Core metadata as the sole initial report source.
+- [ ] Implement Core version metadata provider.
+- [ ] Config-entry/integration setup summaries (separate privacy review first).
 - [ ] Entity availability aggregates and explicit allowlisted metadata.
 - [ ] Automation/script status summaries.
 - [ ] Device/service summaries.
@@ -55,10 +60,10 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 ## Quality and release
 - [x] Add 24 initial unit/config-flow tests for the integration foundation.
 - [x] Add CI workflow for Python tests, hassfest, and conditional HACS validation.
-- [x] Pass Python tests on code commit `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` (24 passed; run `52380728107`).
-- [x] Pass hassfest on the same code commit/run.
+- [x] Pass Python tests and hassfest on PR #2 exact head `f7e80be63339a0d6fd9976c0e0ad50236ed8894b` (run `52381703725`).
+- [x] Record HACS as skipped while repository is private; do not describe it as passed.
+- [ ] Add executable schema validation, serializer, boundary, and adversarial privacy tests.
 - [ ] Run HACS validation after the repository becomes public; do not change repository visibility just to satisfy CI.
-- [ ] Expand privacy and GitHub API failure tests.
 - [ ] Install on user's HA OS and validate initial disabled/no-upload behavior.
 - [ ] Validate private test-repository report upload after implementation and explicit approval.
 - [ ] Prepare release notes and exact tag/manifest version check.
