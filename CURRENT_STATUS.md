@@ -118,3 +118,20 @@ Earlier exact-head run `52381459661` also passed 24 Python tests and hassfest on
 - Tests cover valid statuses/reasons, unknown fields, malformed IDs/timestamps, duplicates, counts, duplicate JSON keys, deterministic output, and payload boundary.
 
 The report collector, Core metadata provider, Home Assistant service, GitHub write client, and upload flow remain unimplemented. No live Home Assistant validation has occurred.
+
+
+## Latest continuation — 2026-12-28 (PR #4 CI and schema parity)
+
+### Exact-head CI
+- PR #4 workflow run `52383205414` completed with overall conclusion `success`.
+- Python tests job `162028756655`: passed, including compile and pytest steps.
+- Home Assistant validation job `162028756051`: passed.
+- HACS validation job `162028759253`: skipped because the repository is private; this is not a pass.
+- The run was requested for previously recorded PR #4 head `dad55f30539d1cc44313b11bb435b8df71d03bb4`. The next parity-fix commit must receive its own exact-head CI run.
+
+### Schema/runtime parity findings
+- Runtime timestamp validation previously accepted fractional-second strings longer than the JSON Schema's `maxLength: 40`; runtime validation now enforces the same 40-character maximum.
+- The JSON Schema's `schema_version` previously used only `const: 1`, which can admit the numerically equivalent JSON number `1.0` under JSON Schema number equality. It now explicitly requires `type: integer` as well.
+- Added a test-only `jsonschema` dependency and independent Draft 2020-12 schema checks. No runtime dependency was added.
+- Added tests for schema meta-validation, format checking, valid report acceptance, float schema-version rejection, and overlong timestamp rejection.
+- The report builder/provider remains the next implementation milestone and is still not present. No collection or upload path has been wired into setup or startup.
