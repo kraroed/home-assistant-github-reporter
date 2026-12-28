@@ -1,4 +1,4 @@
-> **Current update — 2026-12-28:** PR #7 now includes the initial manual GitHub upload implementation and mocked transport tests. The preceding design-only head `855b91a625cdc570cab7556f9941bbc490dcf5cc` passed exact-head run [52401315219](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52401315219): HA validation and both Python test legs passed; HACS was skipped because the repository is private. Implementation commits are newer and await exact-head CI. PRs #1–#7 remain open, draft, and unmerged. No live HA change or real GitHub report write has occurred.
+> **Current update — 2026-12-28:** PR #7's uploader implementation head `5866c6d36f314c10c4ef19e9d1b32e392c0848e4` passed exact-head run [52402635771](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52402635771): Home Assistant validation and Python tests on Core 2026.11.0 and 2026.12.4 passed; HACS was skipped because the repository is private. Follow-up documentation commits will be revalidated at their exact head. PRs #1–#7 remain open, draft, and unmerged. No live HA change or real GitHub report write has occurred.
 
 # Current project status
 
@@ -94,6 +94,6 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 - [x] Add at most one verification GET for ambiguous outcomes; compare exact bytes; never retry PUT automatically.
 - [x] Add mocked tests for create-only success, idempotency, byte conflict, unexpected 200, timeout, server error, missing file, invalid report/destination, unloaded destination, and missing user context.
 - [x] Extend tests for authenticated administrator success, non-admin rejection, and malformed owner/repository/token/branch/report-directory settings.
-- [ ] Pass exact-head CI for the implementation revision on HA Core 2026.11.0 and 2026.12.4 plus Home Assistant validation; HACS remains skipped while private.
+- [x] Pass exact-head CI for uploader implementation head `5866c6d36f314c10c4ef19e9d1b32e392c0848e4`, run `52402635771`: both HA Core test legs and Home Assistant validation passed; HACS was skipped because the repository is private.
 - [ ] Validate the service selectors and report paste workflow in the user's mobile HA frontend.
 - [ ] Obtain separate explicit approval before any live report upload. No upload has occurred.
