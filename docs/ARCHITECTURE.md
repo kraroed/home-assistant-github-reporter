@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** integration foundation implemented on `feature/integration-foundation`; report schema v1 is specified on `docs/report-schema-v1`. Report collection, serialization, and upload do not exist yet.
+**Status:** integration foundation and report schema v1 contract are implemented on their stacked draft branches. PR #4 adds an isolated runtime validator and deterministic serializer with independent schema tests. Report collection and upload do not exist yet.
 
 ## Implemented foundation
 
@@ -70,7 +70,7 @@ The first version is intentionally JSON-only and metadata-only:
 - Bounded omission counters using controlled reason codes.
 - No free-text fields, extension maps, or arbitrary attributes.
 
-Schema v1 permits only the `core_metadata` source. Additional providers require a reviewed schema change or a new schema version; they cannot introduce new source IDs or data fields silently. Every object rejects unknown properties. The final UTF-8 JSON payload is capped at 256 KiB. The schema and contract specify behavior; no runtime validator or serializer is implemented yet.
+Schema v1 permits only the `core_metadata` source. Additional providers require a reviewed schema change or a new schema version; they cannot introduce new source IDs or data fields silently. Every object rejects unknown properties. The final UTF-8 JSON payload is capped at 256 KiB. The runtime validator and deterministic serializer are implemented in `custom_components/github_reporter/report.py` on PR #4. They remain isolated from Home Assistant startup and GitHub transport; no collector or uploader exists.
 
 ## Data flow
 
