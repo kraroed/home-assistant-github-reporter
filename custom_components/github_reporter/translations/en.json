@@ -12,7 +12,7 @@
         "data_description": {
           "owner": "The GitHub account or organization that owns the repository.",
           "repository": "The private repository that will receive Home Assistant reports.",
-          "token": "Use a fine-grained token limited to this repository with Contents: write. The token is stored in config-entry data and is never included in reports."
+          "token": "Use a fine-grained token limited to this repository with Contents: write. The token is stored in config-entry data and is never included in reports. Setup checks repository visibility and account access; GitHub does not expose a read-only check of the token's write scope."
         }
       }
     },
@@ -20,7 +20,7 @@
       "invalid_repository": "Enter a valid GitHub owner and repository name.",
       "invalid_auth": "GitHub rejected this token. Check that it is active.",
       "repository_not_found": "The repository was not found or is not visible to this token.",
-      "insufficient_permissions": "The token must have push access to this repository. Check its repository selection and permissions.",
+      "insufficient_permissions": "The authenticated GitHub account must have push access. The token's Contents: write scope cannot be verified until an actual report upload.",
       "private_repository_required": "The initial setup requires a private GitHub repository.",
       "cannot_connect": "Could not validate access with GitHub. Try again later."
     }
