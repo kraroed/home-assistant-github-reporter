@@ -19,7 +19,7 @@ from custom_components.github_reporter.const import (
 
 
 @pytest.mark.asyncio
-async def test_config_flow_validates_before_creating_entry(hass) -> None:
+async def test_config_flow_validates_before_creating_entry(hass, enable_custom_integrations) -> None:
     with patch(
         "custom_components.github_reporter.config_flow.async_validate_repository"
     ) as validate:
@@ -42,7 +42,7 @@ async def test_config_flow_validates_before_creating_entry(hass) -> None:
 
 
 @pytest.mark.asyncio
-async def test_options_flow_stores_non_secret_preferences(hass) -> None:
+async def test_options_flow_stores_non_secret_preferences(hass, enable_custom_integrations) -> None:
     entry = MockConfigEntry(
         domain=DOMAIN,
         data={
