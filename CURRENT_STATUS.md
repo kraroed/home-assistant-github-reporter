@@ -201,3 +201,7 @@ The report collector, Core metadata provider, Home Assistant service, GitHub wri
 
 ## Documentation follow-up CI gate
 The implementation head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` passed run `52385808696` (Python tests and Home Assistant validation passed; HACS skipped because the repository is private). Subsequent documentation reconciliation commits have advanced PR #5 to `6fcb700e476029faba4ce84317b0d3f7697c4f70` and will require a fresh exact-head CI result before the current PR head is considered validated. No live HA runtime validation or upload has occurred.
+
+
+## Current documentation/design head — CI gate
+PR #5 advanced after the successful run `52386272374` to head `903b24489bebb87d7ee56a82e698eba0998c4a14`. This head adds the proposed manual local report-generation design and reconciles the supporting documentation/checklist. The previous run does not validate this newer head. Obtain a new exact-head Python test and Home Assistant validation result before treating the branch tip as CI-passed. No service implementation, live HA validation, or upload has occurred.
