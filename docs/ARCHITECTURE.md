@@ -1,12 +1,12 @@
 # Architecture
 
-**Status:** proposed design with initial implementation choices recorded in [DECISIONS.md](DECISIONS.md). No production implementation exists yet.
+**Status:** proposed architecture with the first integration foundation implemented on `feature/integration-foundation`. Report collection and upload do not exist yet.
 
-## Component boundaries
+## Implemented foundation\n\n- `custom_components/github_reporter/manifest.json` declares the `github_reporter` config-flow integration.\n- `config_flow.py` accepts a GitHub owner, private repository, and fine-grained token. The token field is password-masked.\n- `github.py` uses Home Assistant's shared aiohttp session to read repository metadata from the fixed GitHub.com API host. It requires the repository's `private` field and `permissions.push` to be true.\n- The setup check is read-only; it does not create a test file, call the Contents write API, or collect Home Assistant data.\n- `options` stores only a branch and validated relative report directory.\n- `async_setup_entry` intentionally performs no network request.\n- The initial tests and CI workflow are authored; exact-head results remain pending.\n\n## Component boundaries
 
 1. **Config flow / destination registry**
    - One Home Assistant config entry represents one GitHub repository destination in the first implementation.
-   - Config flow collects the required repository identity and credential, then validates access without uploading diagnostic data.
+   - Config flow collects the required repository identity and credential, then validates private-repository visibility and push access without uploading diagnostic data.
    - Optional source selection, branch/path, report format, and schedule belong in options, not credential fields.
    - Destination creation never implicitly enables or uploads reports.
 2. **Credential provider**
@@ -93,7 +93,7 @@ Avoid user names, addresses, precise location, credentials, raw config, arbitrar
 
 ## Decisions still required
 
-- Exact supported HA/Core/Python versions.
+- Exact supported HA/Core/Python versions (not yet declared).
 - Whether the first report is JSON-only or paired with Markdown.
 - Exact first-party Home Assistant data providers and stable public APIs.
 - Whether private-only destinations are mandatory for the first release or public destinations can be supported safely with a strong disclosure gate.
