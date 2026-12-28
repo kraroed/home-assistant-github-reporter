@@ -78,14 +78,25 @@ Current Home Assistant developer guidance documents response-capable actions thr
 - UI/dashboard cards, entities, notifications, or automatic status sensors.
 - Public GitHub repositories.
 
-## Decisions still open before implementation
+## Resolved compatibility decision and remaining implementation gates
 
-1. Declare minimum supported Home Assistant Core and Python versions.
-2. Verify the service-response API contract and the expected user-facing way to inspect/copy its response on those versions.
-3. Decide the exact service registration location and error surface from current Home Assistant developer guidance.
-4. Confirm the `async_register_admin_service` behavior and supported-version import/signature; the action must reject non-admin callers.
+**Proposed minimum supported runtime:** Home Assistant Core 2026.8.0 and Python 3.14.2 or newer. The upstream Core tag `2026.8.0` was inspected directly: it contains `homeassistant.core.SupportsResponse.ONLY` and `homeassistant.helpers.service.async_register_admin_service`; its `pyproject.toml` declares `requires-python = ">=3.14.2"`.
 
-No implementation should begin until these points are resolved and the design is reviewed.
+The test suite is being migrated to Home Assistant's official version-matched `pytest-homeassistant` package. CI will test package/HA versions 2026.8.0 (minimum) and 2026.12.4 (current release as of 2026-12-28), both on Python 3.14.2. The new matrix is pending exact-head CI; do not claim compatibility until both legs pass.
+
+The official package migration replaces `pytest-homeassistant-custom-component`, changes imports to `pytest_homeassistant`, and removes the obsolete Bluetooth fixture override. The `hass` fixture enables custom integrations by default, so redundant `enable_custom_integrations` fixture parameters are removed.
+
+### Remaining implementation gates
+1. Pass the minimum/current HA test matrix and resolve any compatibility failures.
+2. Verify the service-response behavior and lifecycle through automated tests on both matrix versions.
+3. Implement service registration and lifecycle in a separate draft PR, with focused unit and lifecycle tests.
+4. Keep live installation and invocation in the user's HA instance behind a separate explicit approval gate.
+
+The service should be registered once while at least one config entry is loaded and removed when the final active config entry unloads. Additional entries must not register duplicate handlers. Registration must not call the metadata adapter or generate a report. The handler delegates to the existing metadata adapter, factory, validator, and serializer; it must not duplicate schema construction.
+
+`async_register_admin_service` checks administrator access for callers with a user context. Context-free system/automation calls follow the helper's own semantics; tests and documentation must not claim that every context-free call is rejected.
+
+No service implementation, live HA installation, report persistence, or upload is authorized by this design update.
 
 ## Home Assistant developer references
 - [Actions in integrations — response data and `SupportsResponse`](https://developers.home-assistant.io/docs/core/integration/actions/)
