@@ -6,7 +6,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Create standalone private GitHub repository.
 - [x] Establish `main` as default branch.
 - [ ] Merge initial living handbook after review.
-- [ ] Add MIT license file.
+- [x] Add MIT license file.
 - [ ] Add contribution guidance and issue templates where useful.
 - [ ] Add repository topics and HACS metadata after integration scaffold exists.
 
