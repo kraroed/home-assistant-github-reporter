@@ -188,3 +188,14 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Correct CI-discovered `AwesomeVersion` normalization in the metadata adapter.
 - [x] Give lifecycle test entries distinct UUIDs.
 - [ ] Verify both corrections in the new exact-head CI run.
+
+
+## PR #6 lifecycle CI correction — 2026-12-28
+- [x] Inspect failed exact-head run `52390079083` on `68fe6848edfbf0ce99e19bbccdf113abee2a7e21`.
+- [x] Confirm Home Assistant validation passed; both HA 2026.11.0 and 2026.12.4 test legs failed only in `test_service_stays_registered_until_last_entry_unloads`.
+- [x] Diagnose fixture ordering: adding both entries before setting up the first allows HA's initial integration setup to load both; the test then incorrectly attempts to set up an already-loaded second entry.
+- [x] Correct test to add/setup the first entry before adding and setting up the second entry.
+- [x] Commit correction as `6ab6eb35a451faa592940d87c155e329cdfa6383`.
+- [ ] Pass exact-head CI run `52390839074` on corrected head, including both HA matrix legs and Home Assistant validation.
+- [ ] Update PR #6 description and mark implementation validation complete only after exact-head CI passes.
+- [ ] Live HA installation/invocation remains a separate explicit approval gate.
