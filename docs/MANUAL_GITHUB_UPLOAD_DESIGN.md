@@ -187,9 +187,9 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 
 ## 11. Open design decisions before implementation
 
-1. The Core-side `config_entry` selector contract is confirmed in Core 2026.11.0 and 2026.12.4; verify frontend display of entry titles and filter behavior in the service UI.
-2. Require a non-null user context and rely on the admin helper to reject non-admin users. The helper explicitly permits context-free calls, so the upload handler must reject missing `context.user_id`; determine whether parent-context checks are needed to prevent admin-context automation/script invocation without blocking an intentional UI-triggered workflow.
-3. Use a JSON-native object input with Home Assistant's object selector; verify the UI's ability to enter/paste nested schema-v1 data and retain strict runtime validation. Do not use a serialized JSON string as the default contract.
+1. The Core-side `config_entry` selector contract and documented frontend behavior are confirmed: the selector filters entries by integration and returns one config-entry ID. A real UI check is still required to confirm the displayed labels for multiple configured entries on the user's installed Core/frontend build.
+2. Require a non-null admin user context. The admin helper alone permits context-free calls. Context also carries `parent_id`; use the proposed direct-call policy (`user_id` present, admin, and `parent_id` absent) only if tests on both supported Core versions prove that direct UI action calls satisfy it while script/automation child calls do not. If that distinction is not reliable, do not claim UI-only behavior; stop and revise the security boundary before implementation.
+3. Use a JSON-native object input with Home Assistant's object selector. Without `fields`, the documented selector is a YAML editor with syntax highlighting and accepts arbitrary YAML values; JSON-formatted report text is valid YAML input. Validate the pasted value as a dictionary and run the strict schema-v1 validator/serializer. A phone UI paste/edit check is still required. Do not use a serialized JSON string selector as the default contract.
 4. Confirm the GitHub Contents API's exact existing-path and ambiguous-timeout response behavior with mocked fixtures based on current official documentation.
 5. Decide whether the first upload result should include a browser URL or only the repository/path/commit identifiers.
 6. Reuse the existing report-directory default (`home-assistant-reports`) and existing options; no config-flow change is expected.
@@ -209,3 +209,30 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 - Inspected `homeassistant/helpers/service.py` at both tags: `async_register_admin_service` checks the caller's user when `context.user_id` is present and rejects unknown/non-admin users, but intentionally skips the check when `user_id` is absent. Therefore upload must explicitly reject a missing user context if context-free system/automation calls are to be disallowed. Admin-context automation/script calls remain an open policy/compatibility question; do not claim the helper alone enforces UI-only execution.
 - Inspected the existing integration config flow: destination owner/repository/token are in config-entry data; branch and report directory are in options. The current report directory default is `home-assistant-reports`; existing `is_valid_report_directory` rejects unsafe root segments. Reuse these contracts rather than adding new settings.
 - Inspected the existing `report.py`: `validate_report` enforces exact keys, UUIDv4, UTC timestamp, bounded versions and arrays, and closed source/reason enums; `serialize_report` validates again and enforces the 262,144-byte ceiling. A JSON-native object input is the better fit than requiring the user to paste a JSON string; use the existing validator and serializer rather than duplicate validation.
+
+
+## 13. Frontend selector and service-context review (2026-12-28)
+
+### Selector UI contract
+
+- Home Assistant's current selector documentation (shown as Core 2026.12.4) confirms that `config_entry` presents a configuration-entry picker, returns the selected entry ID, and supports an `integration` filter. This supports the proposed `config_entry: { integration: github_reporter }` field for selecting one destination.
+- The `object` selector documentation confirms that an unconfigured object selector accepts YAML in a syntax-highlighted editor and returns the entered data; when `fields` are supplied, it renders a structured form instead. The schema-v1 report is nested and closed, so the initial proposal keeps the simpler YAML editor rather than attempting to duplicate the full report schema as UI fields. JSON syntax is valid YAML, allowing the locally reviewed JSON report to be pasted without a JSON-to-YAML conversion step.
+- The documentation establishes selector capabilities, not the exact visual layout on this user's phone. Before implementation/live use, test the service editor on the supported Home Assistant frontend: two configured destinations must be distinguishable, the picker must return the intended entry ID, and the report editor must accept/preserve a complete schema-v1 JSON object when pasted from the local generation response. If the mobile editor is impractical, revisit a dedicated review/transfer UX rather than weakening validation.
+
+### Service context and execution boundary
+
+- Inspected Home Assistant Core 2026.12.4 `Context`: it carries `user_id`, `parent_id`, and `origin_event`. The admin service wrapper checks the referenced user when `user_id` is set and rejects unknown/non-admin users, but it does not reject a missing user ID.
+- Therefore the upload handler must explicitly reject a missing user context in addition to using `async_register_admin_service`. This prevents context-free system calls from bypassing the intended human authorization gate.
+- A non-null admin `user_id` alone does not prove a direct UI invocation. The proposed additional guard is to require `parent_id is None`, but this is not yet accepted as a proven UI-only discriminator. It must be tested against direct service invocation from the frontend, scripts, manually run automations, triggered automations, and context-free calls on both Core 2026.11.0 and 2026.12.4. Do not infer caller type from `origin_event` without a verified contract.
+- If those tests cannot reliably distinguish a direct user action from a script/automation invocation, the honest supported contract must be described as admin-authorized service invocation, not UI-only. In that case, keep the integration itself free of schedules, triggers, background tasks, retries, and automatic generate+upload behavior, and document that an administrator can deliberately invoke the service from an automation/script. Do not claim the service technically prevents such caller-configured automation.
+
+### Remaining gates
+
+1. Confirm multiple-entry labels and the YAML object editor on the user's actual mobile Home Assistant frontend.
+2. Add automated context tests for direct user service calls, non-admin calls, context-free calls, script child calls, manual automation runs, and trigger-originated automation calls across both supported Core versions.
+3. Confirm whether the `parent_id` policy is stable enough to enforce; otherwise explicitly scope the guarantee to admin authorization and absence of integration-created automation.
+4. Continue mocked Contents API response/timeout contract review. No real GitHub write or live HA change is authorized.
+
+Additional references:
+- [Home Assistant selector documentation — config entry selector](https://www.home-assistant.io/docs/blueprint/selectors/#config-entry-selector)
+- [Home Assistant selector documentation — object selector](https://www.home-assistant.io/docs/blueprint/selectors/#object-selector)
