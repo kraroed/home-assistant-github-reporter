@@ -246,3 +246,14 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Correct the design contract to authenticated administrator context, not direct-service-UI-only; context-free and non-admin calls must be rejected.
 - [ ] Test direct calls, frontend-started scripts, manual and triggered automations, and context-free calls across both supported Core versions.
 - [ ] Re-run exact-head CI for the latest PR #7 documentation revision.
+
+## Cross-version authorization and mocked upload test review — 2026-12-28
+- [x] Recheck Core `Context`, frontend connection context, frontend script execution, script child-service propagation, and admin service wrapper against HA 2026.11.0 and 2026.12.4.
+- [x] Confirm admin wrapper validates known/admin user only when `context.user_id` is present; explicit missing-user rejection belongs in the upload handler.
+- [x] Reject `parent_id` as a direct-UI-only discriminator; authenticated frontend-started scripts preserve the user context.
+- [x] Add explicit authorization test cases for administrator, non-admin, missing user, unknown user, frontend-started script, and trigger-originated automation.
+- [x] Add mocked Contents API acceptance matrix covering 201, unexpected 200, 409/422, 5xx, timeout, verification GET, exact bytes, and no second PUT.
+- [ ] Implement and pass the authorization tests on both supported Core versions after the design is approved.
+- [ ] Implement and pass the mocked Contents API tests after the design is approved.
+- [ ] Verify destination selector labels and report editor usability in the actual mobile HA UI.
+- [ ] Obtain exact-head CI for the current PR #7 head before considering this documentation revision validated.
