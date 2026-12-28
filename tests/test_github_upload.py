@@ -75,7 +75,6 @@ def _existing_payload(report: dict, path: str, *, different: bool = False) -> di
         "path": path,
         "sha": "blob-sha",
         "content": base64.b64encode(raw).decode("ascii"),
-        "commit": {"sha": "commit-sha"},
     }
 
 
@@ -282,3 +281,67 @@ async def test_upload_service_rejects_missing_authenticated_user_context(hass):
             return_response=True,
             context=Context(),
         )
+
+
+@pytest.mark.asyncio
+async def test_unexpected_200_is_verified_not_assumed_success(hass):
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    report = _report()
+    path = f"ha-reports/v1/2026/12/28/{report['report_id']}.json"
+    session = MagicMock()
+    session.put.return_value = _Response(200)
+    session.get.return_value = _Response(200, _existing_payload(report, path))
+
+    with patch(
+        "custom_components.github_reporter.github_upload.async_get_clientsession",
+        return_value=session,
+    ):
+        result = await async_upload_report(hass, entry, report)
+
+    assert result["content_sha"] == "blob-sha"
+    assert "commit_sha" not in result
+    session.put.assert_called_once()
+    session.get.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_verification_failure_returns_unknown_without_second_put(hass):
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    session = MagicMock()
+    session.put.return_value = _Response(500)
+    session.get.side_effect = asyncio.TimeoutError
+
+    with (
+        patch(
+            "custom_components.github_reporter.github_upload.async_get_clientsession",
+            return_value=session,
+        ),
+        pytest.raises(UploadError, match="outcome is unknown"),
+    ):
+        await async_upload_report(hass, entry, _report())
+
+    session.put.assert_called_once()
+    session.get.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_unloaded_destination_is_rejected_before_network(hass):
+    entry = _entry()
+    entry.add_to_hass(hass)
+    session = MagicMock()
+
+    with (
+        patch(
+            "custom_components.github_reporter.github_upload.async_get_clientsession",
+            return_value=session,
+        ),
+        pytest.raises(UploadError, match="not available"),
+    ):
+        await async_upload_report(hass, entry, _report())
+
+    session.put.assert_not_called()
+    session.get.assert_not_called()
