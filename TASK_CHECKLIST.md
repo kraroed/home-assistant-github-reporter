@@ -320,8 +320,18 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add authenticated administrator success and non-admin rejection tests for the upload action.
 - [x] Expand destination tests to cover malformed owner, repository, token, branch, and report-directory settings.
 - [x] Add a wrong-integration config-entry rejection test.
-- [ ] Run exact-head CI on the latest implementation commit: both HA Core test legs and Home Assistant validation must pass; HACS will remain skipped while private.
+- [x] Pass exact-head CI on documentation-inclusive head `e4677b38b860294365ab2b96f84679c3f11f7884`, run `52402924667`: both HA Core test legs and Home Assistant validation passed; HACS was skipped because the repository is private.
+- [x] Harden malformed 201 response handling and disable HTTP redirects for the create and verification requests.
+- [x] Add malformed-201 response verification regression test.
+- [ ] Pass exact-head CI for the transport-hardening commit and regression test.
 - [ ] Perform mobile service-editor validation after CI, without invoking a real upload.
 - [ ] Obtain separate explicit approval before any real GitHub report write. No real upload has occurred.
 
 - [x] Correct initial validation findings before the passing run: fix escaped service constant/translation JSON and construct `Unauthorized` with the Home Assistant `Context` argument.
+
+## Transport hardening follow-up — 2026-12-28
+- [x] Treat unreadable/malformed JSON from a possible `201 Created` response as ambiguous and perform at most one exact-byte verification GET.
+- [x] Disable HTTP redirects on the PUT and verification GET to keep request behavior pinned to the fixed API host.
+- [x] Add a mocked regression test asserting malformed `201` response is verified once and neither request follows redirects.
+- [ ] Pass exact-head CI on the latest branch head; do not rely on the prior run because this follow-up includes code and test changes.
+- [ ] Validate mobile service-editor selector labels and JSON-object paste behavior after CI passes.
