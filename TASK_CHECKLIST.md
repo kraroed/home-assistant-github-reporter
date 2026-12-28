@@ -354,3 +354,19 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] HACS skipped because the repository is private (not counted as passed).
 - [ ] Perform user-side mobile service-editor validation of destination labels and JSON object paste/edit behavior; do not invoke upload.
 - [ ] Obtain separate explicit approval before any real GitHub report write.
+
+
+## Marketplace installation readiness — 2026-12-28
+- [x] Confirm root `README.md`, `hacs.json`, and `info.md` exist on PR #7's feature branch.
+- [x] Confirm exactly one integration directory exists under `custom_components/` and its manifest contains required identity/version metadata.
+- [x] Confirm PR #7 latest exact-head CI run `52411498612` passed Home Assistant validation and both Python matrix legs.
+- [x] Document Marketplace Add from link requirements separately from general catalog inclusion in `docs/MARKETPLACE_READINESS.md`.
+- [ ] Prepare approved Home Assistant brand icon and complete brand registration/validation.
+- [ ] Set an accurate GitHub repository description and relevant topics after approval.
+- [ ] Obtain explicit approval before making the repository public.
+- [ ] Obtain explicit approval before integrating the reviewed implementation into the default `main` branch; keep PRs #1–#7 open/draft/unmerged until then.
+- [ ] Run HACS Action on a public candidate; resolve all findings without ignored checks.
+- [ ] Confirm the complete integration tree is available from the default branch and rerun hassfest plus the supported Python matrix there.
+- [ ] Add the repository through Home Assistant Marketplace → Add from link and install only after the above gates pass.
+- [ ] Only after installation, perform mobile Actions-editor validation without executing the upload service.
+- [ ] Treat a full GitHub release and `hacs/default` catalog submission as a separate optional milestone requiring explicit approval.
