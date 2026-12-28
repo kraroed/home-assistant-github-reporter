@@ -18,7 +18,7 @@ Phase 2 — integration foundation, initial implementation in progress.
 - User-initiated setup form for GitHub owner, private repository, and fine-grained token.
 - Password-masked token input.
 - Read-only GitHub repository metadata validation using Home Assistant's shared aiohttp session.
-- Requires the configured repository to be private and API-reported push permission to be true.
+- Requires the configured repository to be private and API-reported account-level `permissions.push` to be true. This does not prove the token itself has Contents: write; the first actual upload must verify token scope.
 - Config-entry data stores owner, repository, and token; options store branch and dedicated report directory.
 - Branch and report-directory path validation.
 - Integration setup/unload stubs make no outbound requests.
