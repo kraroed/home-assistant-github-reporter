@@ -98,3 +98,8 @@ Current test coverage includes:
 The PR #4 exact-head CI result must be recorded only after the latest branch SHA completes. PR #3 run `52382455049` passed on its own exact head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`; that run does not validate PR #4 implementation.
 
 Independent Draft 2020-12 schema validation is included in the test suite through the test-only `jsonschema` dependency. The runtime package remains standard-library-only.
+
+
+## Typed Core metadata builder tests
+
+PR #5 adds `tests/test_report_builder.py`. The factory tests assert the exact schema-v1 allowlist and verify UTC normalization, rejection of naive timestamps and non-v4 IDs, validator rejection of malformed version strings, and fresh UUIDv4 generation. The builder remains pure and is not wired into Home Assistant setup or GitHub transport. Exact-head CI for PR #5 is required before this milestone is CI-passed; no live HA validation is implied.
