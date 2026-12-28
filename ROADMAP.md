@@ -48,13 +48,17 @@ This is a quality-gated roadmap, not a deadline commitment. Each phase advances 
 
 
 ## Phase 3 — typed Core metadata report construction (PR #5)
-**Status:** pure schema-v1 report factory and focused tests implemented on `feature/core-metadata-report-builder`, stacked on PR #4. Exact-head CI is pending.
+**Status:** typed schema-v1 Core metadata factory and narrow HA metadata adapter implemented on `feature/core-metadata-report-builder`, stacked on PR #4. Exact-head Python tests and Home Assistant validation passed in run `52385808696`; HACS skipped because the repository is private.
 
 - Factory accepts only explicit Core/integration version strings; no raw Home Assistant objects or arbitrary dictionaries.
 - Constructs the fixed v1 allowlist, fresh UUIDv4, UTC timestamp, and validates before returning.
-- No HA runtime adapter, setup wiring, collection, scheduler, GitHub write client, or upload is included.
-- Acceptance still requires exact-head Python tests and hassfest, then a separately reviewed metadata adapter and user-approved live HA validation.
+- A narrow HA runtime metadata adapter now reads only the Core and integration version scalars. It remains disconnected from setup, broad collection, scheduling, GitHub transport, and upload.
+- Exact-head Python tests and hassfest are complete. Next: design an explicitly invoked local report-generation action; keep GitHub upload as a separate, later milestone. Live HA validation requires user approval.
 
 
 ### Runtime metadata adapter follow-up (PR #5)
 The pure report factory is now paired with a narrow Home Assistant adapter that reads only Core version and this integration's manifest-backed version, then passes those scalars to the factory. It remains disconnected from integration startup, data collection, scheduling, and GitHub writes. Exact-head CI is pending; live HA verification remains a separate user-approved gate.
+
+
+## Current Phase 3 status — PR #5
+The typed Core metadata report builder and its narrow Home Assistant metadata adapter are implemented and exact-head CI-passed on `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` (run `52385808696`). Python tests and Home Assistant validation passed; HACS was skipped because the repository is private. The adapter is not called at startup and does not collect broader HA data, schedule work, make network requests, or upload. The next design milestone is an explicit local report-generation action. GitHub upload remains a separate future design and approval gate.
