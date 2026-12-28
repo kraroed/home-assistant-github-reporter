@@ -1,4 +1,4 @@
-> **Latest verified update — 2026-12-28:** PR #7 documentation head `c76a4b0fd68a9446f01f18f6768a3f63005aaeef` passed exact-head run [52400837276](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52400837276): Home Assistant validation and Python tests on Core 2026.11.0 and 2026.12.4 passed; HACS was skipped because the repository is private. Subsequent documentation-only reconciliation commits advanced PR #7 to `d215d62a63bc2a7b6ca5fd555ae1768279804137`; that new head awaits exact-head CI. PRs #1–#7 remain open, draft, and unmerged. PR #7 remains design-only; mobile UI validation and design approval remain outstanding. No uploader, HA runtime change, or GitHub report write is authorized.
+> **Current update — 2026-12-28:** PR #7 now includes the initial manual GitHub upload implementation and mocked transport tests. The preceding design-only head `855b91a625cdc570cab7556f9941bbc490dcf5cc` passed exact-head run [52401315219](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52401315219): HA validation and both Python test legs passed; HACS was skipped because the repository is private. Implementation commits are newer and await exact-head CI. PRs #1–#7 remain open, draft, and unmerged. No live HA change or real GitHub report write has occurred.
 
 # Current project status
 
@@ -23,10 +23,11 @@ PRs #1–#7 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Pre
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
 | [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `f7239778b1d8f311b8a4639fc86e2304c834e6d3` | Typed metadata builder, adapter, official test harness and compatibility matrix |
 | [#6](https://github.com/kraroed/home-assistant-github-reporter/pull/6) | `feature/manual-local-report-service` | `8bfb65b39b2eab3394e315a3b10b0ad51da81e3d` | Explicit local-only report-generation service |
-| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | `d215d62a63bc2a7b6ca5fd555ae1768279804137` | Manual GitHub upload design only |
+| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | Current head is tracked live on PR #7 | Manual GitHub upload implementation and tests |
 
 ## Implemented
 - Explicit `github_reporter.generate_report` response service on PR #6. It is invoked manually, returns a validated JSON-native schema-v1 report, and does not upload or persist it.
+- Initial `github_reporter.upload_report` service on PR #7. It accepts only a supplied report and one selected loaded destination; requires authenticated administrator context; validates and serializes before network access; and uses a single create-only PUT plus at most one exact-byte verification GET.
 - Home Assistant integration scaffold, private-repository config flow, token masking/storage, destination options, and read-only GitHub repository validation.
 - Strict JSON schema v1 contract and matching runtime validator.
 - Deterministic compact UTF-8 serializer, duplicate-key rejection, fixed allowlists, and 256 KiB payload ceiling.
@@ -41,13 +42,13 @@ The repository metadata `permissions.push` check proves account-level repository
 - PR #3 head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`, run `52382455049`: Python tests and Home Assistant validation passed.
 - PR #4 head `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`, run `52384461440`: Python tests and Home Assistant validation passed.
 - PR #5 exact head `f7239778b1d8f311b8a4639fc86e2304c834e6d3`, run `52389135692`: HA 2026.11.0 tests, HA 2026.12.4 tests, and Home Assistant validation passed; HACS was skipped because the repository is private.
-- PR #7 exact head `c76a4b0fd68a9446f01f18f6768a3f63005aaeef`, run `52400837276`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private.
+- PR #7 design-only head `855b91a625cdc570cab7556f9941bbc490dcf5cc`, run `52401315219`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private. This run predates the implementation commits.
 - HACS was skipped because the repository is private; it was not passed.
 
 ## Scope and safety boundary
 - No broad HA data collection; schema v1 permits only `core_metadata`.
 - The local-only `github_reporter.generate_report` response service is implemented on draft PR #6. Run `52390079083` on head `68fe6848edfbf0ce99e19bbccdf113abee2a7e21` passed Home Assistant validation but both Python matrix legs failed in the multi-entry lifecycle test: Home Assistant had already loaded the second entry when both were added before the first setup. The test was corrected to add the second entry after the first setup. Corrected code commit `6ab6eb35a451faa592940d87c155e329cdfa6383` is followed by documentation reconciliation. Exact-head run `52391077992` is in progress on documentation head `c2ad03729756d3474f4cae070d8988d8ece39f67`; both HA test matrix legs and Home Assistant validation remain required.
-- No GitHub Contents write client, upload action, scheduler, retries, history, entities, dashboard, or automatic triggers.
+- No scheduler, automatic triggers, upload retries, report history, entities, or dashboard. The manual upload service is implemented but has not been used for a real write.
 - No startup/setup/reload report generation or upload.
 - No live HA installation or runtime validation has been performed.
 - No HA configuration, devices, or user data have been modified.
@@ -56,10 +57,10 @@ The repository metadata `permissions.push` check proves account-level repository
 Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newer**. The second tested Core version is **2026.12.4**. PR #5 exact-head CI passed both version-matched official `pytest-homeassistant` legs. PR #6's corrected implementation exact-head run `52391237345` passed; later docs-only commits are not covered by that run. Python setup uses selector `3.14`; setup-python selects an available patch satisfying the Core minimum. Each test leg explicitly installs the `habluetooth` version pinned by that Core release's Bluetooth manifest: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4.
 
 ## Next work
-1. Continue the PR #7 design review without implementing upload: validate the destination selector labels and JSON-object editor/paste behavior in the user's mobile Home Assistant UI when available.
-2. After design approval, implement the documented authorization/context, selected-config-entry validation, and mocked Contents API tests; obtain exact-head CI before considering implementation complete.
-3. Obtain separate explicit approval before implementing a live uploader or performing any GitHub write.
-4. Live HA installation/invocation remains a separate user-approved validation gate.
+1. Run exact-head CI for the PR #7 uploader implementation; inspect and correct failures, then reconcile docs and rerun.
+2. Extend automated tests for authenticated administrator success, non-admin rejection, and malformed persisted destination fields.
+3. After CI passes, validate destination labels and JSON-object paste behavior in the user's mobile Home Assistant service editor.
+4. Obtain separate explicit approval before any live HA installation/invocation or real GitHub report write.
 
 ## Open decisions beyond the next slice
 - GitHub Contents write behavior, conflict/rate-limit policy, and upload verification.
@@ -79,3 +80,20 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 > **PR #7 exact-head CI closure — 2026-12-28:** Head `c76a4b0fd68a9446f01f18f6768a3f63005aaeef`, run `52400837276`: overall workflow conclusion success. Home Assistant validation and both Python test matrix legs passed; HACS was skipped because the repository is private.
 
 > **Upload design clarification — 2026-12-28:** The initial success response omits a browser URL and returns only fixed repository/path/commit metadata. The 256 KiB ceiling applies to canonical UTF-8 serialization of the already-parsed JSON-native service object and must be enforced before any HTTP request; it is not a claim that the integration can reject raw request bytes before Home Assistant parses them.
+
+
+## Manual GitHub report upload implementation — 2026-12-28
+
+- [x] User explicitly approved implementation of the PR #7 uploader and automated tests.
+- [x] Keep `generate_report` local-only; add a separate `upload_report` service that accepts a supplied report.
+- [x] Add a config-entry selector filtered to `github_reporter` and JSON-native object input.
+- [x] Require a non-empty authenticated user context in addition to Home Assistant's admin-service wrapper.
+- [x] Resolve the selected entry and revalidate integration domain, loaded state, owner, repository, token, branch, and report directory before network access.
+- [x] Reuse the strict schema-v1 validator/serializer and enforce the 262,144-byte canonical payload ceiling before HTTP.
+- [x] Add one create-only Contents API PUT with no `sha`, fixed API host, shared HA aiohttp session, and bounded timeout.
+- [x] Add at most one verification GET for ambiguous outcomes; compare exact bytes; never retry PUT automatically.
+- [x] Add mocked tests for create-only success, idempotency, byte conflict, unexpected 200, timeout, server error, missing file, invalid report/destination, unloaded destination, and missing user context.
+- [ ] Extend tests for authenticated administrator success, non-admin rejection, and each malformed stored destination field.
+- [ ] Pass exact-head CI for the implementation revision on HA Core 2026.11.0 and 2026.12.4 plus Home Assistant validation; HACS remains skipped while private.
+- [ ] Validate the service selectors and report paste workflow in the user's mobile HA frontend.
+- [ ] Obtain separate explicit approval before any live report upload. No upload has occurred.
