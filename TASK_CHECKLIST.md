@@ -12,7 +12,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Submit Home Assistant Brands icon/branding after an approved asset is ready.
 
 ## Architecture and threat model
-- [ ] Confirm supported HA/Core/Python versions.
+- [x] Confirm supported HA/Core/Python versions: minimum Core 2026.11.0 / Python >=3.14.2; additionally tested Core 2026.12.4.
 - [x] Select provisional fine-grained PAT authentication and document token scope.
 - [x] Define one-config-entry-per-private-repository destination model.
 - [x] Specify versioned report schema v1 and stable schema identifier.
@@ -165,10 +165,11 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Remove obsolete custom Bluetooth fixture override.
 - [x] Remove redundant `enable_custom_integrations` fixture parameters from config-flow tests.
 - [x] Add minimum HA 2026.11.0 and current HA 2026.12.4 matrix on Python 3.14.2.
-- [ ] Pass both version-matched Python test matrix legs at exact PR #5 head.
-- [ ] Fix any version-specific incompatibilities and rerun exact-head CI.
+- [x] Pass both version-matched Python test matrix legs and Home Assistant validation at PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d`, run `52388503976`.
+- [x] Fix version-specific fixture dependency mismatch by pinning each Core release's manifest-matched `habluetooth` version (7.1.2 / 7.2.1).
 - [ ] Reconcile status, README, architecture, testing, and PR description after the matrix result.
+- [ ] Obtain fresh exact-head CI after documentation updates.
 - [ ] Only then implement the local report-generation action in a separate draft PR.
 
 - [x] Correct setup-python selector from literal `3.14.2` to `3.14` after the Ubuntu 26.04 runner could not resolve that exact patch version.
-- [ ] Pass corrected exact-head minimum/current HA test matrix.
+- [x] Pass corrected exact-head minimum/current HA test matrix in run `52388503976` on head `8af0c855e35428ef0578d2bb679b35e7477b612d`.
