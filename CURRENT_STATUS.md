@@ -1,4 +1,4 @@
-> **Latest verified update — 2026-12-28:** PR #7 head `7158db5b67254fd4252f59fa905f0c2069366242` passed exact-head run [52400504388](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52400504388): Home Assistant validation and Python tests on Core 2026.11.0 and 2026.12.4 passed; HACS was skipped because the repository is private. PRs #1–#7 remain open, draft, and unmerged. PR #7 remains design-only; mobile UI validation and design approval remain outstanding. No uploader, HA runtime change, or GitHub write is authorized.
+> **Latest verified update — 2026-12-28:** PR #7 head `c76a4b0fd68a9446f01f18f6768a3f63005aaeef` passed exact-head run [52400837276](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52400837276): Home Assistant validation and Python tests on Core 2026.11.0 and 2026.12.4 passed; HACS was skipped because the repository is private. PRs #1–#7 remain open, draft, and unmerged. PR #7 remains design-only; mobile UI validation and design approval remain outstanding. No uploader, HA runtime change, or GitHub report write is authorized.
 
 # Current project status
 
@@ -23,7 +23,7 @@ PRs #1–#7 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Pre
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
 | [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `f7239778b1d8f311b8a4639fc86e2304c834e6d3` | Typed metadata builder, adapter, official test harness and compatibility matrix |
 | [#6](https://github.com/kraroed/home-assistant-github-reporter/pull/6) | `feature/manual-local-report-service` | `8bfb65b39b2eab3394e315a3b10b0ad51da81e3d` | Explicit local-only report-generation service |
-| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | `1a2a9ea2cb943138531bd1f1a73f2716006ad3a0` | Manual GitHub upload design only |
+| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | `c76a4b0fd68a9446f01f18f6768a3f63005aaeef` | Manual GitHub upload design only |
 
 ## Implemented
 - Explicit `github_reporter.generate_report` response service on PR #6. It is invoked manually, returns a validated JSON-native schema-v1 report, and does not upload or persist it.
@@ -41,7 +41,7 @@ The repository metadata `permissions.push` check proves account-level repository
 - PR #3 head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`, run `52382455049`: Python tests and Home Assistant validation passed.
 - PR #4 head `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`, run `52384461440`: Python tests and Home Assistant validation passed.
 - PR #5 exact head `f7239778b1d8f311b8a4639fc86e2304c834e6d3`, run `52389135692`: HA 2026.11.0 tests, HA 2026.12.4 tests, and Home Assistant validation passed; HACS was skipped because the repository is private.
-- PR #7 exact head `1a2a9ea2cb943138531bd1f1a73f2716006ad3a0`, run `52394226525`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private.
+- PR #7 exact head `c76a4b0fd68a9446f01f18f6768a3f63005aaeef`, run `52400837276`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private.
 - HACS was skipped because the repository is private; it was not passed.
 
 ## Scope and safety boundary
@@ -76,6 +76,6 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 - PR #7 is stacked on PR #6. Keep PRs #1–#7 open, draft, and unmerged.
 
 
-> **PR #7 exact-head CI closure — 2026-12-28:** Head `7158db5b67254fd4252f59fa905f0c2069366242`, run `52400504388`: overall workflow conclusion success. Home Assistant validation and both Python test matrix legs passed; HACS was skipped because the repository is private.
+> **PR #7 exact-head CI closure — 2026-12-28:** Head `c76a4b0fd68a9446f01f18f6768a3f63005aaeef`, run `52400837276`: overall workflow conclusion success. Home Assistant validation and both Python test matrix legs passed; HACS was skipped because the repository is private.
 
 > **Upload design clarification — 2026-12-28:** The initial success response omits a browser URL and returns only fixed repository/path/commit metadata. The 256 KiB ceiling applies to canonical UTF-8 serialization of the already-parsed JSON-native service object and must be enforced before any HTTP request; it is not a claim that the integration can reject raw request bytes before Home Assistant parses them.
