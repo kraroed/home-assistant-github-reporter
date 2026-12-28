@@ -10,14 +10,16 @@ The first version contains only the already-approved `core_metadata` source: Hom
 
 ## Proposed interaction
 
-- Register one integration service named `github_reporter.generate_report`.
-- The service accepts no user-supplied data fields in v1. In particular, it accepts no destination, path, source list, template, free text, or arbitrary options.
+- Register one integration action named `github_reporter.generate_report` with `SupportsResponse.ONLY` and an empty schema that rejects extra fields.
+- Register it as an administrator-only action using Home Assistant's `async_register_admin_service` helper. The handler returns a JSON-serializable dictionary containing the report document; failures are raised as safe Home Assistant service exceptions.
+- Declare the action in `services.yaml` so it is discoverable in the Home Assistant UI.
+- The action accepts no user-supplied data fields in v1. In particular, it accepts no destination, path, source list, template, free text, or arbitrary options.
 - The service is explicitly invoked by an administrator from Home Assistant's service/action interface or a user-created dashboard/script action.
 - Each invocation constructs one fresh report through `async_build_core_metadata_report(hass)`, validates it with the shared schema-v1 validator, and returns the report as a service response.
 - The caller receives the structured JSON document in the response. No file is written, no report is retained after the response, and no GitHub request is made.
 - A repeated invocation creates a new UUIDv4 and timestamp. The report content remains limited to the schema-v1 allowlist.
 
-This service-response design is conditional on the declared minimum supported Home Assistant version providing the required service response API. The project has not yet declared its minimum supported HA version. If the eventual supported-version decision makes service responses unavailable or inconsistent, stop and revise this design before implementation; do not silently substitute persistent storage or an upload.
+Current Home Assistant developer guidance documents response-capable actions through `SupportsResponse.ONLY`; action responses are JSON-serializable dictionaries and errors are raised as exceptions. The developer guidance also provides `async_register_admin_service` for administrator-only actions. The project has not yet declared its minimum supported HA version, so the exact API imports/signatures must still be checked against that declared minimum before implementation. If the supported-version decision makes these APIs unavailable or inconsistent, stop and revise this design; do not silently substitute persistent storage or an upload.
 
 ## Hard safety boundaries
 
@@ -36,7 +38,7 @@ This service-response design is conditional on the declared minimum supported Ho
 
 - Keep `report_builder.py`, `metadata.py`, `report.py` as the only report-construction/validation path.
 - Add a narrow service module (or equivalent small registration function) that delegates to the metadata adapter and serializer; it must not duplicate schema construction.
-- Register/unregister through the integration's normal setup/unload lifecycle only after the service is implemented and reviewed. Service registration itself must perform no collection.
+- Register/unregister through the integration's normal setup/unload lifecycle only after the service is implemented and reviewed. Since multiple config entries share one domain-level action, use one domain-wide registration with explicit loaded-entry lifecycle tracking (or an equally safe singleton mechanism); do not register duplicate handlers. Remove the action when the final active config entry unloads. Service registration itself must perform no collection.
 - Declare and test the minimum HA version/API contract before relying on service response support.
 - Keep all GitHub transport modules out of the service dependency path.
 - Do not add entities, sensors, diagnostics exports, local history, or dashboard resources in this slice.
@@ -81,6 +83,11 @@ This service-response design is conditional on the declared minimum supported Ho
 1. Declare minimum supported Home Assistant Core and Python versions.
 2. Verify the service-response API contract and the expected user-facing way to inspect/copy its response on those versions.
 3. Decide the exact service registration location and error surface from current Home Assistant developer guidance.
-4. Confirm that the service can be invoked only by an authorized administrator using supported Home Assistant service permissions.
+4. Confirm the `async_register_admin_service` behavior and supported-version import/signature; the action must reject non-admin callers.
 
 No implementation should begin until these points are resolved and the design is reviewed.
+
+## Home Assistant developer references
+- [Actions in integrations — response data and `SupportsResponse`](https://developers.home-assistant.io/docs/core/integration/actions/)
+- [Action registry — administrator-only registration and lifecycle](https://developers.home-assistant.io/docs/core/integration/actions/)
+- [Actions in automations and scripts — inspecting action response data](https://www.home-assistant.io/docs/automation/action/)
