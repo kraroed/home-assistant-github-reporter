@@ -164,7 +164,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Change `MockConfigEntry` import to `pytest_homeassistant.common`.
 - [x] Remove obsolete custom Bluetooth fixture override.
 - [x] Remove redundant `enable_custom_integrations` fixture parameters from config-flow tests.
-- [x] Add minimum HA 2026.8.0 and current HA 2026.12.4 matrix on Python 3.14.2.
+- [x] Add minimum HA 2026.11.0 and current HA 2026.12.4 matrix on Python 3.14.2.
 - [ ] Pass both version-matched Python test matrix legs at exact PR #5 head.
 - [ ] Fix any version-specific incompatibilities and rerun exact-head CI.
 - [ ] Reconcile status, README, architecture, testing, and PR description after the matrix result.
