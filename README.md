@@ -35,7 +35,7 @@ The initial config flow only reads repository metadata to verify private visibil
 
 ## Manual GitHub upload design status
 
-PR #7 remains design-only and open/draft/unmerged. The proposal now records the documented config-entry and object selector behavior, the administrator-service context-free-call gap, the unresolved direct-UI versus automation context boundary, and conservative create-only Contents API response verification. Mobile UI validation, service-context tests, mocked API tests, and exact-head CI for the current PR branch head remain outstanding. See [docs/MANUAL_GITHUB_UPLOAD_DESIGN.md](docs/MANUAL_GITHUB_UPLOAD_DESIGN.md). No uploader or real GitHub write is authorized.
+PR #7 remains design-only and open/draft/unmerged. The proposal now records the documented config-entry and object selector behavior, the administrator-service context-free-call gap, the distinction between authenticated administrator calls and context-free automation calls (direct-service-UI-only enforcement is not claimed), and conservative create-only Contents API response verification. Mobile UI validation, service-context tests, mocked API tests, and exact-head CI for the current PR branch head remain outstanding. See [docs/MANUAL_GITHUB_UPLOAD_DESIGN.md](docs/MANUAL_GITHUB_UPLOAD_DESIGN.md). No uploader or real GitHub write is authorized.
 
 ## Next milestone
 
