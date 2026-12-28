@@ -1,5 +1,7 @@
 # Local report-generation service
 
+> **Superseding status — 2026-12-28:** The local-only service is implemented and exact-head CI passed in run `52391237345` on `7b7179926204229faef159b19e79122967228c1f`. Home Assistant validation and both Python matrix legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private. Older pending/queued CI references below are historical. No live HA installation/invocation is claimed. Upload remains out of scope and separately gated.
+
 **Status:** implemented in draft PR #6; corrected exact-head CI pending. Run `52390079083` passed Home Assistant validation but both Python legs failed in the multi-entry lifecycle test. The test now adds and sets up the first entry before adding the second, avoiding Home Assistant's automatic setup of entries already present when the integration first loads. The corrected branch head is `e7a51b557f38651d64446b131d028bb13f513b9a`; its exact-head run `52390928103` is queued. The service generates a report only after an explicit service call. It does not deliver or persist the result.
 
 ## Interface
