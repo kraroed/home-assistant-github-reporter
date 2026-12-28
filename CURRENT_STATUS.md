@@ -11,7 +11,7 @@
 - No release or live HA installation has been performed.
 
 ## Current milestone
-Phase 3 — versioned report contract, isolated strict validator, deterministic serializer, and independent schema checks implemented. Core metadata-only report construction is implemented in PR #5, but it is not wired to a Home Assistant service, startup, collection schedule, or upload.
+Phase 3 — versioned report contract, strict validator/serializer, and typed Core metadata builder/adapter implemented. PR #5 exact-head run `52386272374` on `6c5481e4748d81c68aff887ebf827a0f77e86a42` passed Python tests and Home Assistant validation; HACS was skipped because the repository is private. Explicit local report generation is designed in `docs/MANUAL_REPORT_GENERATION.md` but not implemented.
 
 ### Foundation implemented in `feature/integration-foundation`
 - Custom integration domain `github_reporter` with manifest and config flow enabled.
@@ -36,6 +36,7 @@ Phase 3 — versioned report contract, isolated strict validator, deterministic 
 
 ## Explicitly not implemented
 - No broad Home Assistant data collection; only the explicitly allowlisted Core/integration version metadata report can currently be constructed through an isolated adapter.
+- No user-facing manual report-generation service. A local-only service-response design is documented, pending minimum HA version and API/authorization decisions.
 - No general report collector/provider framework or GitHub Contents write client. The isolated Core metadata adapter is implemented; schema v1 remains metadata-only and has no text-bearing fields or report text-redaction implementation.
 - No upload service, schedule, retries, upload history, entities, or dashboard.
 - No token reauthentication flow yet; add when runtime GitHub operations are implemented.
