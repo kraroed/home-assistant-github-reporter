@@ -1,10 +1,12 @@
+> **Live reconciliation — 2026-12-28:** PR #7 head `46a074f1c5c9ac668a8b224cf189966e8aca8847` passed exact-head CI run [52411498612](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52411498612): Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private. PRs #1–#7 were individually verified open, draft, and unmerged. The repository is private; the default `main` branch contains only `README.md`, while the complete integration tree is on PR #7's stacked feature branch. Marketplace installation is therefore blocked by visibility and default-branch content. No release, merge, visibility change, live HA installation, or real upload has occurred.
+
 > **Current update — 2026-12-28:** Corrected PR #7 head `12c0768d2a7ce7ea0418adf853a3ea9118058b26` passed exact-head CI run [52403756343](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52403756343): Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private. This validates the malformed-201 fixture correction, malformed-response verification path, and redirect suppression. PRs #1–#7 remain open, draft, and unmerged. No live HA change or real GitHub report write has occurred.
 
 # Current project status
 
 
 
-**Last reconciled:** 2026-12-28. Verify live GitHub before relying on this snapshot.
+**Last reconciled:** 2026-12-28 against live GitHub repository, PR, branch, tree, and Actions data.
 
 ## Product boundary
 This repository is a standalone Home Assistant-specific reporting integration. It is not a generic reporting platform. RustGIS and unrelated software projects are explicitly out of scope. Health Manager may be considered as an optional Home Assistant source adapter later, but is not a dependency.
@@ -23,7 +25,16 @@ PRs #1–#7 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Pre
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
 | [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `f7239778b1d8f311b8a4639fc86e2304c834e6d3` | Typed metadata builder, adapter, official test harness and compatibility matrix |
 | [#6](https://github.com/kraroed/home-assistant-github-reporter/pull/6) | `feature/manual-local-report-service` | `8bfb65b39b2eab3394e315a3b10b0ad51da81e3d` | Explicit local-only report-generation service |
-| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | Current head is tracked live on PR #7 | Manual GitHub upload implementation and tests |
+| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | `46a074f1c5c9ac668a8b224cf189966e8aca8847` | Manual GitHub upload implementation and tests |
+
+## Marketplace readiness
+
+- PR #7 feature branch contains root `README.md`, `hacs.json`, `info.md`, one integration under `custom_components/github_reporter`, and a manifest with required identity/version fields.
+- The repository's `main` branch currently contains only `README.md`; the feature branch is not the default branch. All PRs #1–#7 remain open/draft/unmerged by project rule.
+- Repository visibility is private; Marketplace requires a public GitHub repository. Repository description and topics are currently empty. No Home Assistant brand asset directory/icon is present.
+- The HACS workflow is configured but conditionally skipped for private repositories. HACS validation has not passed.
+- The exact safe sequence and distinction between Add from link and catalog inclusion are documented in `docs/MARKETPLACE_READINESS.md`.
+- Do not change visibility, merge/release, or ask for mobile validation until the required distribution gates are explicitly approved and completed.
 
 ## Implemented
 - Explicit `github_reporter.generate_report` response service on PR #6. It is invoked manually, returns a validated JSON-native schema-v1 report, and does not upload or persist it.
@@ -42,7 +53,7 @@ The repository metadata `permissions.push` check proves account-level repository
 - PR #3 head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`, run `52382455049`: Python tests and Home Assistant validation passed.
 - PR #4 head `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`, run `52384461440`: Python tests and Home Assistant validation passed.
 - PR #5 exact head `f7239778b1d8f311b8a4639fc86e2304c834e6d3`, run `52389135692`: HA 2026.11.0 tests, HA 2026.12.4 tests, and Home Assistant validation passed; HACS was skipped because the repository is private.
-- PR #7 design-only head `855b91a625cdc570cab7556f9941bbc490dcf5cc`, run `52401315219`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private. This run predates the implementation commits.
+- PR #7 latest head `46a074f1c5c9ac668a8b224cf189966e8aca8847`, run `52411498612`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private.
 - HACS was skipped because the repository is private; it was not passed.
 
 ## Scope and safety boundary
@@ -57,9 +68,12 @@ The repository metadata `permissions.push` check proves account-level repository
 Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newer**. The second tested Core version is **2026.12.4**. PR #5 exact-head CI passed both version-matched official `pytest-homeassistant` legs. PR #6's corrected implementation exact-head run `52391237345` passed; later docs-only commits are not covered by that run. Python setup uses selector `3.14`; setup-python selects an available patch satisfying the Core minimum. Each test leg explicitly installs the `habluetooth` version pinned by that Core release's Bluetooth manifest: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4.
 
 ## Next work
-1. Complete exact-head CI for the latest transport hardening and malformed-201 regression test; correct any failures and reconcile status.
-2. After CI passes, validate destination labels and JSON-object paste behavior in the user's mobile Home Assistant service editor.
-3. Keep live HA installation/invocation and real GitHub report writes behind separate explicit approval.
+1. Prepare an approved Home Assistant brand icon and complete the applicable brand registration/validation.
+2. Review and prepare repository description/topics.
+3. Obtain explicit approval for the public visibility and default-branch integration steps required for Marketplace installation; preserve the existing draft PR state until approved.
+4. Run HACS Action on the public candidate and resolve every finding; rerun the supported CI gates on the candidate default branch.
+5. Only after Marketplace installation is available, validate destination labels and JSON-object paste behavior in the user's mobile Home Assistant service editor without invoking upload.
+6. Keep live HA installation/configuration and real GitHub report writes behind separate explicit approval.
 
 ## Open decisions beyond the next slice
 - GitHub Contents write behavior, conflict/rate-limit policy, and upload verification.
@@ -100,3 +114,8 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 - [ ] Pass exact-head CI for the latest transport-hardening code and regression test.
 - [ ] Validate the service selectors and report paste workflow in the user's mobile HA frontend.
 - [ ] Obtain separate explicit approval before any live report upload. No upload has occurred.
+
+
+## Marketplace readiness reconciliation — 2026-12-28
+
+See [docs/MARKETPLACE_READINESS.md](docs/MARKETPLACE_READINESS.md) for official requirements and the approval-gated sequence. The current repository state cannot yet be installed from Marketplace: it is private, and the default branch has only the original README. The feature branch contains the integration and basic HACS metadata, but no brand assets are present and repository description/topics are empty. HACS Action has not passed; the CI job is skipped for private repositories. Add from link requires public repository access and a suitable default-branch integration tree; catalog inclusion additionally requires a full release and a separate `hacs/default` pull request.
