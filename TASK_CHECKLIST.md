@@ -145,3 +145,15 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 ## Documentation follow-up CI gate
 - [x] Reconcile the README and living project documentation with PR #5 implementation and prior CI evidence.
 - [ ] Pass Python tests and Home Assistant validation on the new documentation-only PR #5 head; do not rely on run `52385808696`, which tested the earlier implementation head.
+
+
+## Manual local report generation design — 2026-12-28
+- [x] Specify an explicitly invoked local-only report-generation service response in `docs/MANUAL_REPORT_GENERATION.md`.
+- [x] Specify no startup collection, scheduling, network, file persistence, credential reads, or upload.
+- [ ] Decide and document minimum supported HA Core/Python versions.
+- [ ] Verify service-response and authorization API contracts on supported versions.
+- [ ] Implement and test the service only after those decisions; no live HA installation without user approval.
+- [ ] Keep GitHub upload as a separate future design and approval gate.
+
+## Documentation update CI gate
+- [ ] Pass Python tests and Home Assistant validation on the new documentation/design head; the successful run `52386272374` tested the prior head `6c5481e4748d81c68aff887ebf827a0f77e86a42` only.
