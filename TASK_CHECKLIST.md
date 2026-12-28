@@ -211,3 +211,12 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Obtain fresh exact-head CI for any subsequent documentation-only commits.
 - [ ] Live HA installation/invocation remains a separate explicit approval gate.
 - [ ] Design GitHub upload as a separate manual action with its own least-privilege, privacy, conflict, verification, and failure contract; do not implement or upload until separately approved.
+
+
+## Manual GitHub report upload — design phase (2026-12-28)
+- [x] Keep local `github_reporter.generate_report` separate from all GitHub network delivery.
+- [x] Add design-only proposal for a distinct `github_reporter.upload_report` action in `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md`.
+- [x] Specify supplied-report validation, configured-destination selection, least-privilege Contents: write, create-only paths, idempotent verification, bounded failures, privacy, and test gates.
+- [x] Record unresolved Core selector and user-context authorization questions instead of assuming compatibility.
+- [ ] Review and approve the upload design before implementation.
+- [ ] Obtain separate explicit approval before implementing upload or performing any live upload.
