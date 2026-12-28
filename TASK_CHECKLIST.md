@@ -196,6 +196,6 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Diagnose fixture ordering: adding both entries before setting up the first allows HA's initial integration setup to load both; the test then incorrectly attempts to set up an already-loaded second entry.
 - [x] Correct test to add/setup the first entry before adding and setting up the second entry.
 - [x] Commit correction as `6ab6eb35a451faa592940d87c155e329cdfa6383`.
-- [ ] Pass exact-head CI run `52390839074` on corrected head, including both HA matrix legs and Home Assistant validation.
+- [ ] Pass exact-head CI run `52391077992` on reconciled head `c2ad03729756d3474f4cae070d8988d8ece39f67`, including both HA matrix legs and Home Assistant validation.
 - [ ] Update PR #6 description and mark implementation validation complete only after exact-head CI passes.
 - [ ] Live HA installation/invocation remains a separate explicit approval gate.
