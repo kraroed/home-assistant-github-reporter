@@ -34,14 +34,16 @@ Do not promote a feature to a later category without evidence.
 - RustGIS and unrelated software projects are explicitly out of scope.
 - Health Manager may be the first optional HA integration adapter; reporter must not depend on it.
 - Reporting is opt-in, read-only, privacy-first, and failure-isolated.
-- Prefer private repositories and least-privilege fine-grained credentials.
+- Prefer private repositories and least-privilege fine-grained credentials; first live validation is private-repository-only.
+- Initial auth decision: fine-grained PAT scoped to one destination repository with Contents: write; this is provisional pending implementation testing.
+- One config entry per repository destination; credentials in config-entry data, optional preferences in options.
+- Manual report upload is the first vertical slice; scheduled/event-triggered upload comes later.
 - No automatic HA repairs/control, GitHub issue/PR/code/release operations, or silent changes to report scope.
 - No public release or merge without explicit user approval.
 
 ## Open questions for architecture review
 - Minimum supported Home Assistant Core version and Python version.
-- Authentication UX: GitHub App vs fine-grained personal access token; evaluate supportability and least privilege before choosing.
-- Whether the first release supports one credential per account or per destination.
+- Whether private-only destinations should be enforced for the first public release or public destinations can be safely supported with explicit disclosure.
 - Supported GitHub Enterprise hosts: default target should be GitHub.com unless separately justified.
 - Exact first-party HA data providers and stable public APIs.
 - Whether scheduled uploads use HA-supported coordinator/time helpers or a dedicated scheduler.
