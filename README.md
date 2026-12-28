@@ -2,7 +2,7 @@
 
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
-**Development status:** the integration foundation, strict schema-v1 validator/serializer, and isolated typed Core metadata report builder/adapter are implemented on open draft PRs. PR #5 exact-head CI run `52388503976` passed on `8af0c855e35428ef0578d2bb679b35e7477b612d`: both Python test legs (Home Assistant 2026.11.0 and 2026.12.4) and Home Assistant validation passed. HACS was skipped because the repository is private. General collection, a report-generation service, and upload are not implemented.
+**Development status:** the integration foundation, strict schema-v1 validator/serializer, typed Core metadata report builder/adapter, and explicit local-only report service are implemented on open draft PRs; the service implementation is awaiting its first exact-head CI validation. PR #5 exact-head CI run `52388503976` passed on `8af0c855e35428ef0578d2bb679b35e7477b612d`: both Python test legs (Home Assistant 2026.11.0 and 2026.12.4) and Home Assistant validation passed. HACS was skipped because the repository is private. General collection, a report-generation service, and upload are not implemented.
 
 ## Scope
 
