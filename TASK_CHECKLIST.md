@@ -68,3 +68,16 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Validate private test-repository report upload after implementation and explicit approval.
 - [ ] Prepare release notes and exact tag/manifest version check.
 - [ ] Obtain explicit approval before merge and release.
+
+
+## Report schema v1 implementation update
+- [x] Add isolated strict runtime validator for report schema v1.
+- [x] Add duplicate JSON object-key rejection when parsing report JSON.
+- [x] Add deterministic UTF-8 JSON serializer with non-finite numbers rejected.
+- [x] Enforce final serialized payload byte ceiling.
+- [x] Add validator tests for allowlists, enums, UUID/timestamp rules, duplicates, count bounds, and payload boundary.
+- [x] Add tests confirming the checked-in JSON Schema artifact is parseable and has closed-object/version constraints.
+- [ ] Pass Python tests and Home Assistant validation on PR #4's latest exact head.
+- [ ] Reconcile implementation and tests with the JSON Schema using a full JSON Schema conformance validator or equivalent independent check.
+- [ ] Implement a typed Core metadata provider and report construction factory; keep it separate from integration startup.
+- [ ] Wire no automatic collection or upload; manual generation/upload remains a later milestone.
