@@ -470,7 +470,7 @@ async def test_malformed_created_response_is_verified_once(hass):
     report = _report()
     path = f"ha-reports/v1/2026/12/28/{report['report_id']}.json"
     session = MagicMock()
-    session.put.return_value = _MalformedJsonResponse()
+    session.put.return_value = _MalformedJsonResponse(201)
     session.get.return_value = _Response(200, _existing_payload(report, path))
 
     with patch(
