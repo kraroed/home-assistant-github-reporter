@@ -112,3 +112,14 @@ PR #5 adds `tests/test_metadata.py` for the runtime adapter. Tests verify that t
 
 ## PR #5 exact-head CI result
 Run `52385808696` validated exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06`: Python tests job `162037589443` passed and Home Assistant validation job `162037589949` passed. HACS job `162037592007` was skipped because the repository is private. The result does not establish live compatibility on the user's Home Assistant installation; no install or runtime change was performed.
+
+
+## Official pytest-homeassistant migration and compatibility matrix
+
+The legacy `pytest-homeassistant-custom-component` dependency is being replaced with the official Home Assistant `pytest-homeassistant` package. The official contributor guide specifies matching the package release to the Home Assistant version under test, not installing both packages together, importing helpers from `pytest_homeassistant`, and relying on the `hass` fixture to enable custom integrations by default. The old Bluetooth fixture override is removed because this integration has no Bluetooth helper dependency.
+
+CI now has two Python test legs, both on Python 3.14.2:
+- Home Assistant Core / pytest-homeassistant 2026.8.0 (proposed minimum).
+- Home Assistant Core / pytest-homeassistant 2026.12.4 (current release on 2026-12-28).
+
+The matrix was added after the last passing exact-head run and is pending. Do not claim either new leg passed until a workflow run against the resulting branch head completes successfully. Keep the HACS job status separate: it is skipped for this private repository.
