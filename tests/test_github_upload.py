@@ -453,3 +453,28 @@ async def test_destination_from_another_integration_is_rejected(hass):
 
     session.put.assert_not_called()
     session.get.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_malformed_created_response_is_verified_once(hass):
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    report = _report()
+    path = f"ha-reports/v1/2026/12/28/{report['report_id']}.json"
+    session = MagicMock()
+    session.put.return_value = _Response(201)
+    session.put.return_value.json.side_effect = ValueError("malformed JSON")
+    session.get.return_value = _Response(200, _existing_payload(report, path))
+
+    with patch(
+        "custom_components.github_reporter.github_upload.async_get_clientsession",
+        return_value=session,
+    ):
+        result = await async_upload_report(hass, entry, report)
+
+    assert result["path"] == path
+    session.put.assert_called_once()
+    session.get.assert_called_once()
+    assert session.put.call_args.kwargs["allow_redirects"] is False
+    assert session.get.call_args.kwargs["allow_redirects"] is False
