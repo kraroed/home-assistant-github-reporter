@@ -1,6 +1,6 @@
 # Home Assistant report schema v1
 
-**Status:** normative design contract; runtime model, validator, collector, serializer, and uploader are not implemented.
+**Status:** normative design contract. The isolated runtime validator and deterministic serializer are implemented; report collection and upload are not implemented.
 
 Machine-readable schema: [`docs/schemas/report-v1.schema.json`](schemas/report-v1.schema.json), JSON Schema draft 2020-12.
 
