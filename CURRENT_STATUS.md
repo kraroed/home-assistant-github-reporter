@@ -1,0 +1,54 @@
+# Current project status
+
+**Last reconciled:** 2026-12-28. Recheck live GitHub before relying on this snapshot.
+
+## Repository
+- Repository: https://github.com/kraroed/home-assistant-github-reporter
+- Visibility: private.
+- Default branch: `main`.
+- Repository was created by the user and was empty when inspected.
+- Initial documentation README commit on `main`: `f9e253b54b9f6c289f54f4c7e94b037c8bd8e66e`.
+- Documentation work branch: `docs/project-handbook`, created from that initial commit.
+- No integration implementation, config flow, GitHub API client, report collector, scheduler, tests, CI workflow, HACS validation, release, or live HA installation has been established yet.
+
+## Current milestone
+Bootstrap the living project handbook and establish product boundaries before implementation. This is documentation/design work only.
+
+## Evidence categories
+Track these independently:
+- **Specified:** documented intended behavior or architecture.
+- **Implemented:** code exists in a named commit.
+- **Automated-tested:** tests cover the behavior.
+- **CI-passed:** exact commit passed named CI jobs.
+- **Installed:** user installed an identified version/commit.
+- **Live-confirmed:** user verified behavior in their Home Assistant instance.
+
+Do not promote a feature to a later category without evidence.
+
+## Current decisions
+- Product scope is exclusively Home Assistant reporting to GitHub.
+- Multiple destinations/profiles may be supported, but each reports Home Assistant data only.
+- RustGIS and unrelated software projects are explicitly out of scope.
+- Health Manager may be the first optional HA integration adapter; reporter must not depend on it.
+- Reporting is opt-in, read-only, privacy-first, and failure-isolated.
+- Prefer private repositories and least-privilege fine-grained credentials.
+- No automatic HA repairs/control, GitHub issue/PR/code/release operations, or silent changes to report scope.
+- No public release or merge without explicit user approval.
+
+## Open questions for architecture review
+- Minimum supported Home Assistant Core version and Python version.
+- Authentication UX: GitHub App vs fine-grained personal access token; evaluate supportability and least privilege before choosing.
+- Whether the first release supports one credential per account or per destination.
+- Supported GitHub Enterprise hosts: default target should be GitHub.com unless separately justified.
+- Exact first-party HA data providers and stable public APIs.
+- Whether scheduled uploads use HA's supported coordinator/time helpers or a dedicated scheduler.
+- Report retention and local upload-history bounds.
+- Whether Markdown summaries are optional per profile or always paired with JSON.
+
+## Validation status
+- Repository existence/private visibility/default branch: verified via GitHub.
+- Handbook changes: in progress on `docs/project-handbook`.
+- Automated tests: not implemented.
+- CI: not configured or verified.
+- HACS/hassfest: not run.
+- Live HA installation/configuration/runtime validation: not performed.
