@@ -107,3 +107,15 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Reconcile current status and architecture documentation with implemented validator/serializer.
 - [ ] Pass run `52384348811` on PR #4 head `677fc77a0df81de7d531e2492c140e37ad9ea58e`.
 - [ ] After CI passes, implement the typed Core metadata provider and report factory in isolation; do not connect to setup, automatic collection, or upload.
+
+
+## Typed Core metadata report builder — 2026-12-28
+- [x] Pass PR #4 exact-head CI run `52384461440` on `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`: Python tests and Home Assistant validation passed; HACS skipped because the repository is private.
+- [x] Add a typed, pure Core metadata report factory that accepts only explicitly supplied version scalars.
+- [x] Construct only the schema-v1 allowlisted fields and validate the document before returning it.
+- [x] Normalize timezone-aware timestamps to UTC; reject naive timestamps.
+- [x] Generate a fresh UUIDv4 by default and permit deterministic injection only for tests.
+- [x] Add builder tests for exact output, timestamp handling, UUID handling, invalid versions, and fresh identifiers.
+- [ ] Pass Python tests and Home Assistant validation on PR #5's exact head.
+- [ ] Implement a narrowly scoped HA runtime metadata adapter using verified supported version APIs; keep it disconnected from setup and upload until separately reviewed.
+- [ ] Perform a real HA installation/runtime test only after user approval; no upload without separate explicit approval.
