@@ -29,7 +29,7 @@ This is a quality-gated roadmap, not a deadline commitment. Each phase advances 
 - Redaction and size caps.
 - GitHub Contents API upload, deterministic path, verification and bounded local history.
 
-**Acceptance:** positive and negative API tests, privacy fixtures, exact-commit CI, and explicit user validation in HA.
+**Acceptance:** local service tests, privacy fixtures, exact-commit CI, and explicit user validation in HA.
 
 ## Phase 4 — Reliability and multiple profiles
 **Goal:** make reporting robust and manageable.
