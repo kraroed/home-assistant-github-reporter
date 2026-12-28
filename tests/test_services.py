@@ -8,7 +8,7 @@ import pytest
 import voluptuous as vol
 
 from homeassistant.core import Context
-from homeassistant.exceptions import (\n    HomeAssistantError,\n    ServiceNotFound,\n    Unauthorized,\n)
+from homeassistant.exceptions import HomeAssistantError, ServiceNotFound, Unauthorized
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.github_reporter.const import DOMAIN, SERVICE_GENERATE_REPORT
