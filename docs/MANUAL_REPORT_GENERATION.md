@@ -80,9 +80,9 @@ Current Home Assistant developer guidance documents response-capable actions thr
 
 ## Resolved compatibility decision and remaining implementation gates
 
-**Proposed minimum supported runtime:** Home Assistant Core 2026.8.0 and Python 3.14.2 or newer. The upstream Core tag `2026.8.0` was inspected directly: it contains `homeassistant.core.SupportsResponse.ONLY` and `homeassistant.helpers.service.async_register_admin_service`; its `pyproject.toml` declares `requires-python = ">=3.14.2"`.
+**Proposed minimum supported runtime:** Home Assistant Core 2026.11.0 and Python 3.14.2 or newer. The upstream Core tag `2026.11.0` was inspected directly: it contains `homeassistant.core.SupportsResponse.ONLY` and `homeassistant.helpers.service.async_register_admin_service`; its `pyproject.toml` declares `requires-python = ">=3.14.2"`.
 
-The test suite is being migrated to Home Assistant's official version-matched `pytest-homeassistant` package. CI will test package/HA versions 2026.8.0 (minimum) and 2026.12.4 (current release as of 2026-12-28), both on Python 3.14, allowing setup-python to select an available patch release that meets the HA minimum of 3.14.2. An initial run exposed that setup-python cannot resolve the literal patch selector `3.14.2` on the current Ubuntu 26.04 runner image; CI now uses the `3.14` selector. The corrected matrix is pending exact-head CI; do not claim compatibility until both legs pass.
+The test suite is being migrated to Home Assistant's official version-matched `pytest-homeassistant` package. CI will test package/HA versions 2026.11.0 (minimum) and 2026.12.4 (current release as of 2026-12-28), both on Python 3.14, allowing setup-python to select an available patch release that meets the HA minimum of 3.14.2. An initial run exposed that setup-python cannot resolve the literal patch selector `3.14.2` on the current Ubuntu 26.04 runner image; CI now uses the `3.14` selector. The corrected matrix is pending exact-head CI; do not claim compatibility until both legs pass.
 
 The official package migration replaces `pytest-homeassistant-custom-component`, changes imports to `pytest_homeassistant`, and removes the obsolete Bluetooth fixture override. The `hass` fixture enables custom integrations by default, so redundant `enable_custom_integrations` fixture parameters are removed.
 
