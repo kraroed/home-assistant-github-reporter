@@ -143,3 +143,10 @@ The adapter is not invoked by `async_setup_entry` or startup. It does not read c
 
 ## PR #5 exact-head validation and current boundary
 The typed factory and runtime metadata adapter are implemented and tested. Exact-head run `52385808696` for `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` passed Python tests and Home Assistant validation; HACS was skipped because this repository is private. The adapter remains deliberately disconnected from `async_setup_entry`, startup, config-entry reads, scheduling, general collection, GitHub transport, and upload. The next component should be an explicitly invoked local report-generation action, designed independently from any later GitHub upload action.
+
+
+## Supported runtime and test harness decision
+
+The proposed minimum supported runtime is Home Assistant Core 2026.8.0 with Python 3.14.2 or newer. Direct inspection of upstream tag `2026.8.0` confirmed `homeassistant.core.SupportsResponse.ONLY`, `homeassistant.helpers.service.async_register_admin_service`, and `requires-python = ">=3.14.2"` in Core's `pyproject.toml`. The current release as of 2026-12-28 is Core 2026.12.4. CI now targets the matching official `pytest-homeassistant` package for each version; this migration/matrix must pass before the action is implemented.
+
+The official package replaces the legacy community package, provides the `pytest_homeassistant` import namespace, enables custom integrations through the `hass` fixture by default, and does not need the obsolete Bluetooth fixture override. Do not install it alongside `pytest-homeassistant-custom-component`.
