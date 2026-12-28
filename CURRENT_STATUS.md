@@ -38,7 +38,7 @@ The repository metadata `permissions.push` check proves account-level repository
 
 ## Scope and safety boundary
 - No broad HA data collection; schema v1 permits only `core_metadata`.
-- The local-only `github_reporter.generate_report` response service is implemented on draft PR #6; exact-head CI validation is pending. It performs explicit invocation only and does not upload or persist.
+- The local-only `github_reporter.generate_report` response service is implemented on draft PR #6. Initial CI exposed a manifest-version type mismatch and duplicate test entry ID; both are corrected on the latest branch head and exact-head CI is pending. It performs explicit invocation only and does not upload or persist.
 - No GitHub Contents write client, upload action, scheduler, retries, history, entities, dashboard, or automatic triggers.
 - No startup/setup/reload report generation or upload.
 - No live HA installation or runtime validation has been performed.
