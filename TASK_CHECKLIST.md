@@ -26,7 +26,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Create custom integration scaffold and manifest.
 - [x] Add initial config flow and options flow.
 - [x] Add password-masked token entry and config-entry credential storage.
-- [x] Validate private repository visibility and push access without writing.
+- [x] Validate private repository visibility and account-level push access without writing.
 - [x] Ensure startup does not contact GitHub or upload data.
 - [ ] Add token reauthentication/reconfiguration when runtime operations need it.
 - [ ] Add integration diagnostics with secrets redacted.
@@ -53,9 +53,10 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Optional Health Manager adapter, independently testable.
 
 ## Quality and release
-- [x] Add initial unit/config-flow tests for the integration foundation.
-- [x] Add CI workflow for Python tests, hassfest, and HACS validation.
-- [ ] Pass Python tests on exact head `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` (run `52380728107` currently running).\n- [x] Pass hassfest on exact head `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` (run `52380728107`).
+- [x] Add 24 initial unit/config-flow tests for the integration foundation.
+- [x] Add CI workflow for Python tests, hassfest, and conditional HACS validation.
+- [x] Pass Python tests on code commit `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` (24 passed; run `52380728107`).
+- [x] Pass hassfest on the same code commit/run.
 - [ ] Run HACS validation after the repository becomes public; do not change repository visibility just to satisfy CI.
 - [ ] Expand privacy and GitHub API failure tests.
 - [ ] Install on user's HA OS and validate initial disabled/no-upload behavior.
