@@ -1,6 +1,6 @@
 # Home Assistant GitHub Reporter
 
-> **Current validation (2026-12-28):** PR #6 exact-head run [52391237345](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52391237345) passed on `7b7179926204229faef159b19e79122967228c1f`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed. HACS was skipped because the repository is private. The local report-generation service is CI-validated; live Home Assistant installation/invocation remains unvalidated and requires separate approval. PR #7 contains a design-only proposal for a separate explicit manual GitHub upload action; no upload implementation or operation is authorized.
+> **Current validation (2026-12-28):** PR #6 exact-head run [52391237345](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52391237345) passed on `7b7179926204229faef159b19e79122967228c1f`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed. HACS was skipped because the repository is private. The local report-generation service is CI-validated; live Home Assistant installation/invocation remains unvalidated and requires separate approval. PR #7 contains a design-only proposal for a separate explicit manual GitHub upload action. Its earlier exact-head run `52392477968` passed required checks on `7565d974938711c2eb558b486533492491ce178a`; latest docs head `0b8984f3a0d27e104ac4477c844c53d14417cc11` has no visible CI run/status yet. HACS was skipped because the repository is private. No upload implementation or operation is authorized.
 
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
@@ -32,6 +32,10 @@ The integration is not released through HACS yet. For development testing, copy 
 Create a fine-grained personal access token restricted to the one private destination repository. Grant only **Contents: Read and write**. Do not grant Actions/workflows, administration, issues, pull requests, or other permissions.
 
 The initial config flow only reads repository metadata to verify private visibility and push access. It does not create a test file or upload a report.
+
+## Manual GitHub upload design status
+
+PR #7 remains design-only and open/draft/unmerged. The proposal now records the documented config-entry and object selector behavior, the administrator-service context-free-call gap, the unresolved direct-UI versus automation context boundary, and conservative create-only Contents API response verification. Mobile UI validation, service-context tests, mocked API tests, and exact-head CI for the latest documentation commit remain outstanding. See [docs/MANUAL_GITHUB_UPLOAD_DESIGN.md](docs/MANUAL_GITHUB_UPLOAD_DESIGN.md). No uploader or real GitHub write is authorized.
 
 ## Next milestone
 
