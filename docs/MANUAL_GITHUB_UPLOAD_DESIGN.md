@@ -88,7 +88,7 @@ The action must not access the report builder, metadata adapter, entity registry
 - The existing read-only config-flow `permissions.push` check proves account-level push access, not that the fine-grained token has Contents: write. Do not add a test-file write or other preflight mutation. The first actual, user-requested report upload is the permission test; handle insufficient scope safely. The existing config flow stores the repository token in config-entry data and stores branch/report-directory preferences in options; the proposed action can use those existing fields without a config-flow change.
 - Never silently switch repositories, branches, tokens, accounts, or public/private visibility.
 
-GitHub's Contents API documentation states that fine-grained personal access tokens and GitHub App tokens can use the create/update endpoint with repository Contents: write. The Workflows permission is separately required when modifying workflow files; the reporter must never touch those paths. See [GitHub Contents API](https://docs.github.com/en/rest/repos/contents) and [fine-grained token guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+GitHub's Contents API documentation states that fine-grained personal access tokens and GitHub App tokens can use the create/update endpoint with repository Contents: write. The Workflows permission is separately required when modifying workflow files; the reporter must never touch those paths. The documented response codes include 200 (OK), 201 (Created), 404 (not found), 409 (conflict), and 422 (validation failed or endpoint spammed). The documentation does not promise one unique status/body for the specific case of a create-only PUT against an existing path, so implementation must not hard-code an unverified duplicate-file response assumption. See [GitHub Contents API](https://docs.github.com/en/rest/repos/contents) and [fine-grained token guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
 
 ## 6. File path and write strategy
 
@@ -236,3 +236,14 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 Additional references:
 - [Home Assistant selector documentation — config entry selector](https://www.home-assistant.io/docs/blueprint/selectors/#config-entry-selector)
 - [Home Assistant selector documentation — object selector](https://www.home-assistant.io/docs/blueprint/selectors/#object-selector)
+
+## 14. GitHub Contents API response-contract review (2026-12-28)
+
+- The current official Contents API reference confirms the endpoint supports fine-grained personal access tokens with repository `Contents: write`; it lists `200`, `201`, `404`, `409`, and `422` response statuses. It documents `409` as conflict and `422` as validation failure or endpoint spammed. The documentation does not specify the exact response body/status for a create-only request where the target file already exists but no `sha` is supplied.
+- Therefore the implementation must not assume that an existing-path attempt always returns `409`, nor treat every `422` as proof that the path already exists. For `409` or `422`, perform at most one bounded GET of the deterministic target path: if found, compare exact bytes (identical means already present; different means conflict); if absent, return a safe rejection corresponding to the original API failure. If the GET itself fails, return an unresolved result without another PUT.
+- For timeout, connection loss, or a server-side error after the PUT may have reached GitHub, perform at most one bounded GET. An exact byte match verifies success; different bytes are a conflict; a missing/unreadable path remains outcome-unknown because a single read cannot prove that a delayed server-side commit will never appear. Never automatically retry the PUT.
+- A create-only request must omit `sha`. Treat `201 Created` as the expected new-file success response and validate the returned path/content SHA/commit metadata before returning success. Treat unexpected `200 OK` as a protocol anomaly rather than silently accepting possible update semantics; verify the path once and fail closed if the result cannot be established.
+- Update mocked tests to cover 201, unexpected 200, 404, 409, 422 with existing/missing path, 5xx, timeout-before-commit, timeout-after-commit, and GET failure. Assert at most one verification GET and never a second PUT.
+- This is documentation-level contract analysis only. No real Contents API request or write was made.
+
+Source: [GitHub REST API — Repository contents](https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28)
