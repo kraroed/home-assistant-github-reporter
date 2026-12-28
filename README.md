@@ -1,6 +1,6 @@
 # Home Assistant GitHub Reporter
 
-> **Current validation (2026-12-28):** PR #6 exact-head run [52391237345](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52391237345) passed on `7b7179926204229faef159b19e79122967228c1f`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed. HACS was skipped because the repository is private. The local report-generation service is CI-validated; live Home Assistant installation/invocation remains unvalidated and requires separate approval. The next milestone is design-only: a separate explicit manual GitHub upload action, not implementation or upload.
+> **Current validation (2026-12-28):** PR #6 exact-head run [52391237345](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52391237345) passed on `7b7179926204229faef159b19e79122967228c1f`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed. HACS was skipped because the repository is private. The local report-generation service is CI-validated; live Home Assistant installation/invocation remains unvalidated and requires separate approval. PR #7 contains a design-only proposal for a separate explicit manual GitHub upload action; no upload implementation or operation is authorized.
 
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
@@ -35,7 +35,7 @@ The initial config flow only reads repository metadata to verify private visibil
 
 ## Next milestone
 
-The implemented local-only report-generation service is documented in [docs/LOCAL_REPORT_SERVICE.md](docs/LOCAL_REPORT_SERVICE.md) and [docs/MANUAL_REPORT_GENERATION.md](docs/MANUAL_REPORT_GENERATION.md). The supported test matrix is HA Core 2026.11.0 (minimum) and 2026.12.4, using the official version-matched `pytest-homeassistant` package on Python 3.14 (the runner-selected patch satisfies Core's >=3.14.2 requirement). The service returns one minimal Core-metadata report only when explicitly invoked; no file persistence, startup collection, scheduling, or GitHub upload is part of this milestone. PR #6's corrected lifecycle test is awaiting exact-head CI.
+The implemented local-only report-generation service is documented in [docs/LOCAL_REPORT_SERVICE.md](docs/LOCAL_REPORT_SERVICE.md) and [docs/MANUAL_REPORT_GENERATION.md](docs/MANUAL_REPORT_GENERATION.md). The supported test matrix is HA Core 2026.11.0 (minimum) and 2026.12.4, using the official version-matched `pytest-homeassistant` package on Python 3.14 (the runner-selected patch satisfies Core's >=3.14.2 requirement). The service returns one minimal Core-metadata report only when explicitly invoked; no file persistence, startup collection, scheduling, or GitHub upload is part of this milestone. PR #6's corrected lifecycle test passed exact-head CI run `52391237345`; HACS was skipped because the repository is private.
 
 ## Documentation
 
