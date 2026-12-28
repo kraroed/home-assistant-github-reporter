@@ -46,13 +46,10 @@ class GitHubReporterConfigFlow(ConfigFlow, domain=DOMAIN):
             repository = user_input[CONF_REPOSITORY].strip()
             token = user_input[CONF_TOKEN].strip()
 
-            if (
-                not is_valid_owner(owner)
-                or not is_valid_repository(repository)
-                or not token
-                or len(token) > 512
-            ):
+            if not is_valid_owner(owner) or not is_valid_repository(repository):
                 errors["base"] = "invalid_repository"
+            elif not token or len(token) > 512:
+                errors["base"] = "invalid_token"
             else:
                 try:
                     await async_validate_repository(
