@@ -237,3 +237,12 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Add automated service-context tests across Core 2026.11.0 and 2026.12.4 before choosing a `parent_id` guard.
 - [ ] Add mocked Contents API response/timeout tests before implementation.
 - [ ] Review and approve the upload design before any uploader implementation; obtain separate approval before a real upload.
+
+## Upload action context propagation correction — 2026-12-28
+- [x] Trace authenticated frontend service calls: `ActiveConnection.context()` creates a context with the logged-in user ID.
+- [x] Trace frontend-started scripts: the WebSocket command passes that user context to `Script.async_run`.
+- [x] Trace script service actions: Home Assistant reuses the script context when invoking child services.
+- [x] Reject `parent_id is None` as a proposed UI-only guard; frontend-started scripts can retain the same user ID and null parent ID as direct service calls.
+- [x] Correct the design contract to authenticated administrator context, not direct-service-UI-only; context-free and non-admin calls must be rejected.
+- [ ] Test direct calls, frontend-started scripts, manual and triggered automations, and context-free calls across both supported Core versions.
+- [ ] Re-run exact-head CI for the latest PR #7 documentation revision.
