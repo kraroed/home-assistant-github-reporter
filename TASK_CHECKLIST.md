@@ -298,3 +298,9 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Obtain design approval before uploader implementation.
 - [ ] After design approval, implement and test authenticated-context enforcement, selected config-entry validation, and mocked Contents API behavior on both supported Core versions.
 - [ ] Obtain separate explicit approval before any real GitHub report write.
+
+
+## PR #7 documentation reconciliation follow-up — 2026-12-28
+- [x] Record exact-head CI run `52400837276` passed on documentation head `c76a4b0fd68a9446f01f18f6768a3f63005aaeef` (HA validation and both Python matrix legs passed; HACS skipped because private).
+- [x] Reconcile README, CURRENT_STATUS, and PR description with the completed validation result.
+- [ ] Obtain exact-head CI for the subsequent documentation-only branch head `d215d62a63bc2a7b6ca5fd555ae1768279804137`.
