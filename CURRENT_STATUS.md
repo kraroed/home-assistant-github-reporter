@@ -20,7 +20,8 @@ PRs #1–#6 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Pre
 | [#3](https://github.com/kraroed/home-assistant-github-reporter/pull/3) | `docs/report-schema-v1` | `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e` | Strict report schema v1 contract |
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
 | [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `f7239778b1d8f311b8a4639fc86e2304c834e6d3` | Typed metadata builder, adapter, official test harness and compatibility matrix |
-| [#6](https://github.com/kraroed/home-assistant-github-reporter/pull/6) | `feature/manual-local-report-service` | `c2ad03729756d3474f4cae070d8988d8ece39f67` | Explicit local-only report-generation service |
+| [#6](https://github.com/kraroed/home-assistant-github-reporter/pull/6) | `feature/manual-local-report-service` | `8bfb65b39b2eab3394e315a3b10b0ad51da81e3d` | Explicit local-only report-generation service |
+| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | `7822ce025c2106303878087f46f15d1912ee2669` | Manual GitHub upload design only |
 
 ## Implemented
 - Explicit `github_reporter.generate_report` response service on PR #6. It is invoked manually, returns a validated JSON-native schema-v1 report, and does not upload or persist it.
@@ -63,3 +64,10 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 - Whether any text-bearing format is justified after JSON-only behavior is proven.
 - Retention/idempotency policy if local history is later introduced.
 - HACS public Marketplace eligibility and branding.
+
+
+## Manual GitHub upload design phase
+- Draft PR #7 adds `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md` only; it does not implement an uploader or authorize a write.
+- Proposed workflow keeps `generate_report` local-only and introduces a distinct `upload_report` action that accepts and revalidates a supplied schema-v1 report.
+- Design review must resolve destination selection, user-context authorization, JSON input ergonomics, create-only/idempotent path handling, and mocked API failure behavior before implementation.
+- PR #7 is stacked on PR #6. Keep PRs #1–#7 open, draft, and unmerged.
