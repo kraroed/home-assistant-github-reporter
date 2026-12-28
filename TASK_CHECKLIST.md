@@ -257,3 +257,6 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Implement and pass the mocked Contents API tests after the design is approved.
 - [ ] Verify destination selector labels and report editor usability in the actual mobile HA UI.
 - [ ] Obtain exact-head CI for the current PR #7 head before considering this documentation revision validated.
+
+## Documentation consistency correction
+- [x] Reconcile introductory access statement and test-plan language with the confirmed cross-version behavior: explicit non-empty user ID plus admin helper; no direct-UI-only claim.
