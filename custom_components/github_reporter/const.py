@@ -14,4 +14,4 @@ GITHUB_API_BASE = "https://api.github.com"
 GITHUB_API_VERSION = "2022-11-28"
 REQUEST_TIMEOUT_SECONDS = 10
 
-SERVICE_GENERATE_REPORT = "generate_report"
+SERVICE_GENERATE_REPORT = "generate_report"\nSERVICE_UPLOAD_REPORT = "upload_report"
