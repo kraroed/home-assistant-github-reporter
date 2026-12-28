@@ -1,4 +1,4 @@
-"""Explicit, local-only report generation service."""
+"""Explicit report generation and manual GitHub upload services."""
 
 from __future__ import annotations
 
@@ -6,11 +6,14 @@ import json
 
 import voluptuous as vol
 
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, Unauthorized
+from homeassistant.helpers import selector
 from homeassistant.helpers.service import async_register_admin_service
 
-from .const import DOMAIN, SERVICE_GENERATE_REPORT
+from .const import DOMAIN, SERVICE_GENERATE_REPORT, SERVICE_UPLOAD_REPORT
+from .github_upload import UploadError, async_upload_report
 from .metadata import async_build_core_metadata_report
 from .report import serialize_report
 
@@ -19,16 +22,30 @@ async def _async_generate_report(call: ServiceCall) -> dict[str, object]:
     """Build and return one validated, bounded report when explicitly called."""
     try:
         report = await async_build_core_metadata_report(call.hass)
-        # Serialization applies the shared strict validator and byte ceiling.
-        # Decode the canonical JSON to return only JSON-native response values.
         return json.loads(serialize_report(report))
     except Exception as err:
-        # Never expose provider/loader details or report contents in service errors.
         raise HomeAssistantError("Unable to generate a valid report") from err
 
 
+async def _async_upload_report(call: ServiceCall) -> dict[str, str]:
+    """Upload only the report supplied by an authenticated administrator."""
+    if not call.context.user_id:
+        raise Unauthorized("An authenticated administrator must invoke this service")
+
+    entry = call.hass.config_entries.async_get_entry(call.data["config_entry"])
+    if not isinstance(entry, ConfigEntry):
+        raise UploadError("Selected report destination is not available")
+
+    try:
+        return await async_upload_report(call.hass, entry, call.data["report"])
+    except UploadError:
+        raise
+    except Exception as err:
+        raise HomeAssistantError("Unable to upload the supplied report") from err
+
+
 def async_register_services(hass: HomeAssistant) -> None:
-    """Register the domain-level report service once an entry is loaded."""
+    """Register domain-level services once an entry is loaded."""
     async_register_admin_service(
         hass,
         DOMAIN,
@@ -37,8 +54,27 @@ def async_register_services(hass: HomeAssistant) -> None:
         schema=vol.Schema({}, extra=vol.PREVENT_EXTRA),
         supports_response=SupportsResponse.ONLY,
     )
+    async_register_admin_service(
+        hass,
+        DOMAIN,
+        SERVICE_UPLOAD_REPORT,
+        _async_upload_report,
+        schema=vol.Schema(
+            {
+                vol.Required("config_entry"): selector.ConfigEntrySelector(
+                    selector.ConfigEntrySelectorConfig(integration=DOMAIN)
+                ),
+                vol.Required("report"): selector.ObjectSelector(
+                    selector.ObjectSelectorConfig()
+                ),
+            },
+            extra=vol.PREVENT_EXTRA,
+        ),
+        supports_response=SupportsResponse.ONLY,
+    )
 
 
 def async_unregister_services(hass: HomeAssistant) -> None:
-    """Remove the domain-level report service after the final entry unloads."""
+    """Remove domain-level services after the final entry unloads."""
     hass.services.async_remove(DOMAIN, SERVICE_GENERATE_REPORT)
+    hass.services.async_remove(DOMAIN, SERVICE_UPLOAD_REPORT)
