@@ -11,7 +11,7 @@
 - No release or live HA installation has been performed.
 
 ## Current milestone
-Phase 2 — integration foundation, initial implementation in progress.
+Phase 2 — initial integration foundation implemented; code-level CI gates passed. Live Home Assistant validation remains outstanding.
 
 ### Implemented in `feature/integration-foundation`
 - Custom integration domain `github_reporter` with manifest and config flow enabled.
@@ -21,9 +21,9 @@ Phase 2 — integration foundation, initial implementation in progress.
 - Requires the configured repository to be private and API-reported account-level `permissions.push` to be true. This does not prove the token itself has Contents: write; the first actual upload must verify token scope.
 - Config-entry data stores owner, repository, and token; options store branch and dedicated report directory.
 - Branch and report-directory path validation.
-- Integration setup/unload stubs make no outbound requests.
+- Integration setup/unload return the required boolean and make no outbound requests.
 - HACS metadata and CI workflow for tests, hassfest, and HACS validation.
-- Initial automated tests for API validation, unsafe paths, config flow, options flow, and startup network isolation.
+- Automated tests for API validation, unsafe paths, config flow, options flow, and startup network isolation.
 
 ### Explicitly not implemented
 - No Home Assistant data collection or report schema.
@@ -41,7 +41,7 @@ Phase 2 — integration foundation, initial implementation in progress.
 - **Installed:** user installed an identified version/commit.
 - **Live-confirmed:** user verified behavior in their Home Assistant instance.
 
-Current foundation is **implemented** on `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9`. Exact-head CI run `52380728107` is in progress: hassfest passed; Python tests are running; HACS validation is skipped because the repository is private. It is not installed or live-confirmed.
+The code foundation at `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` is **implemented and automated-tested**. Exact code-head CI run `52380728107` passed all 24 Python tests and hassfest. HACS validation was skipped because the repository is private. CI used Python 3.14.11 and the test plugin installed Home Assistant 2026.10.4; compatibility with the user's Home Assistant 2026.12.0 instance remains unverified. Subsequent branch changes in this cycle are documentation-only. The integration is not installed or live-confirmed.
 
 ## Current decisions
 - Home Assistant-only product boundary; RustGIS and unrelated projects are out of scope.
@@ -63,8 +63,8 @@ Current foundation is **implemented** on `ca0c7d51beb3256d76e7160c7b3ab47c20e7fa
 
 ## Validation status
 - Repository and PR #1: verified.
-- Feature branch and initial scaffold commit: verified.
-- Automated tests: 24 tests were observed passing with one failing startup-setup assertion at the prior head; the setup stub was corrected to return `True`, and the exact current head is under test.
-- CI workflow: exact-head run `52380728107`; hassfest passed, Python tests pending, HACS validation skipped while private because the upstream HACS action rejects private repositories.
-- HACS: deferred until the repository is public; hassfest: passed on current exact head.
+- PR #2: open, draft, unmerged; based on PR #1's handbook branch.
+- Python tests: 24 passed on code commit `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9`, run `52380728107`.
+- Home Assistant hassfest: passed on the same code commit/run.
+- HACS: deferred until the repository is public; upstream HACS action rejects private repositories.
 - Live Home Assistant installation/configuration/runtime validation: not performed.
