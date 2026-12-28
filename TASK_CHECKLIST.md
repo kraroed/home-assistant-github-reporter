@@ -184,3 +184,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Pass focused/full tests and Home Assistant validation on Core 2026.11.0 and 2026.12.4.
 - [ ] Reconcile docs and record exact-head CI after any corrections.
 - [ ] Live HA installation/invocation remains a separate approval gate.
+
+- [x] Correct CI-discovered `AwesomeVersion` normalization in the metadata adapter.
+- [x] Give lifecycle test entries distinct UUIDs.
+- [ ] Verify both corrections in the new exact-head CI run.
