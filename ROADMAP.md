@@ -62,3 +62,7 @@ The pure report factory is now paired with a narrow Home Assistant adapter that 
 
 ## Current Phase 3 status — PR #5
 The typed Core metadata report builder and its narrow Home Assistant metadata adapter are implemented and exact-head CI-passed on `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` (run `52385808696`). Python tests and Home Assistant validation passed; HACS was skipped because the repository is private. The adapter is not called at startup and does not collect broader HA data, schedule work, make network requests, or upload. The next design milestone is an explicit local report-generation action. GitHub upload remains a separate future design and approval gate.
+
+
+## Test framework migration and compatibility gate — 2026-12-28
+The legacy community pytest package is being replaced with Home Assistant's official version-matched `pytest-homeassistant`. The CI matrix targets Core 2026.8.0 (minimum) and 2026.12.4 (current as of 2026-12-28), both on Python 3.14.2. This matrix is pending exact-head CI. After it passes, implement the explicitly invoked local-only report action in a separate draft PR. No upload or live HA changes are included.
