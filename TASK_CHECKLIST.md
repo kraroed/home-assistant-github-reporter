@@ -304,3 +304,21 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Record exact-head CI run `52400837276` passed on documentation head `c76a4b0fd68a9446f01f18f6768a3f63005aaeef` (HA validation and both Python matrix legs passed; HACS skipped because private).
 - [x] Reconcile README, CURRENT_STATUS, and PR description with the completed validation result.
 - [ ] Obtain exact-head CI for the subsequent documentation-only branch head `d215d62a63bc2a7b6ca5fd555ae1768279804137`.
+
+
+## Manual GitHub report upload implementation — 2026-12-28
+- [x] Obtain explicit approval to implement the separate uploader on PR #7.
+- [x] Keep `github_reporter.generate_report` local-only and independent from GitHub delivery.
+- [x] Implement `github_reporter.upload_report` with a selected config-entry selector and JSON-native report object.
+- [x] Require authenticated user context plus Home Assistant administrator authorization.
+- [x] Re-resolve the selected config entry and validate loaded state, integration domain, owner, repository, token, branch, and report directory.
+- [x] Validate and serialize the supplied report using the shared schema-v1 validator before any network request.
+- [x] Add a single create-only Contents API PUT, fixed API host, shared aiohttp session, bounded timeout, and no `sha` field.
+- [x] Add a maximum of one verification GET for ambiguous results and exact-byte comparison; no automatic retry.
+- [x] Add service YAML and implementation documentation.
+- [x] Add mocked transport tests for create success, exact-byte idempotency, conflicting bytes, unexpected 200, timeout, 5xx, 404 verification, 422 verification, invalid report, invalid destination, unloaded entry, and missing user context.
+- [ ] Add authenticated administrator success and non-admin rejection tests for the upload action.
+- [ ] Expand destination tests to cover wrong integration and every malformed persisted setting.
+- [ ] Run exact-head CI on the latest implementation commit: both HA Core test legs and Home Assistant validation must pass; HACS will remain skipped while private.
+- [ ] Perform mobile service-editor validation after CI, without invoking a real upload.
+- [ ] Obtain separate explicit approval before any real GitHub report write. No real upload has occurred.
