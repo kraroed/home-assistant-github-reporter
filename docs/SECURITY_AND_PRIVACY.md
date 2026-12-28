@@ -102,3 +102,12 @@ Show selected sources, destination and visibility, schedule/trigger, last attemp
 - [Home Assistant diagnostics](https://developers.home-assistant.io/docs/core/integration/diagnostics/): use `async_redact_data` and test the actual exported diagnostic payload.
 - [GitHub Contents API](https://docs.github.com/en/rest/repos/contents): fine-grained tokens require Contents: write for create/update; avoid Workflows permission.
 - [GitHub fine-grained tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens): consider GitHub Apps for larger-scale automation; token lifecycle/expiry must be documented.
+
+
+## Executable v1 validation boundary
+
+The pure report module rejects unknown keys at every object level and accepts only exact allowlisted values. It does not accept arbitrary mappings, object serializers, free text, or unbounded provider data. Incoming JSON parsing rejects duplicate object keys. Serialization is deterministic UTF-8 JSON with non-finite numbers disabled and a final encoded-size check.
+
+The validator does not itself collect, redact, or upload Home Assistant data. It is not wired into startup or a service. Callers must construct a report from approved typed values; future providers must not pass raw Home Assistant objects or arbitrary dictionaries. A failed validation/serialization raises a controlled validation exception and produces no serialized payload.
+
+Tests must not include real credentials or household values. CI success is not live Home Assistant validation. The first Core metadata provider and any upload path require separate review and explicit user approval before live testing.
