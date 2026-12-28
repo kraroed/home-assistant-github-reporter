@@ -97,4 +97,4 @@ Current test coverage includes:
 
 The PR #4 exact-head CI result must be recorded only after the latest branch SHA completes. PR #3 run `52382455049` passed on its own exact head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`; that run does not validate PR #4 implementation.
 
-A full independent JSON Schema draft 2020-12 conformance run is still outstanding. The current runtime validator enforces the documented invariants directly and does not add a runtime dependency.
+Independent Draft 2020-12 schema validation is included in the test suite through the test-only `jsonschema` dependency. The runtime package remains standard-library-only.
