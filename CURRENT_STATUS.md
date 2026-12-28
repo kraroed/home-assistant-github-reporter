@@ -156,3 +156,22 @@ The report collector, Core metadata provider, Home Assistant service, GitHub wri
 - Corrective commits were applied sequentially to PR #4, ending at `677fc77a0df81de7d531e2492c140e37ad9ea58e`.
 - New exact-head workflow run `52384348811` is queued. Python tests and Home Assistant validation are queued; HACS is skipped because the repository is private. Do not treat the new head as CI-passed until completion.
 - No Core metadata builder, collection, GitHub write client, or upload behavior has been implemented. No live HA validation has occurred.
+
+
+## Latest continuation — 2026-12-28 (typed Core metadata report builder)
+
+### PR #4 exact-head CI closure
+- PR #4 head: `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`.
+- Exact-head workflow run `52384461440` (#47): overall success.
+- Python tests job `162033070286`: passed, including compile and pytest.
+- Home Assistant validation job `162033070937`: passed.
+- HACS validation job `162033072580`: skipped because the repository is private; not a pass.
+
+### PR #5 implementation
+- Branch: `feature/core-metadata-report-builder`, created from PR #4 head `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`.
+- Added `custom_components/github_reporter/report_builder.py` with a typed, pure `build_core_metadata_report` factory.
+- The factory accepts only explicit Core/integration version strings and optional deterministic test inputs for timestamp/UUID. It constructs the fixed schema-v1 field allowlist, normalizes timezone-aware timestamps to UTC, generates a fresh UUIDv4 by default, and validates the result before returning it.
+- Added `tests/test_report_builder.py` for exact allowlist output, UTC normalization, naive timestamp rejection, non-v4 ID rejection, invalid version rejection, and fresh UUIDv4 generation.
+- No Home Assistant object access, config-entry access, network call, integration setup wiring, collection scheduling, or upload path was added.
+- The factory is a construction boundary, not yet a live Home Assistant Core-version reader. A later adapter must obtain version strings from supported HA/integration metadata APIs and pass only those scalar values.
+- PR #5 exact-head CI and full suite are pending. No live HA validation or upload has occurred.
