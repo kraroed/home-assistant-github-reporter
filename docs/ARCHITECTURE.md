@@ -132,3 +132,10 @@ The module is deliberately isolated: it does not access Home Assistant objects, 
 PR #5 adds `custom_components/github_reporter/report_builder.py`, a pure factory that accepts only two explicit scalar version strings: Home Assistant Core version and reporter integration version. It constructs the exact schema-v1 document, creates a fresh UUIDv4, timestamps in UTC, and calls the shared validator before returning the report. Deterministic timestamp/UUID injection is available for tests.
 
 The factory does not inspect Home Assistant objects or config entries and is not called by `async_setup_entry`. The caller responsible for obtaining the two version strings has not yet been implemented; that adapter must use verified Home Assistant metadata APIs and must not pass arbitrary metadata dictionaries. No collection, service, scheduler, GitHub client, or upload path is connected.
+
+
+## Home Assistant Core metadata runtime adapter
+
+PR #5 also adds `custom_components/github_reporter/metadata.py`. Its async adapter obtains the Core version from `homeassistant.const.__version__` and the reporter integration version from Home Assistant's loader via `async_get_integration(hass, DOMAIN)` and `Integration.version`. It passes only those two scalar strings into the pure schema-v1 factory. A missing/non-string manifest version is rejected, and loader failures propagate to the caller.
+
+The adapter is not invoked by `async_setup_entry` or startup. It does not read config entries, collect other HA data, schedule work, make network requests, or upload. Automated tests mock the loader boundary and verify the exact allowlist. This is not yet live-runtime confirmation on the user's HA installation.
