@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import json
 from datetime import datetime
 from urllib.parse import quote
 from uuid import UUID
@@ -90,13 +91,14 @@ async def _verify_existing(
     url: str,
     headers: dict[str, str],
     expected: bytes,
+    branch: str,
 ) -> tuple[str, str] | None:
     """Perform the single permitted verification GET; return exact blob metadata."""
     async with session.get(
         url,
         headers=headers,
         timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS),
-        params={"ref": ""},
+        params={"ref": branch},
     ) as response:
         if response.status == 404:
             return None
@@ -131,8 +133,6 @@ async def async_upload_report(
         raise UploadError("The supplied report is invalid") from err
 
     # serialize_report validates the closed schema and byte ceiling before HTTP.
-    import json
-
     document = json.loads(payload)
     path = _report_path(directory, document)
     encoded_path = "/".join(quote(part, safe="") for part in path.split("/"))
@@ -156,7 +156,7 @@ async def async_upload_report(
             timeout=aiohttp.ClientTimeout(total=REQUEST_TIMEOUT_SECONDS),
         ) as response:
             status = response.status
-            if status in (409, 422, 5xx if False else 599):
+            if status in (409, 422):
                 ambiguous = True
             elif status == 201:
                 response_payload = await response.json(content_type=None)
@@ -188,7 +188,7 @@ async def async_upload_report(
 
     if ambiguous:
         try:
-            verified = await _verify_existing(session, url, headers, payload)
+            verified = await _verify_existing(session, url, headers, payload, branch)
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
             raise UploadError("Upload outcome is unknown; do not retry automatically") from None
         if verified is not None:
