@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kraroed/home-assistant-github-reporter/blob/main/docs/schemas/report-v1.schema.json",
+  "title": "Home Assistant GitHub Reporter report v1",
+  "description": "Closed, minimal Home Assistant report envelope. Runtime validation must additionally enforce uniqueness and encoded payload size.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "report_id",
+    "generated_at",
+    "home_assistant",
+    "reporter",
+    "source_coverage",
+    "omissions"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "urn:github:kraroed:home-assistant-github-reporter:report:1"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "report_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+      "maxLength": 40
+    },
+    "home_assistant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_version"
+      ],
+      "properties": {
+        "core_version": {
+          "$ref": "#/$defs/version"
+        }
+      }
+    },
+    "reporter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "integration_version"
+      ],
+      "properties": {
+        "integration_version": {
+          "$ref": "#/$defs/version"
+        }
+      }
+    },
+    "source_coverage": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "status"
+        ],
+        "properties": {
+          "source_id": {
+            "const": "core_metadata"
+          },
+          "status": {
+            "enum": [
+              "collected",
+              "disabled",
+              "unavailable",
+              "failed"
+            ]
+          }
+        }
+      }
+    },
+    "omissions": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "reason",
+          "count"
+        ],
+        "properties": {
+          "source_id": {
+            "const": "core_metadata"
+          },
+          "reason": {
+            "enum": [
+              "record_limit",
+              "payload_limit",
+              "invalid_value",
+              "field_not_allowlisted",
+              "source_error",
+              "source_unavailable"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}$"
+    }
+  }
+}
