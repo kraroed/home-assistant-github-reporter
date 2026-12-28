@@ -1,2 +1,1 @@
-pytest-homeassistant-custom-component
 jsonschema>=4.23,<5
