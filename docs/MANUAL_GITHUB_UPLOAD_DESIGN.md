@@ -41,6 +41,26 @@ The report should be supplied as a JSON-native object, not a serialized text fie
 
 No input may override owner, repository, branch, report directory, API host, token, path, commit message, or permission scope. Those values come only from the selected, loaded config entry and its options. The handler must re-check the entry's domain and state; the UI selector is not a security boundary.
 
+Illustrative `services.yaml` selectors (final schema must be validated by the integration's service registration and HA service UI):
+
+```yaml
+upload_report:
+  name: Upload report
+  description: Upload a previously generated and reviewed schema-v1 report to one configured private GitHub repository.
+  fields:
+    destination:
+      required: true
+      selector:
+        config_entry:
+          integration: github_reporter
+    report:
+      required: true
+      selector:
+        object: {}
+```
+
+The Python service schema should independently require exactly `destination` and `report`, validate the destination as a string config-entry ID, and require `report` to be a dictionary. The object selector is for user input ergonomics only; it does not replace runtime validation.
+
 The destination selector avoids ambiguity when multiple repository config entries exist. Source inspection of Home Assistant Core tags `2026.11.0` and `2026.12.4` confirms `selector.ConfigEntrySelector` exists, accepts an optional `integration` filter, and validates the selected value as a string config-entry ID. This confirms the Core-side selector contract; the frontend presentation of multiple entry titles still needs a UI-level check before implementation.
 
 ## 4. Report validation and payload handling
@@ -50,7 +70,7 @@ The destination selector avoids ambiguity when multiple repository config entrie
 - Re-serialize using the existing deterministic UTF-8 serializer before any network access; the final encoded bytes must remain within the existing 256 KiB limit.
 - Do not accept a serialized string, YAML, or arbitrary object type in this first version. Reject unknown keys, invalid UUID/timestamp/version values, unknown source/status/reason values, and invalid omission counts.
 - Upload exactly the canonical serialized bytes. Never upload a caller-provided serialized representation.
-- Do not accept report fields from a free-form mapping or serialize Home Assistant objects.
+- Accept only a JSON-native `dict` as the report value; the existing exact-key validator defines the complete allowed shape. Do not coerce arbitrary Python objects or Home Assistant objects into JSON.
 - Do not enrich, redact, or silently modify a valid report in the upload handler. Schema v1 is already closed and contains no free text. Future text-bearing schemas require a separate privacy design.
 - Preserve the report's original UUIDv4 and UTC `generated_at`; do not generate a new report during upload.
 
