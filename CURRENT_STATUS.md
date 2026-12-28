@@ -85,3 +85,36 @@ Earlier exact-head run `52381459661` also passed 24 Python tests and hassfest on
 - HACS validation: skipped, not passed.
 - Report schema: specified in documentation and a JSON Schema artifact on the report-contract branch; no executable implementation/tests yet.
 - Live Home Assistant installation/configuration/runtime validation: not performed.
+
+
+## Latest continuation — 2026-12-28
+
+### PR #3 schema contract validation
+- PR #3: https://github.com/kraroed/home-assistant-github-reporter/pull/3 — open, draft, unmerged.
+- Head: `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`.
+- CI run `52382455049`: overall success on that exact head.
+- Python tests job `162026183785`: passed.
+- Home Assistant validation job `162026184196`: passed.
+- HACS job `162026186757`: skipped because the repository is private; not a pass.
+
+### PR #4 validator implementation
+- PR #4: https://github.com/kraroed/home-assistant-github-reporter/pull/4 — open, draft, unmerged; stacked on PR #3.
+- Branch: `feature/report-v1-validator`.
+- Latest known head: `b2766f9f2d74c7e7158f473b7219220dc8ab7339`.
+- Added pure standard-library report schema v1 validation and deterministic serialization in `custom_components/github_reporter/report.py`.
+- Added focused validator/privacy tests in `tests/test_report.py`.
+- The validator has no HA object access, network calls, collector, or uploader. It is not wired into integration setup.
+- PR #4 CI runs were pending at the time of this status update; the earlier run for head `c3c54ee5e7ac1c14d88d288d2fa27d231c650241` is not evidence for the latest head.
+- HACS is expected to be skipped while private; record its actual job state after CI completes.
+
+### Implementation behavior
+- Exact-key allowlists at every object level; unknown keys rejected.
+- Fixed schema ID/version; canonical UUIDv4 report ID.
+- RFC 3339 UTC timestamp shape plus actual calendar parsing.
+- Bounded ASCII version strings, fixed source/status/reason enums, unique source IDs and omission pairs, strict integer omission counts.
+- JSON parser rejects duplicate object keys.
+- Deterministic compact UTF-8 JSON with sorted keys and non-finite values disabled.
+- Final encoded byte ceiling enforced at 262,144 bytes.
+- Tests cover valid statuses/reasons, unknown fields, malformed IDs/timestamps, duplicates, counts, duplicate JSON keys, deterministic output, and payload boundary.
+
+The report collector, Core metadata provider, Home Assistant service, GitHub write client, and upload flow remain unimplemented. No live Home Assistant validation has occurred.
