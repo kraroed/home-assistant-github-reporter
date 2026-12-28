@@ -1,4 +1,4 @@
-> **Latest verified update — 2026-12-28:** PR #7 remains open, draft, and unmerged at head `1a2a9ea2cb943138531bd1f1a73f2716006ad3a0`. Exact-head CI run [52394226525](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52394226525) completed successfully: Home Assistant validation and Python tests on Core 2026.11.0 and 2026.12.4 passed; HACS was skipped because the repository is private. PRs #1–#7 are open, draft, and unmerged. The PR #7 proposal remains design-only; mobile UI validation and automated authorization, destination-revalidation, and mocked Contents API tests remain outstanding. No uploader, HA runtime change, or GitHub write is authorized.
+> **Latest verified update — 2026-12-28:** PR #7 head `7158db5b67254fd4252f59fa905f0c2069366242` passed exact-head run [52400504388](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52400504388): Home Assistant validation and Python tests on Core 2026.11.0 and 2026.12.4 passed; HACS was skipped because the repository is private. PRs #1–#7 remain open, draft, and unmerged. PR #7 remains design-only; mobile UI validation and design approval remain outstanding. No uploader, HA runtime change, or GitHub write is authorized.
 
 # Current project status
 
@@ -74,3 +74,8 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 - Proposed workflow keeps `generate_report` local-only and introduces a distinct `upload_report` action that accepts and revalidates a supplied schema-v1 report.
 - Core source review confirms the config-entry selector exists in both supported Core tags; design now proposes a JSON-native object input and records the admin-helper context-free-call behavior. Mobile selector/editor usability still needs a real UI check; automated authorization/context, destination-revalidation, and mocked Contents API tests remain required before implementation. PR #7 exact-head CI run `52394226525` passed the current documentation head.
 - PR #7 is stacked on PR #6. Keep PRs #1–#7 open, draft, and unmerged.
+
+
+> **PR #7 exact-head CI closure — 2026-12-28:** Head `7158db5b67254fd4252f59fa905f0c2069366242`, run `52400504388`: overall workflow conclusion success. Home Assistant validation and both Python test matrix legs passed; HACS was skipped because the repository is private.
+
+> **Upload design clarification — 2026-12-28:** The initial success response omits a browser URL and returns only fixed repository/path/commit metadata. The 256 KiB ceiling applies to canonical UTF-8 serialization of the already-parsed JSON-native service object and must be enforced before any HTTP request; it is not a claim that the integration can reject raw request bytes before Home Assistant parses them.
