@@ -12,7 +12,7 @@ from homeassistant.core import Context
 from homeassistant.exceptions import HomeAssistantError, ServiceNotFound, Unauthorized
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.github_reporter.const import DOMAIN, SERVICE_GENERATE_REPORT
+from custom_components.github_reporter.const import (\n    DOMAIN,\n    SERVICE_GENERATE_REPORT,\n    SERVICE_UPLOAD_REPORT,\n)
 from custom_components.github_reporter.report import validate_report
 
 
