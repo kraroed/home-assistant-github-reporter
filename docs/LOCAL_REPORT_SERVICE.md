@@ -1,6 +1,6 @@
 # Local report-generation service
 
-**Status:** implemented in draft PR #6; automated validation pending. This service generates a report only after an explicit service call. It does not deliver or persist the result.
+**Status:** implemented in draft PR #6; corrected exact-head CI pending. Run `52390079083` passed Home Assistant validation but both Python legs failed in the multi-entry lifecycle test. The test now adds and sets up the first entry before adding the second, avoiding Home Assistant's automatic setup of entries already present when the integration first loads. The corrected branch head is `e7a51b557f38651d64446b131d028bb13f513b9a`; its exact-head run `52390928103` is queued. The service generates a report only after an explicit service call. It does not deliver or persist the result.
 
 ## Interface
 
@@ -28,4 +28,4 @@ Automated tests cover setup without generation, valid JSON-native response, fres
 
 
 ## Initial CI correction
-The first PR #6 CI run exposed that Home Assistant's integration manifest version is an `AwesomeVersion` object rather than a built-in string. The adapter now explicitly converts that scalar to text before passing it to the typed report builder. The lifecycle test also assigns unique config-entry IDs so two independent entries can be loaded in the same test. The corrected exact-head CI run is pending.
+The first PR #6 CI run exposed that Home Assistant's integration manifest version is an `AwesomeVersion` object rather than a built-in string. The adapter now explicitly converts that scalar to text before passing it to the typed report builder. A later CI run showed that adding both entries before setting up the first caused Home Assistant to load both as part of initial integration setup; explicitly setting up the second then failed because it was already loaded. The lifecycle test now adds the second entry only after the first has completed setup. Both Python matrix legs and Home Assistant validation must pass on the corrected exact head before the service is considered CI-validated.
