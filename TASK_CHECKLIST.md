@@ -199,3 +199,15 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Pass exact-head CI run `52391077992` on reconciled head `c2ad03729756d3474f4cae070d8988d8ece39f67`, including both HA matrix legs and Home Assistant validation.
 - [ ] Update PR #6 description and mark implementation validation complete only after exact-head CI passes.
 - [ ] Live HA installation/invocation remains a separate explicit approval gate.
+
+
+## PR #6 local report service — exact-head CI closure (2026-12-28)
+- [x] Correct the multi-entry lifecycle test ordering after the initial exact-head failure.
+- [x] Pass Home Assistant validation on PR #6 exact head `7b7179926204229faef159b19e79122967228c1f`, run `52391237345`.
+- [x] Pass the complete Python test suite on HA Core 2026.11.0 on the same exact head and run.
+- [x] Pass the complete Python test suite on HA Core 2026.12.4 on the same exact head and run.
+- [x] Record HACS as skipped because the repository is private; it is not a passed check.
+- [x] Reconcile README, current status, architecture, manual-generation, and local-service status notes with the completed exact-head run.
+- [ ] Obtain fresh exact-head CI for any subsequent documentation-only commits.
+- [ ] Live HA installation/invocation remains a separate explicit approval gate.
+- [ ] Design GitHub upload as a separate manual action with its own least-privilege, privacy, conflict, verification, and failure contract; do not implement or upload until separately approved.
