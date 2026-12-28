@@ -1,4 +1,21 @@
 generate_report:
   name: Generate report
   description: Generate and return a minimal Home Assistant Core metadata report. No file is written and no data is uploaded.
-\nupload_report:\n  name: Upload reviewed report\n  description: Upload a supplied, validated report to one explicitly selected private GitHub destination. This action performs one create-only write and never generates or retries a report.\n  fields:\n    config_entry:\n      name: GitHub destination\n      description: Select the configured private repository that will receive this report.\n      required: true\n      selector:\n        config_entry:\n          integration: github_reporter\n    report:\n      name: Reviewed report\n      description: Paste the complete JSON-native report returned by Generate report. The report is validated again before any network request.\n      required: true\n      selector:\n        object: {}\n
+
+upload_report:
+  name: Upload reviewed report
+  description: Upload a supplied, validated report to one explicitly selected private GitHub destination. This action performs one create-only write and never generates or retries a report.
+  fields:
+    config_entry:
+      name: GitHub destination
+      description: Select the configured private repository that will receive this report.
+      required: true
+      selector:
+        config_entry:
+          integration: github_reporter
+    report:
+      name: Reviewed report
+      description: Paste the complete JSON-native report returned by Generate report. The report is validated again before any network request.
+      required: true
+      selector:
+        object: {}
