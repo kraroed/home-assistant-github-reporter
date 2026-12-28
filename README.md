@@ -12,7 +12,7 @@ This project reports Home Assistant data only. Multiple GitHub destinations may 
 
 - Home Assistant config flow for one private GitHub repository destination.
 - Read-only GitHub API validation during the user-initiated setup flow.
-- Requires the token to have push access to the selected private repository.
+- Requires the authenticated GitHub account to have push access to the selected private repository. GitHub's read-only repository metadata response does not prove that the fine-grained token has Contents: write; the first actual upload will verify that token scope.
 - Stores the token in config-entry data and destination preferences in options.
 - Does not make a GitHub request on Home Assistant startup.
 - Does not collect, serialize, or upload Home Assistant data.
