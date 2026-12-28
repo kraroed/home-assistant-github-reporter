@@ -11,7 +11,7 @@
 - No release or live HA installation has been performed.
 
 ## Current milestone
-Phase 3 — versioned report contract and privacy boundary documented. No report collector, serializer, or upload path is implemented.
+Phase 3 — versioned report contract, isolated strict validator, deterministic serializer, and independent schema checks implemented. Core metadata collection and upload are not implemented.
 
 ### Foundation implemented in `feature/integration-foundation`
 - Custom integration domain `github_reporter` with manifest and config flow enabled.
@@ -32,11 +32,11 @@ Phase 3 — versioned report contract and privacy boundary documented. No report
 - Closed objects (`additionalProperties: false`), controlled source/reason enums, field bounds, and 256 KiB serialized UTF-8 payload ceiling.
 - No free-text fields, raw HA objects, entity/device identifiers, user labels, addresses, coordinates, configuration, logs, or arbitrary attributes.
 - Unknown fields and invalid values are rejected; they are not silently copied or coerced.
-- Contract and privacy tests are specified, but schema implementation and executable tests remain future work.
+- Isolated runtime validator and deterministic JSON serializer are implemented in PR #4; independent Draft 2020-12 schema validation is included in test dependencies. No collector or upload path is connected.
 
 ## Explicitly not implemented
 - No Home Assistant data collection or report generation.
-- No runtime JSON Schema validator, strict serializer, redaction implementation, or GitHub Contents write client.
+- No report collector/provider or GitHub Contents write client. The current schema v1 has no text-bearing fields and therefore no report text-redaction implementation.
 - No upload service, schedule, retries, upload history, entities, or dashboard.
 - No token reauthentication flow yet; add when runtime GitHub operations are implemented.
 - No public-repository support.
@@ -83,7 +83,7 @@ Earlier exact-head run `52381459661` also passed 24 Python tests and hassfest on
 - PR #1: open, draft, unmerged.
 - PR #2: open, draft, unmerged; exact-head CI passed as detailed above.
 - HACS validation: skipped, not passed.
-- Report schema: specified in documentation and a JSON Schema artifact on the report-contract branch; no executable implementation/tests yet.
+- Report schema: documented; runtime validator/serializer and independent schema tests are implemented on PR #4. Latest exact-head CI is pending after a test correction.
 - Live Home Assistant installation/configuration/runtime validation: not performed.
 
 
@@ -100,7 +100,7 @@ Earlier exact-head run `52381459661` also passed 24 Python tests and hassfest on
 ### PR #4 validator implementation
 - PR #4: https://github.com/kraroed/home-assistant-github-reporter/pull/4 — open, draft, unmerged; stacked on PR #3.
 - Branch: `feature/report-v1-validator`.
-- Latest known head: `b2766f9f2d74c7e7158f473b7219220dc8ab7339`.
+- Latest recorded head before current CI: `677fc77a0df81de7d531e2492c140e37ad9ea58e`.
 - Added pure standard-library report schema v1 validation and deterministic serialization in `custom_components/github_reporter/report.py`.
 - Added focused validator/privacy tests in `tests/test_report.py`.
 - The validator has no HA object access, network calls, collector, or uploader. It is not wired into integration setup.
@@ -148,3 +148,11 @@ The report collector, Core metadata provider, Home Assistant service, GitHub wri
 - Corrected the runtime validator to accept numeric 1 / 1.0 while continuing to reject booleans, unsupported values, and non-integral numbers. Updated tests to prove both runtime and schema agree; schema still requires integer type and const 1.
 - Updated schema documentation and testing guide to describe the precise JSON Schema semantics.
 - New correction commits require their own exact-head CI. No report builder or upload functionality has been added.
+
+
+### Latest PR #4 validation correction — 2026-12-28
+- Run `52384057375` tested head `ed4f53379caa60e1e35f57d1d133a745c6593e87`: Home Assistant validation passed; Python tests failed with 71 passed / 1 failed; HACS skipped (private repository).
+- The failure was a test expectation error: Draft 2020-12 JSON Schema treats mathematically integral numeric `1.0` as an integer. Runtime validator and tests have been aligned to accept numeric 1 / 1.0 while rejecting booleans and non-integral values.
+- Corrective commits were applied sequentially to PR #4, ending at `677fc77a0df81de7d531e2492c140e37ad9ea58e`.
+- New exact-head workflow run `52384348811` is queued. Python tests and Home Assistant validation are queued; HACS is skipped because the repository is private. Do not treat the new head as CI-passed until completion.
+- No Core metadata builder, collection, GitHub write client, or upload behavior has been implemented. No live HA validation has occurred.
