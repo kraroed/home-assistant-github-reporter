@@ -43,19 +43,6 @@ def _entry() -> MockConfigEntry:
     )
 
 
-class _MalformedJsonResponse(_Response if False else object):
-    """Response whose JSON body cannot be decoded."""
-
-    async def __aenter__(self):
-        return self
-
-    async def __aexit__(self, *args):
-        return None
-
-    async def json(self, content_type=None):
-        raise ValueError("malformed JSON")
-
-
 class _Response:
     def __init__(self, status: int, payload: dict | None = None) -> None:
         self.status = status
@@ -69,6 +56,13 @@ class _Response:
 
     async def json(self, content_type=None):
         return self.payload
+
+
+class _MalformedJsonResponse(_Response):
+    """Response whose JSON body cannot be decoded."""
+
+    async def json(self, content_type=None):
+        raise ValueError("malformed JSON")
 
 
 def _success_payload(path: str) -> dict:
