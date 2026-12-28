@@ -323,7 +323,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Pass exact-head CI on documentation-inclusive head `e4677b38b860294365ab2b96f84679c3f11f7884`, run `52402924667`: both HA Core test legs and Home Assistant validation passed; HACS was skipped because the repository is private.
 - [x] Harden malformed 201 response handling and disable HTTP redirects for the create and verification requests.
 - [x] Add malformed-201 response verification regression test.
-- [ ] Pass exact-head CI for the transport-hardening commit and regression test.
+- [x] Pass exact-head CI for the transport-hardening commit and regression test: run `52403756343` on corrected head `12c0768d2a7ce7ea0418adf853a3ea9118058b26` passed HA validation and both Python test legs; HACS skipped because private.
 - [ ] Perform mobile service-editor validation after CI, without invoking a real upload.
 - [ ] Obtain separate explicit approval before any real GitHub report write. No real upload has occurred.
 
@@ -333,7 +333,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Treat unreadable/malformed JSON from a possible `201 Created` response as ambiguous and perform at most one exact-byte verification GET.
 - [x] Disable HTTP redirects on the PUT and verification GET to keep request behavior pinned to the fixed API host.
 - [x] Add a mocked regression test asserting malformed `201` response is verified once and neither request follows redirects.
-- [ ] Pass exact-head CI on the latest branch head; do not rely on the prior run because this follow-up includes code and test changes.
+- [x] Pass exact-head CI on corrected branch head `12c0768d2a7ce7ea0418adf853a3ea9118058b26`, run `52403756343`: HA validation and both Core test legs passed; HACS skipped because private.
 - [ ] Validate mobile service-editor selector labels and JSON-object paste behavior after CI passes.
 
 
@@ -342,6 +342,15 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Confirm Home Assistant validation passed and both Core 2026.11.0 / 2026.12.4 test legs failed only at test fixture construction: `_MalformedJsonResponse()` omitted required `status`; each leg otherwise reported 112 passed, 1 failed.
 - [x] Correct the malformed-response fixture to instantiate `_MalformedJsonResponse(201)`.
 - [x] Reconcile manual upload documentation, README, current status, and checklist with the failure and correction.
-- [ ] Pass new exact-head CI for the corrected fixture; do not treat run `52403437030` as a pass.
+- [x] Pass new exact-head CI for the corrected fixture: run `52403756343` passed on head `12c0768d2a7ce7ea0418adf853a3ea9118058b26`.
 - [ ] After CI passes, proceed to user-side mobile HA service-editor validation without invoking upload.
 - [ ] Real GitHub report upload remains a separate explicit approval gate.
+
+
+## PR #7 corrected transport hardening CI result — 2026-12-28
+- [x] Verify exact-head run [52403756343](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52403756343) for corrected head `12c0768d2a7ce7ea0418adf853a3ea9118058b26`.
+- [x] Home Assistant validation passed.
+- [x] Python tests passed on HA Core 2026.11.0 and 2026.12.4.
+- [x] HACS skipped because the repository is private (not counted as passed).
+- [ ] Perform user-side mobile service-editor validation of destination labels and JSON object paste/edit behavior; do not invoke upload.
+- [ ] Obtain separate explicit approval before any real GitHub report write.
