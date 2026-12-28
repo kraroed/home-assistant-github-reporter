@@ -232,7 +232,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Inspect Core `Context` and admin-service wrapper semantics; document that missing `user_id` is not rejected by the helper and that `parent_id` is only a provisional direct-call discriminator.
 - [x] Review official Contents API status codes and correct the design so it does not assume a single duplicate-path response or treat every 422 as an existing file.
 - [x] Update design document and PR description with the findings and exact CI boundary.
-- [ ] Obtain exact-head CI for the current PR #7 branch head; no run/status is currently visible for the latest documentation revision.
+- [x] Obtain exact-head CI for the current PR #7 branch head; run `52400837276` passed on `c76a4b0fd68a9446f01f18f6768a3f63005aaeef`.
 - [ ] Verify multi-destination labels and paste/edit of a complete schema-v1 JSON object in the user's actual mobile HA service UI.
 - [ ] Add automated service-context tests across Core 2026.11.0 and 2026.12.4 before choosing a `parent_id` guard.
 - [ ] Add mocked Contents API response/timeout tests before implementation.
@@ -286,3 +286,15 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Review and approve design before uploader implementation.
 - [ ] After design approval, implement authorization/context, destination revalidation, and mocked Contents API tests across both supported Core versions.
 - [ ] Obtain separate explicit approval before any real GitHub write.
+
+
+## PR #7 final documentation revision — exact-head CI closure (2026-12-28)
+- [x] Pass Home Assistant validation in exact-head run `52400837276` on `c76a4b0fd68a9446f01f18f6768a3f63005aaeef`.
+- [x] Pass Python tests on HA Core 2026.11.0 and 2026.12.4 in the same run.
+- [x] Record HACS as skipped because the repository is private; do not report it as passed.
+- [x] Update PR #7 description with the exact-head CI result and preserve its design-only/open/draft/unmerged state.
+- [x] Reconcile README and CURRENT_STATUS with the current PR #7 head and exact-head CI result.
+- [ ] Verify multi-destination selector labels and JSON-object editor/paste behavior in the actual mobile Home Assistant UI.
+- [ ] Obtain design approval before uploader implementation.
+- [ ] After design approval, implement and test authenticated-context enforcement, selected config-entry validation, and mocked Contents API behavior on both supported Core versions.
+- [ ] Obtain separate explicit approval before any real GitHub report write.
