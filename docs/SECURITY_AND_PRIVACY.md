@@ -1,6 +1,6 @@
 # Security and privacy model
 
-**Status:** baseline requirements; report schema v1 contract specified; runtime collection/redaction/serialization implementation and security tests are pending.
+**Status:** baseline requirements and report schema v1 contract specified; isolated validator/serializer and schema tests implemented on PR #4. Collection, text redaction for future text-bearing sources, and GitHub transport remain pending.
 
 ## Assets to protect
 - GitHub credentials and repository access.
@@ -60,7 +60,7 @@ A future source cannot use a generic "metadata" object to bypass these exclusion
 - Record unavailable/disabled/failed sources and truncation without inventing values.
 
 ## Validation and serialization requirements
-- Construct output from typed, allowlisted fields; do not serialize Home Assistant objects or arbitrary provider dictionaries.
+- Construct output from typed, allowlisted fields; do not serialize Home Assistant objects or arbitrary provider dictionaries. The current pure validator/serializer implements this closed schema boundary; it is not connected to a collector or uploader.
 - Reject unknown keys, unknown enum values, invalid types, missing required fields, and invalid bounds. Do not silently preserve, coerce, or drop unknown input.
 - Reject non-finite numbers and non-JSON Python values; schema v1 itself has no numeric measurement fields.
 - Use deterministic UTF-8 JSON, no BOM, compact separators, stable key ordering, and no implicit custom-object serialization.
