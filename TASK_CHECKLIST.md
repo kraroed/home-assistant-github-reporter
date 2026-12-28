@@ -319,7 +319,9 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add mocked transport tests for create success, exact-byte idempotency, conflicting bytes, unexpected 200, timeout, 5xx, 404 verification, 422 verification, invalid report, invalid destination, unloaded entry, and missing user context.
 - [x] Add authenticated administrator success and non-admin rejection tests for the upload action.
 - [x] Expand destination tests to cover malformed owner, repository, token, branch, and report-directory settings.
-- [ ] Add a wrong-integration config-entry rejection test.
+- [x] Add a wrong-integration config-entry rejection test.
 - [ ] Run exact-head CI on the latest implementation commit: both HA Core test legs and Home Assistant validation must pass; HACS will remain skipped while private.
 - [ ] Perform mobile service-editor validation after CI, without invoking a real upload.
 - [ ] Obtain separate explicit approval before any real GitHub report write. No real upload has occurred.
+
+- [x] Correct initial validation findings before the passing run: fix escaped service constant/translation JSON and construct `Unauthorized` with the Home Assistant `Context` argument.
