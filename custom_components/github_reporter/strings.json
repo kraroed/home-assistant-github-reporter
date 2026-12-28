@@ -16,6 +16,9 @@
         }
       }
     },
+    "abort": {
+      "already_configured": "This GitHub repository is already configured."
+    },
     "error": {
       "invalid_repository": "Enter a valid GitHub owner and repository name.",
       "invalid_token": "Enter a non-empty GitHub token of 512 characters or fewer.",
