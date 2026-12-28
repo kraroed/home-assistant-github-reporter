@@ -167,9 +167,20 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add minimum HA 2026.11.0 and current HA 2026.12.4 matrix on Python 3.14.2.
 - [x] Pass both version-matched Python test matrix legs and Home Assistant validation at PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d`, run `52388503976`.
 - [x] Fix version-specific fixture dependency mismatch by pinning each Core release's manifest-matched `habluetooth` version (7.1.2 / 7.2.1).
-- [ ] Reconcile status, README, architecture, testing, and PR description after the matrix result.
+- [x] Reconcile status, README, architecture, testing, and PR description after the matrix result.
 - [ ] Obtain fresh exact-head CI after documentation updates.
 - [ ] Only then implement the local report-generation action in a separate draft PR.
 
 - [x] Correct setup-python selector from literal `3.14.2` to `3.14` after the Ubuntu 26.04 runner could not resolve that exact patch version.
 - [x] Pass corrected exact-head minimum/current HA test matrix in run `52388503976` on head `8af0c855e35428ef0578d2bb679b35e7477b612d`.
+
+
+## Local report-generation service (PR #6)
+- [x] Add explicit `github_reporter.generate_report` service with `SupportsResponse.ONLY` and empty strict schema.
+- [x] Use admin service helper and document context-free system-call semantics.
+- [x] Return JSON-native response after shared validator/serializer and 256 KiB bound.
+- [x] Register once across loaded config entries; unregister after final unload.
+- [x] Add service documentation and focused tests for response, fresh IDs, extra fields, authorization, safe errors, no config-entry reads, and multi-entry lifecycle.
+- [ ] Pass focused/full tests and Home Assistant validation on Core 2026.11.0 and 2026.12.4.
+- [ ] Reconcile docs and record exact-head CI after any corrections.
+- [ ] Live HA installation/invocation remains a separate approval gate.
