@@ -65,7 +65,7 @@ Every object rejects unknown properties. No free-text fields, arbitrary extensio
 
 **Normative artifacts:** `docs/REPORT_SCHEMA.md` and `docs/schemas/report-v1.schema.json`.
 
-## Official references
+## ADR-010 — Explicit local report generation before delivery\n**Status:** Proposed; implementation not authorized by this design alone.\n\nThe first user-facing report action should generate one minimal schema-v1 Core metadata report only when explicitly invoked by an administrator. The proposed interface is a Home Assistant service response. It must not write a file, retain the report, read destination credentials, make a network request, or run during setup/startup/reload. GitHub upload remains a separate later action and approval gate.\n\n**Rationale:** let the user inspect the exact bounded report locally before any delivery mechanism is implemented. This preserves a clean separation between data construction and publication.\n\n**Blocking decisions:** declare minimum supported HA/Python versions; verify the service-response API and response-inspection UX on those versions; confirm service authorization. If service responses are not supported consistently, revise the design before implementation rather than silently persisting data or uploading it.\n\n**Normative design:** `docs/MANUAL_REPORT_GENERATION.md`.\n\n## Official references
 - [Home Assistant config entries](https://developers.home-assistant.io/docs/core/integration/config_entries/)
 - [Home Assistant options flow](https://developers.home-assistant.io/docs/core/integration/options_flow/)
 - [Home Assistant diagnostics](https://developers.home-assistant.io/docs/core/integration/diagnostics/)
