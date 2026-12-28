@@ -1,0 +1,27 @@
+# Local report-generation service
+
+**Status:** implemented in draft PR #6; automated validation pending. This service generates a report only after an explicit service call. It does not deliver or persist the result.
+
+## Interface
+
+- Domain/service: `github_reporter.generate_report`
+- Response mode: `SupportsResponse.ONLY`
+- Input: empty object; additional keys are rejected.
+- Access: registered through Home Assistant's administrator-service helper. User-context callers must be administrators. Home Assistant's helper permits context-free system/automation calls; this is its native behavior and is not represented as an absolute caller restriction.
+- Response: one JSON-native schema-v1 report containing only the Core version, this integration's version, report ID, UTC generation timestamp, source coverage, and omissions metadata.
+
+## Execution boundary
+
+On invocation, the handler calls the existing Core metadata adapter and passes its report through the shared strict serializer. The serializer validates the closed schema and enforces the 256 KiB UTF-8 ceiling. The canonical JSON is decoded to JSON-native values for the service response.
+
+The handler does not read config-entry data, owner/repository/branch/report-directory settings, or credentials. It does not call GitHub, create files, retain report history, update entities, schedule work, or start background tasks. Setup only registers the service; it does not generate a report.
+
+Adapter, validation, and serialization failures are converted to a generic `HomeAssistantError`; internal exception details and report contents are not included in the service error.
+
+## Lifecycle
+
+The integration tracks loaded config-entry IDs under its domain data. The first loaded entry registers the single domain-level service. Additional loaded entries reuse it. Unloading an entry removes only that entry from the set; the service is unregistered when the final entry unloads. A call after final unload therefore cannot invoke the report builder.
+
+## Validation plan
+
+Automated tests cover setup without generation, valid JSON-native response, fresh report IDs, rejection of extra fields, user-context administrator enforcement, safe error conversion, absence of config-entry enumeration, and multi-entry registration/unload behavior. The full test suite and Home Assistant validation must pass on Core 2026.11.0 and 2026.12.4. Live installation and invocation in the user's Home Assistant instance remain a separate explicit approval gate.
