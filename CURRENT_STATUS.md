@@ -45,7 +45,7 @@ The repository metadata `permissions.push` check proves account-level repository
 - No HA configuration, devices, or user data have been modified.
 
 ## Supported-version decision
-Proposed minimum: Home Assistant Core **2026.8.0** and Python **3.14.2**. The HA 2026.8.0 source tag contains `SupportsResponse.ONLY` and `async_register_admin_service`; its `pyproject.toml` requires Python `>=3.14.2`. The CI matrix is being updated to test `pytest-homeassistant==2026.8.0` and the current Core release `2026.12.4` (Python 3.14.2). The new matrix has not yet passed.
+Proposed minimum: Home Assistant Core **2026.11.0** and Python **3.14.2**. The HA 2026.11.0 source tag contains `SupportsResponse.ONLY` and `async_register_admin_service`; its `pyproject.toml` requires Python `>=3.14.2`. The CI matrix tests `pytest-homeassistant==2026.11.0` and the current Core release `2026.12.4` (Python 3.14.2). The new matrix has not yet passed.
 
 ## Next work
 1. Obtain exact-head CI for the current PR #5 test-harness migration and HA-version matrix.
