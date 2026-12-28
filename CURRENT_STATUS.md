@@ -175,3 +175,12 @@ The report collector, Core metadata provider, Home Assistant service, GitHub wri
 - No Home Assistant object access, config-entry access, network call, integration setup wiring, collection scheduling, or upload path was added.
 - The factory is a construction boundary, not yet a live Home Assistant Core-version reader. A later adapter must obtain version strings from supported HA/integration metadata APIs and pass only those scalar values.
 - PR #5 exact-head CI and full suite are pending. No live HA validation or upload has occurred.
+
+
+### Runtime Core metadata adapter follow-up — 2026-12-28
+- Added `custom_components/github_reporter/metadata.py` with `async_build_core_metadata_report(hass)`.
+- The adapter reads Core version from `homeassistant.const.__version__` and obtains this integration's manifest-backed version through Home Assistant's `async_get_integration(hass, DOMAIN)` loader API.
+- It passes only the two scalar version strings to the existing typed report factory; it does not forward a Home Assistant object or arbitrary metadata mapping into the report.
+- Added `tests/test_metadata.py` covering version sourcing, exact output allowlist, missing manifest version rejection, and propagation of loader failures.
+- The adapter is not imported or called by `async_setup_entry`; it performs no network I/O, config-entry reads, scheduling, or upload.
+- Exact-head CI for the adapter commit and documentation updates is pending. No live HA runtime validation has occurred.
