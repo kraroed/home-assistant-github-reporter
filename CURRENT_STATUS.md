@@ -69,5 +69,5 @@ Supported minimum: Home Assistant Core **2026.11.0** and Python **3.14.2 or newe
 ## Manual GitHub upload design phase
 - Draft PR #7 adds `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md` only; it does not implement an uploader or authorize a write.
 - Proposed workflow keeps `generate_report` local-only and introduces a distinct `upload_report` action that accepts and revalidates a supplied schema-v1 report.
-- Design review must resolve destination selection, user-context authorization, JSON input ergonomics, create-only/idempotent path handling, and mocked API failure behavior before implementation.
+- Core source review confirms the config-entry selector exists in both supported Core tags; design now proposes a JSON-native object input and records the admin-helper context-free-call behavior. Frontend selector presentation, UI input ergonomics, automation-context policy, and mocked Contents API failure behavior remain to be checked before implementation.
 - PR #7 is stacked on PR #6. Keep PRs #1–#7 open, draft, and unmerged.
