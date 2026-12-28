@@ -25,3 +25,7 @@ The integration tracks loaded config-entry IDs under its domain data. The first 
 ## Validation plan
 
 Automated tests cover setup without generation, valid JSON-native response, fresh report IDs, rejection of extra fields, user-context administrator enforcement, safe error conversion, absence of config-entry enumeration, and multi-entry registration/unload behavior. The full test suite and Home Assistant validation must pass on Core 2026.11.0 and 2026.12.4. Live installation and invocation in the user's Home Assistant instance remain a separate explicit approval gate.
+
+
+## Initial CI correction
+The first PR #6 CI run exposed that Home Assistant's integration manifest version is an `AwesomeVersion` object rather than a built-in string. The adapter now explicitly converts that scalar to text before passing it to the typed report builder. The lifecycle test also assigns unique config-entry IDs so two independent entries can be loaded in the same test. The corrected exact-head CI run is pending.
