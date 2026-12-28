@@ -8,7 +8,7 @@ import pytest
 import voluptuous as vol
 
 from homeassistant.core import Context
-from homeassistant.exceptions import HomeAssistantError, ServiceNotFound, Unauthorized
+from homeassistant.exceptions import (\n    HomeAssistantError,\n    ServiceNotFound,\n    Unauthorized,\n)
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.github_reporter.const import DOMAIN, SERVICE_GENERATE_REPORT
@@ -16,7 +16,7 @@ from custom_components.github_reporter.report import validate_report
 
 
 def _entry() -> MockConfigEntry:
-    """Create a config entry without exposing its destination data to the service."""
+    """Create a config entry with destination data the service must not read."""
     return MockConfigEntry(
         domain=DOMAIN,
         data={"owner": "private-owner", "repository": "private-repo", "token": "secret"},
@@ -76,7 +76,6 @@ async def test_each_invocation_returns_a_fresh_report(hass) -> None:
     )
 
     assert first["report_id"] != second["report_id"]
-    assert first["generated_at"] != second["generated_at"] or first["report_id"] != second["report_id"]
 
 
 @pytest.mark.asyncio
