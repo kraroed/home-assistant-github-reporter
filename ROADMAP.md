@@ -9,16 +9,17 @@ This is a quality-gated roadmap, not a deadline commitment. Each phase advances 
 **Status:** initial decisions recorded; version support, schema, and full threat model remain open.
 
 ## Phase 2 — Integration foundation
-**Status:** implementation in progress on `feature/integration-foundation`.
+**Status:** initial implementation is in place on `feature/integration-foundation`. Code commit `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` passed 24 Python tests and hassfest in run `52380728107`. HACS validation is skipped while the repository is private. Live HA installation remains a separate gate.
 
 - Custom integration manifest and config flow.
 - Password-masked fine-grained token input.
-- Read-only private repository metadata and push-access validation.
+- Read-only private repository metadata and account-level push-access validation.
 - Options for branch and dedicated report directory.
 - No startup request and no report upload.
-- Tests, hassfest, and HACS CI are being established.
+- 24 automated tests and hassfest pass on the validated code commit.
+- HACS metadata exists; upstream HACS validation is deferred until the repository is public.
 
-**Acceptance:** exact-head tests, hassfest, and HACS validation pass; setup, options, and unload are tested; live HA setup can be checked without an unintended report upload.
+**Remaining acceptance:** rerun checks on the latest documentation-reconciled PR head; validate installation/configuration on the user's HA OS without an unintended report upload.
 
 ## Phase 3 — Minimal reporting pipeline
 **Goal:** publish one minimal, sanitized Home Assistant system report to a private test repository.
