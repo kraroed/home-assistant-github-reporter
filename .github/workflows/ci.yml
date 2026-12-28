@@ -19,7 +19,7 @@ jobs:
       matrix:
         ha-version:
           - "2026.8.0"
-          - "2026.12.2"
+          - "2026.12.4"
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
