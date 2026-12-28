@@ -258,3 +258,56 @@ Source: [GitHub REST API — Repository contents](https://docs.github.com/en/res
 - Recommended boundary: use `async_register_admin_service` and explicitly reject a missing `call.context.user_id`; the admin helper checks that user is known and administrator. Test non-admin and context-free rejection. Triggered automation/script calls should be tested on both supported Core versions; calls with no authenticated user context are rejected. A script/automation deliberately started by an administrator from the frontend may inherit the admin context and is therefore considered user-originated, not prohibited by a UI-only rule.
 - This policy keeps the integration itself manual: it creates no schedules, listeners, automatic generation/upload chain, background tasks, or retries. It does not promise to prevent every user-authored automation from invoking the service.
 - No Home Assistant runtime behavior was changed and no live HA test was performed.
+
+## 16. Cross-version Core context confirmation (2026-12-28)
+
+Source-level inspection was repeated against both supported Home Assistant Core tags, `2026.11.0` and `2026.12.4`.
+
+- In both tags, `Context` contains `user_id`, `parent_id`, and `origin_event`.
+- In both tags, `ActiveConnection.context()` returns `Context(user_id=self.user.id)` for authenticated frontend calls.
+- In both tags, the WebSocket `handle_execute_script` command creates that connection context and passes it to `Script.async_run`.
+- In both tags, script service actions call `hass.services.async_call(..., context=self._context)`, propagating the original context to child service calls.
+- In both tags, `_async_admin_handler` checks the user only when `call.context.user_id` is truthy. With no user ID, it proceeds to run the service handler. The upload handler must independently reject a missing user ID.
+- Therefore the supported authorization rule is: registered admin service plus explicit non-empty authenticated `user_id`; the admin wrapper validates that the user exists and is an administrator. Do not require `parent_id is None` as a direct-UI test. Admin-started scripts can inherit the same context.
+
+### Required automated authorization tests
+
+Run each test against both Core 2026.11.0 and 2026.12.4:
+
+1. Authenticated administrator direct service call: accepted; handler invoked exactly once.
+2. Authenticated non-administrator direct service call: rejected by admin wrapper; handler not invoked.
+3. Missing `user_id` / context-free call: rejected by the upload handler; handler's protected operation not invoked.
+4. Unknown user ID: rejected by admin wrapper; handler not invoked.
+5. Frontend-started script using an administrator context: context propagation is preserved; behavior is allowed by the documented admin-authorized invocation contract. Do not call this UI-only.
+6. Trigger-originated automation without an authenticated user context: rejected by the explicit missing-user guard. Test the actual service call path rather than inferring from `parent_id` or `origin_event`.
+7. Frontend-started automation/script with administrator context: may inherit that context; document as an administrator-originated invocation rather than claiming all user-authored automation is blocked.
+
+These source-level findings establish the relevant propagation and wrapper semantics; they do not replace the automated tests above. No HA runtime test or configuration change has been performed.
+
+## 17. Mocked GitHub Contents API acceptance matrix
+
+Before implementation, build deterministic mocked tests around the single create-only `PUT /repos/{owner}/{repo}/contents/{path}` request and, only where specified, one bounded `GET` verification. Never perform real writes in these tests.
+
+| PUT result | Verification behavior | Expected result |
+|---|---|---|
+| 201 Created with matching path and commit metadata | No GET | Uploaded |
+| 201 with malformed/mismatched response metadata | At most one GET if it can establish the exact target | Fail closed unless exact expected bytes are confirmed |
+| 200 OK | One GET; never assume create-only success | Protocol anomaly unless exact intended bytes are independently confirmed |
+| 409 or 422 | One GET | Exact bytes: already present; different bytes: conflict; absent: reject original failure; GET failure: unresolved |
+| 5xx, timeout, or connection loss after PUT may have reached server | One GET | Exact bytes: verified present; different bytes: conflict; absent/unreadable: outcome unknown |
+| 4xx other than documented conflict/validation cases | No blind retry; GET only if the response could follow a possibly committed write | Safe rejection |
+| GET returns 404 after ambiguous PUT | No second PUT | Outcome unknown; user must decide whether to retry manually later |
+| GET timeout/5xx | No second PUT | Outcome unknown |
+
+Test assertions:
+- Exactly one PUT maximum per service invocation.
+- At most one verification GET, only for ambiguous/conflict outcomes.
+- PUT never includes `sha`; no overwrite/update path.
+- No automatic retry, including after timeout or ambiguous response.
+- Verification compares exact serialized UTF-8 bytes, not just report ID or JSON semantic equivalence.
+- All network requests use the fixed GitHub API host and bounded timeouts.
+- Token, Authorization header, report body, and raw server response are absent from logs and user-facing errors.
+- The selected config entry is resolved server-side; report input cannot select or override owner, repository, branch, path, token, or API host.
+- Validation/serialization completes before the first network request.
+
+This matrix is a test specification only. No GitHub API calls or writes were made.
