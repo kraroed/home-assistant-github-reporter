@@ -169,3 +169,6 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Fix any version-specific incompatibilities and rerun exact-head CI.
 - [ ] Reconcile status, README, architecture, testing, and PR description after the matrix result.
 - [ ] Only then implement the local report-generation action in a separate draft PR.
+
+- [x] Correct setup-python selector from literal `3.14.2` to `3.14` after the Ubuntu 26.04 runner could not resolve that exact patch version.
+- [ ] Pass corrected exact-head minimum/current HA test matrix.
