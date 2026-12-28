@@ -1,3 +1,5 @@
+> **Implementation follow-up — 2026-12-28:** The design was approved and the initial `github_reporter.upload_report` implementation is now on PR #7. See [MANUAL_GITHUB_UPLOAD.md](MANUAL_GITHUB_UPLOAD.md) for the implemented service and current test/validation status. The historical design below records the decisions that guided implementation; statements below describing the uploader as not yet implemented are historical. No live Home Assistant change or real GitHub report write has occurred.
+
 # Manual GitHub report upload — design proposal
 
 **Status:** design only; not implemented. This document is a separate milestone from the local-only `github_reporter.generate_report` service in PR #6. It authorizes no GitHub write, Home Assistant installation, configuration change, restart, or live test.
