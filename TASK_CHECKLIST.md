@@ -8,25 +8,28 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Merge initial living handbook after review.
 - [x] Add MIT license file.
 - [ ] Add contribution guidance and issue templates where useful.
-- [ ] Add repository topics and HACS metadata after integration scaffold exists.
+- [x] Add HACS metadata and a single integration directory.
+- [ ] Submit Home Assistant Brands icon/branding after an approved asset is ready.
 
 ## Architecture and threat model
 - [ ] Confirm supported HA/Core/Python versions.
-- [ ] Decide authentication model and document token lifecycle/revocation.
-- [ ] Define destination/profile/config-entry model.
+- [x] Select provisional fine-grained PAT authentication and document token scope.
+- [x] Define one-config-entry-per-private-repository destination model.
 - [ ] Define versioned report schema and deterministic naming.
 - [ ] Define explicit source/field allowlists and record/payload limits.
 - [ ] Define redaction policy and adversarial tests.
-- [ ] Define API-host/path validation and GitHub rate-limit behavior.
-- [ ] Define retry/backoff, idempotency, duplicate suppression, and local upload history.
-- [ ] Define startup/unload and event-listener lifecycle.
+- [x] Add initial GitHub owner/repository and path validation.
+- [ ] Define API rate-limit, retry/backoff, idempotency, and upload-history behavior.
+- [ ] Define runtime unload and future event-listener lifecycle.
 
 ## Integration foundation
-- [ ] Create valid HACS custom integration scaffold and manifest.
-- [ ] Add config flow and options flow.
-- [ ] Implement secure credential handling and connection test.
-- [ ] Implement destination CRUD without accidental report upload.
-- [ ] Add diagnostics with secrets redacted.
+- [x] Create custom integration scaffold and manifest.
+- [x] Add initial config flow and options flow.
+- [x] Add password-masked token entry and config-entry credential storage.
+- [x] Validate private repository visibility and push access without writing.
+- [x] Ensure startup does not contact GitHub or upload data.
+- [ ] Add token reauthentication/reconfiguration when runtime operations need it.
+- [ ] Add integration diagnostics with secrets redacted.
 - [ ] Add services/entities only where they improve usability.
 
 ## Reporting engine
@@ -40,7 +43,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Implement local delivery history and retention.
 
 ## Home Assistant data providers
-- [ ] Core/Supervisor/OS version and status.
+- [ ] Core version and minimal platform metadata.
 - [ ] Config-entry/integration setup summaries.
 - [ ] Entity availability aggregates and explicit allowlisted metadata.
 - [ ] Automation/script status summaries.
@@ -50,13 +53,11 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Optional Health Manager adapter, independently testable.
 
 ## Quality and release
-- [ ] Unit tests for schema, allowlists, redaction, bounds, and malformed data.
-- [ ] API client tests for auth errors, rate limits, network failures, and retries.
-- [ ] Integration tests for config flow, unload, scheduling, and failure isolation.
-- [ ] CI for syntax/tests, hassfest, and HACS validation.
-- [ ] Documentation and privacy review.
-- [ ] Install on user's HA OS and validate without unintended upload.
-- [ ] Validate private test-repository upload after explicit configuration.
-- [ ] Validate public-destination warning/acknowledgement if public repos are supported.
+- [x] Add initial unit/config-flow tests for the integration foundation.
+- [x] Add CI workflow for Python tests, hassfest, and HACS validation.
+- [ ] Pass CI on the exact feature branch/PR head.
+- [ ] Expand privacy and GitHub API failure tests.
+- [ ] Install on user's HA OS and validate initial disabled/no-upload behavior.
+- [ ] Validate private test-repository report upload after implementation and explicit approval.
 - [ ] Prepare release notes and exact tag/manifest version check.
 - [ ] Obtain explicit approval before merge and release.
