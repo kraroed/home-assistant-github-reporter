@@ -41,7 +41,7 @@ Phase 2 — initial integration foundation implemented; code-level CI gates pass
 - **Installed:** user installed an identified version/commit.
 - **Live-confirmed:** user verified behavior in their Home Assistant instance.
 
-The code foundation at `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` is **implemented and automated-tested**. Exact code-head CI run `52380728107` passed all 24 Python tests and hassfest. HACS validation was skipped because the repository is private. CI used Python 3.14.11 and the test plugin installed Home Assistant 2026.10.4; compatibility with the user's Home Assistant 2026.12.0 instance remains unverified. Subsequent branch changes in this cycle are documentation-only. The integration is not installed or live-confirmed.
+The code foundation at `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` is **implemented and automated-tested**. The latest verified PR head `44f2d113394790316365ab2e7457e06654b06929` passed all 24 Python tests and hassfest in exact-head CI run `52381201218`. HACS validation was skipped because the repository is private. CI used Python 3.14.11 and the test plugin installed Home Assistant 2026.10.4; compatibility with the user's Home Assistant 2026.12.0 instance remains unverified. Subsequent branch changes in this cycle are documentation-only. The integration is not installed or live-confirmed.
 
 ## Current decisions
 - Home Assistant-only product boundary; RustGIS and unrelated projects are out of scope.
@@ -64,7 +64,7 @@ The code foundation at `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` is **implement
 ## Validation status
 - Repository and PR #1: verified.
 - PR #2: open, draft, unmerged; based on PR #1's handbook branch.
-- Python tests: 24 passed on code commit `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9`, run `52380728107`.
-- Home Assistant hassfest: passed on the same code commit/run.
+- Python tests: 24 passed on verified PR head `44f2d113394790316365ab2e7457e06654b06929`, run `52381201218`.
+- Home Assistant hassfest: passed on the same exact PR head/run.
 - HACS: deferred until the repository is public; upstream HACS action rejects private repositories.
 - Live Home Assistant installation/configuration/runtime validation: not performed.
