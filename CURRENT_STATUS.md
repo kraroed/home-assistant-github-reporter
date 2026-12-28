@@ -10,7 +10,7 @@
 - Initial README commit on `main`: `f9e253b54b9f6c289f54f4c7e94b037c8bd8e66e`.
 - Handbook branch: `docs/project-handbook`.
 - Handbook PR: [#1 — Establish Home Assistant GitHub Reporter project handbook](https://github.com/kraroed/home-assistant-github-reporter/pull/1), open, draft, unmerged.
-- Current PR head: `75d9dec8cd5434ee55ce3031484d597c65b47f45`.
+- The PR head advances with documentation reconciliation commits; the live PR page is the source of truth for its current SHA.
 - PR #1 contains 11 added files and 575 additions: living handbook, architecture/security/data-source/testing docs, and MIT license.
 - No integration implementation, config flow, GitHub API client, report collector, scheduler, automated tests, CI workflow, HACS validation, release, or live HA installation has been established yet.
 
