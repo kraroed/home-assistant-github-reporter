@@ -125,7 +125,10 @@ def validate_report(document: Any) -> None:
 
     if report["schema_id"] != SCHEMA_ID or type(report["schema_id"]) is not str:
         raise ReportValidationError("schema_id: unsupported schema")
-    if type(report["schema_version"]) is not int or report["schema_version"] != SCHEMA_VERSION:
+    if (
+        type(report["schema_version"]) not in (int, float)
+        or report["schema_version"] != SCHEMA_VERSION
+    ):
         raise ReportValidationError("schema_version: unsupported schema version")
 
     report_id = report["report_id"]
