@@ -30,7 +30,7 @@ The report should be supplied as a JSON-native object, not a serialized text fie
 
 **Response mode:** `SupportsResponse.ONLY`
 
-**Access:** administrator-only. Use Home Assistant's administrator action registration helper. Because that helper permits context-free system/automation calls by design, the upload handler should additionally evaluate whether a user context is present and reject context-free invocations if the supported Core APIs permit that policy consistently. This is a proposed stricter upload boundary; it must be tested against both supported Core versions before implementation. Do not claim the helper alone blocks every automation/system caller.
+**Access:** authenticated-administrator-only. Use Home Assistant's administrator service registration helper and explicitly reject calls whose `context.user_id` is missing. The helper validates that a supplied user exists and is an administrator, but intentionally skips its check for a missing user ID. This policy does not distinguish direct service UI calls from scripts deliberately started by an authenticated administrator; do not claim UI-only enforcement.
 
 **Inputs:**
 
@@ -165,7 +165,7 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 ### Home Assistant service tests
 - Action is registered once across multiple config entries and removed after final unload.
 - Config-entry selector is restricted to this integration; handler independently checks the selected entry.
-- Non-admin and context-free calls are rejected if the proposed user-context-only rule is adopted.
+- Non-admin calls are rejected by the administrator helper; context-free calls are rejected by the handler's explicit missing-user check. Authenticated administrator-started scripts may inherit the administrator context and are not claimed to be blocked.
 - The handler never calls the report builder or metadata adapter.
 - Invalid reports and invalid destinations cause zero HTTP requests.
 - Multiple configured destinations resolve only the explicitly selected one.
@@ -206,7 +206,7 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 ## 12. Source-level compatibility findings (2026-12-28)
 
 - Inspected Home Assistant Core `homeassistant/helpers/selector.py` at tags `2026.11.0` and `2026.12.4`: both define `ConfigEntrySelector`, support the `integration` filter, and validate a selected config-entry ID as a string. The Core-side selector contract is confirmed; frontend display behavior remains to be checked.
-- Inspected `homeassistant/helpers/service.py` at both tags: `async_register_admin_service` checks the caller's user when `context.user_id` is present and rejects unknown/non-admin users, but intentionally skips the check when `user_id` is absent. Therefore upload must explicitly reject a missing user context if context-free system/automation calls are to be disallowed. Admin-context automation/script calls remain an open policy/compatibility question; do not claim the helper alone enforces UI-only execution.
+- Inspected `homeassistant/helpers/service.py` at both tags: `async_register_admin_service` checks the caller's user when `context.user_id` is present and rejects unknown/non-admin users, but intentionally skips the check when `user_id` is absent. Upload must explicitly reject a missing user context. Admin-context scripts started by an authenticated administrator may retain that context; the supported contract is authenticated administrator authorization, not UI-only execution.
 - Inspected the existing integration config flow: destination owner/repository/token are in config-entry data; branch and report directory are in options. The current report directory default is `home-assistant-reports`; existing `is_valid_report_directory` rejects unsafe root segments. Reuse these contracts rather than adding new settings.
 - Inspected the existing `report.py`: `validate_report` enforces exact keys, UUIDv4, UTC timestamp, bounded versions and arrays, and closed source/reason enums; `serialize_report` validates again and enforces the 262,144-byte ceiling. A JSON-native object input is the better fit than requiring the user to paste a JSON string; use the existing validator and serializer rather than duplicate validation.
 
