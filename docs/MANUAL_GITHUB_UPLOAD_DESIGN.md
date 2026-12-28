@@ -188,7 +188,7 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 ## 11. Open design decisions before implementation
 
 1. The Core-side `config_entry` selector contract and documented frontend behavior are confirmed: the selector filters entries by integration and returns one config-entry ID. A real UI check is still required to confirm the displayed labels for multiple configured entries on the user's installed Core/frontend build.
-2. Require a non-null admin user context. The admin helper alone permits context-free calls. Context also carries `parent_id`; use the proposed direct-call policy (`user_id` present, admin, and `parent_id` absent) only if tests on both supported Core versions prove that direct UI action calls satisfy it while script/automation child calls do not. If that distinction is not reliable, do not claim UI-only behavior; stop and revise the security boundary before implementation.
+2. Require a non-null admin user context. The admin helper alone permits context-free calls. Do not treat `parent_id` as a reliable direct-UI discriminator: Home Assistant's frontend can start a script with an admin user context, and the script runner propagates that same context to its service actions. The supported contract should be admin-authorized, user-originated invocation, not direct-service-UI-only. Triggered/context-free automation calls must be tested and rejected when they lack an authenticated user context.
 3. Use a JSON-native object input with Home Assistant's object selector. Without `fields`, the documented selector is a YAML editor with syntax highlighting and accepts arbitrary YAML values; JSON-formatted report text is valid YAML input. Validate the pasted value as a dictionary and run the strict schema-v1 validator/serializer. A phone UI paste/edit check is still required. Do not use a serialized JSON string selector as the default contract.
 4. Confirm the GitHub Contents API's exact existing-path and ambiguous-timeout response behavior with mocked fixtures based on current official documentation.
 5. Decide whether the first upload result should include a browser URL or only the repository/path/commit identifiers.
@@ -223,14 +223,15 @@ Do not return the report content, token, authorization headers, arbitrary GitHub
 
 - Inspected Home Assistant Core 2026.12.4 `Context`: it carries `user_id`, `parent_id`, and `origin_event`. The admin service wrapper checks the referenced user when `user_id` is set and rejects unknown/non-admin users, but it does not reject a missing user ID.
 - Therefore the upload handler must explicitly reject a missing user context in addition to using `async_register_admin_service`. This prevents context-free system calls from bypassing the intended human authorization gate.
-- A non-null admin `user_id` alone does not prove a direct UI invocation. The proposed additional guard is to require `parent_id is None`, but this is not yet accepted as a proven UI-only discriminator. It must be tested against direct service invocation from the frontend, scripts, manually run automations, triggered automations, and context-free calls on both Core 2026.11.0 and 2026.12.4. Do not infer caller type from `origin_event` without a verified contract.
-- If those tests cannot reliably distinguish a direct user action from a script/automation invocation, the honest supported contract must be described as admin-authorized service invocation, not UI-only. In that case, keep the integration itself free of schedules, triggers, background tasks, retries, and automatic generate+upload behavior, and document that an administrator can deliberately invoke the service from an automation/script. Do not claim the service technically prevents such caller-configured automation.
+- A non-null admin `user_id` does not prove that the action was called directly from the service UI. Core's WebSocket script-run path creates a user context for the authenticated frontend user and passes that context into `Script.async_run`; the script runner then reuses its context when calling each service action. Therefore a manually launched script can call the upload action with the same admin `user_id` and no `parent_id`, defeating a `parent_id is None` UI-only guard.
+- The honest supported contract is admin-authorized, user-originated invocation, not direct-service-UI-only. Require a non-null authenticated admin `user_id` and use the admin helper; do not add a `parent_id` check as a claimed UI-only discriminator. Test trigger-originated and context-free automation calls to ensure they lack an authenticated user context and are rejected. If an administrator deliberately starts a script/automation from the frontend, its action may inherit that administrator context; document that as a user-originated invocation rather than claiming it is impossible.
+- Keep the integration itself free of schedules, triggers, background tasks, retries, and automatic generate+upload behavior. Do not claim the service technically prevents all user-authored automations from invoking it.
 
 ### Remaining gates
 
 1. Confirm multiple-entry labels and the YAML object editor on the user's actual mobile Home Assistant frontend.
-2. Add automated context tests for direct user service calls, non-admin calls, context-free calls, script child calls, manual automation runs, and trigger-originated automation calls across both supported Core versions.
-3. Confirm whether the `parent_id` policy is stable enough to enforce; otherwise explicitly scope the guarantee to admin authorization and absence of integration-created automation.
+2. Add automated context tests for direct user service calls, non-admin calls, context-free calls, frontend-started scripts, manual automation runs, and trigger-originated automation calls across both supported Core versions.
+3. Enforce non-null authenticated admin context; do not use `parent_id` as a UI-only guard because frontend-started scripts propagate the same context.
 4. Continue mocked Contents API response/timeout contract review. No real GitHub write or live HA change is authorized.
 
 Additional references:
@@ -247,3 +248,13 @@ Additional references:
 - This is documentation-level contract analysis only. No real Contents API request or write was made.
 
 Source: [GitHub REST API — Repository contents](https://docs.github.com/en/rest/repos/contents?apiVersion=2022-11-28)
+
+## 15. Core service-context propagation finding (2026-12-28)
+
+- Inspected Core 2026.12.4 `homeassistant/components/websocket_api/connection.py`: `ActiveConnection.context()` creates `Context(user_id=self.user.id)` with no parent ID for authenticated frontend commands.
+- Inspected `homeassistant/components/websocket_api/commands.py`: the frontend script-run command obtains `connection.context(msg)` and passes that exact context to `Script.async_run`.
+- Inspected `homeassistant/helpers/script.py`: service actions are invoked with `context=self._context`, preserving the script's incoming user context. Therefore a manually launched frontend script can invoke `github_reporter.upload_report` with the same admin `user_id` and `parent_id=None` as a direct frontend service call.
+- This disproves the proposed `parent_id is None` guard as a way to distinguish direct service UI calls from frontend-started scripts. Do not implement or document it as UI-only protection.
+- Recommended boundary: use `async_register_admin_service` and explicitly reject a missing `call.context.user_id`; the admin helper checks that user is known and administrator. Test non-admin and context-free rejection. Triggered automation/script calls should be tested on both supported Core versions; calls with no authenticated user context are rejected. A script/automation deliberately started by an administrator from the frontend may inherit the admin context and is therefore considered user-originated, not prohibited by a UI-only rule.
+- This policy keeps the integration itself manual: it creates no schedules, listeners, automatic generation/upload chain, background tasks, or retries. It does not promise to prevent every user-authored automation from invoking the service.
+- No Home Assistant runtime behavior was changed and no live HA test was performed.
