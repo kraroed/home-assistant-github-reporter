@@ -234,3 +234,13 @@ The design now explicitly requires a closed collector result (aggregate success,
 ## Exact-head CI after v2 upload documentation — 2026-12-29
 
 - [x] Documentation checkpoint `136ac206a96dd8a312267f29be9d3d0965e125b8` passed exact-head run [52568525562](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52568525562).
+## Live schema-v2 collected-path manual upload acceptance — 2026-12-29
+
+- [x] User explicitly authorized one manual upload of the reviewed v2 report generated with entity-health collection enabled.
+- [x] Independently retrieved the exact stored file from the private report repository and verified its content/blob SHA against the upload result.
+- [x] Independently inspected the destination commit and confirmed creation of the expected v2 report path on `main`.
+- [x] Verified the stored JSON matched the reviewed collected-path report: exact schema-v2 identity/version, integration version 0.2.0, ordered `core_metadata: collected` and `entity_health_summary: collected` coverage, the four-field aggregate payload, and empty omissions.
+- [x] Both v2 generation branches (collected and disabled) and both corresponding manual upload branches (collected and disabled) are now user-tested and independently verified.
+- [x] Controlled-failure generation/upload behavior remains covered by automated tests; no live failure was induced.
+- [x] The one-time authorization for this collected-path upload is consumed. Any further upload, retry, or private-repository write requires fresh explicit approval.
+- Private report identifiers, timestamps, content hashes, commit hashes, and aggregate values are intentionally excluded from this public status document.
