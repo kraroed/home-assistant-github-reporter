@@ -45,3 +45,9 @@
 ## Typed collector outcome review — 2026-12-29
 - [x] Clarify in `docs/REPORT_SCHEMA_V2_DESIGN.md` that the collector exposes a closed typed outcome (aggregate success, `record_limit`, or `source_error`) and that the builder maps the failure variant directly rather than inferring from exception text or partial counts.
 - [ ] Test builder preservation of each typed collector failure outcome and reject report-level status/omission contradictions independently in the runtime validator.
+
+
+## Exact-head CI reconciliation — 2026-12-29
+- [x] Exact-head run [52449482124](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449482124) passed all four jobs on `a83cc2442081a1523a4660bd0edac1cee1a41335`.
+- [x] Exact-head run [52449548900](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449548900) passed all four jobs on `449d6cef88a6731883f795bacda307395adba1e1`.
+- [ ] Continue v2 design-only validation; current CI does not execute proposed v2 schema artifact tests.
