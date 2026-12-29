@@ -48,3 +48,11 @@ Do not infer live behavior from unit tests, hassfest, HACS, or CI.
 - Record limitations and unresolved questions; do not hide incomplete gates.
 - **Every project response MUST include both a suggested chat title and a complete, standalone, copy-ready `Refresh memory — ...` prompt.** This is a mandatory two-part handoff, not an either/or choice. Never send only a suggested title.
 - Put the complete prompt in a `WritingBlock`. It must be usable as the first message in a new chat and contain the repository identity, current confirmed state, exact branch/commit/PR/CI information where relevant, next task, and safety/approval boundaries. Keep it current; do not use a stale generic template.
+
+
+## Recording a live end-to-end upload
+- Distinguish generated locally, service-editor visibility, user-executed upload, and independently verified GitHub publication as separate evidence states.
+- For a live upload, record only the report ID, schema/source coverage summary, destination/path, returned blob and commit SHAs, and independent verification result; never record or request the token.
+- State the scope limitation explicitly. A successful upload proves the transport and token permission for that destination, not completeness or usefulness of diagnostic collection.
+- Treat each upload approval as narrowly scoped. Once an explicitly approved one-time upload has been completed, it is consumed; another upload, retry, test file, or publication requires fresh explicit approval.
+- Do not alter the user's HA configuration, restart HA, change the private destination repository, publish a release/catalog submission, or merge PRs without the applicable separate approval.
