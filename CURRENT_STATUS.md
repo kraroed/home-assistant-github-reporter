@@ -69,3 +69,11 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [ ] Exact-head run [52449942570](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449942570) on `20de92c39d8a0a2379ed9b6ccc9a303dfbdf2473` was still in progress at the latest check: Home Assistant validation and HACS validation passed; Python test jobs for HA Core 2026.11.0 and 2026.12.4 remained in progress.
 - [ ] New documentation commit `53a0f084a4386b63fcb9b4da7c2ff3b9ce3da86c` requires its own exact-head CI check.
 - [ ] V2 schema meta-validation, instance tests, runtime tests, and cap benchmarks remain unperformed; current CI still exercises v1 implementation only.
+
+
+## RFC 3339 gate and exact-head CI update — 2026-12-29
+
+- [x] Exact-head run [52449942570](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449942570) completed successfully on `20de92c39d8a0a2379ed9b6ccc9a303dfbdf2473`; all four jobs passed (Home Assistant validation, HACS validation, and Python tests on HA Core 2026.11.0 and 2026.12.4).
+- [x] `docs/TESTING.md` now specifies the preferred test-only dependency `jsonschema[format]>=4.23,<5`, requires asserting that the active `FormatChecker` has a `date-time` checker, and requires an impossible-calendar-date negative control. This is a documentation decision only; `requirements_test.txt` remains unchanged.
+- [ ] Current main head `5a59269c14805b2de653596b390eb7d0a3f29b62` has queued exact-head run [52450106610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450106610); no job conclusions were available at the latest check.
+- [ ] Proposed v2 schema meta-validation, instance tests, runtime tests, and 20,000-state benchmarks remain unperformed. No implementation or dependency changes are authorized by this design review.
