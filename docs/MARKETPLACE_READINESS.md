@@ -1,3 +1,11 @@
+## Repository description and topics confirmed — 2026-12-28
+
+GitHub's repository API now confirms the description is populated and the following topics are present: `diagnostics`, `github`, `home-assistant`, `home-assistant-custom-component`, `home-assistant-integration`, `privacy`, and `reporting`.
+
+The HACS job in run `52422975263` nevertheless reported missing description and topics. Its log appears to reflect an earlier metadata state; the run is not accepted as fresh validation after the settings change. The same run confirmed the brand validation completed successfully. Trigger and inspect a new HACS validation run before marking these checks passed.
+
+GitHub still reports `license:null`. The MIT LICENSE file exists on the feature branch, while default `main` does not yet include it. License recognition therefore remains a default-branch distribution blocker, not a missing-license-file-on-feature-branch issue.
+
 ## Brand assets added — 2026-12-28
 
 The PR #7 feature branch now contains original local brand assets:
