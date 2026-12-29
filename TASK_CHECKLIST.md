@@ -179,3 +179,12 @@ Historical design-only and pre-implementation checkboxes below are retained as c
 - [ ] Ask for explicit approval before creating tag `v0.2.0` or the GitHub release.
 - [ ] Verify Marketplace availability separately after release publication.
 - [ ] Complete local-only schema-v2 generation test in Home Assistant after Marketplace update is available; do not upload a report.
+
+## Live Home Assistant schema-v2 generation — 2026-12-29
+- [x] User confirmed integration version `0.2.0` installed.
+- [x] User ran `github_reporter.generate_report` with `include_entity_health_summary: true` on HA Core `2026.12.4`.
+- [x] Verified schema-v2 identity/version, reporter version, exact ordered two-source collected coverage, four aggregate count fields, integer/nonnegative values, arithmetic invariant, and 20,000-state cap compliance.
+- [x] Verified empty omissions and no per-entity identifiers, names, or attributes in the returned report.
+- [x] Recorded the live collected-path acceptance separately from CI, automated tests, and benchmark evidence.
+- [ ] Live disabled-path and controlled failure-path generation have not been exercised by the user; automated tests remain the current evidence for those branches.
+- [ ] No additional report upload is authorized. Obtain fresh explicit approval before any upload, retry, or private-repository write.
