@@ -9,7 +9,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add MIT license file.
 - [ ] Add contribution guidance and issue templates where useful.
 - [x] Add HACS metadata and a single integration directory.
-- [ ] Submit Home Assistant Brands icon/branding after an approved asset is ready.
+- [ ] Add custom-integration brand assets under `custom_components/github_reporter/brand/` (not a separate Brands-repository submission); validate PNG dimensions and transparency.
 
 ## Architecture and threat model
 - [x] Confirm supported HA/Core/Python versions: minimum Core 2026.11.0 / Python >=3.14.2; additionally tested Core 2026.12.4.
@@ -389,3 +389,10 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Reconcile README, CURRENT_STATUS, and TASK_CHECKLIST with that result and Marketplace blockers.
 - [x] Verify PR #7 remains open, draft, and unmerged; verify PRs #1–#7 remain open, draft, and unmerged.
 - [ ] Obtain a workflow run for current documentation-only PR #7 head `c5a914b165661f48cd6fbd17ab0f6ed57e615a30` before describing that exact head as CI-passed.
+
+
+## Custom integration branding requirements — 2026-12-28
+- [x] Verify current Home Assistant guidance: since Core 2026.3, custom integrations ship brand images locally in `custom_components/<domain>/brand/`; a separate Brands repository PR is not the normal route.
+- [x] Verify Marketplace catalog brand preview uses assets from the latest release of catalog integrations; this is distinct from installing a custom repository by link.
+- [ ] Create and review original transparent, trimmed PNG brand assets: `icon.png` 256×256 and `icon@2x.png` 512×512; optional logo and dark-mode variants.
+- [ ] Add assets to `custom_components/github_reporter/brand/` only after approval; do not use Home Assistant's logo or branded imagery.
