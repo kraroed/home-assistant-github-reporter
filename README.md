@@ -34,13 +34,13 @@ A reviewed design proposes schema v2 for future reports, with a per-report opt-i
 - [Security and privacy model](docs/SECURITY_AND_PRIVACY.md)
 - [Data-source catalog](docs/DATA_SOURCES.md)
 
-The proposed 20,000-state cap is provisional and requires benchmarks on HA Core 2026.11.0 and 2026.12.4. The v2 schema artifact still requires Draft 2020-12 meta-validation and positive/negative instance tests. Runtime validation must also enforce integer representation, arithmetic consistency, and omission reason/status consistency. Existing v1 validation, serialization, and `/v1/` upload paths must remain compatible.
+The proposed 20,000-state cap is provisional and requires benchmarks on HA Core 2026.11.0 and 2026.12.4 using the reproducible protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`. The v2 schema artifact still requires Draft 2020-12 meta-validation and the concrete positive/negative instance vectors in `docs/TESTING.md`. Runtime validation must also enforce strict integer representation, arithmetic consistency, and omission reason/status consistency. Existing v1 validation, serialization, and `/v1/` upload paths must remain compatible.
 
 V2 remains design-only. No implementation is authorized until explicit design sign-off.
 
 ## CI and current repository checkpoint
 
-The latest refreshed `main` head is `83afef092482f783323f4ead12df5ed37c206f05`. Exact-head CI run [52448096527](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448096527) was queued at the time of the latest documentation update; do not treat it as passed until all four jobs complete successfully.
+The latest refreshed `main` head is tracked in `CURRENT_STATUS.md`. The last fully verified exact-head CI run passed all four jobs on `d2dce97c8d707c6b59ed80644553f21863443d01`; subsequent documentation-only updates are awaiting exact-head CI confirmation.
 
 The supported Python test matrix covers Home Assistant Core 2026.11.0 and 2026.12.4, alongside Home Assistant validation and HACS validation.
 
