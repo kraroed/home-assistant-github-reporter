@@ -127,9 +127,9 @@ The 20,000 cap must be benchmarked at the cap and tested at 20,001 on both suppo
 
 No per-domain breakdown, integration attribution, selected entities, entity/device identifiers, names, values, attributes, registry joins, logs, Recorder/history, health scoring, repair suggestions, remediation, automatic upload, or unrelated project reporting.
 
-## 9. Approval state
+## 9. Approval and implementation state
 
-This is a design baseline only. No v2 code, schema validator, collector, service option, or runtime behavior is implemented. The separate one-time authorization for the earlier v1 report upload has been consumed; any later upload, retry, test write, or publication requires fresh explicit approval. No Home Assistant configuration change or restart is authorized.
+The user explicitly approved this design on 2026-12-29. The first implementation slices now include structural schema validation and a separate runtime v2 validator/dispatcher on draft PR #8. The collector, report builder, service option, and upload version routing are not yet implemented. The 20,000-state cap remains provisional and unbenchmarked. The separate one-time authorization for the earlier v1 report upload has been consumed; any later upload, retry, test write, or publication requires fresh explicit approval. No Home Assistant configuration change or restart is authorized.
 
 
 ## Typed collector outcome clarification — 2026-12-29

@@ -23,7 +23,7 @@ Schema v1 is the only implemented report format. It contains fixed schema metada
 
 Report generation is explicitly invoked and does not upload or persist reports. Upload is a separate administrator-initiated action. The destination is a private GitHub repository; the token should be fine-grained and limited to that repository with Contents: Read and write.
 
-## Schema v2 proposal — not implemented
+## Schema v2 implementation — in progress
 
 A reviewed design proposes schema v2 for future reports, with a per-report opt-in (default off) for an aggregate `entity_health_summary`. If enabled, it would expose only total, unavailable, unknown, and other counts. It must not access or emit entity IDs, names, domains, attributes, context, timestamps, or individual state values.
 
@@ -36,7 +36,7 @@ A reviewed design proposes schema v2 for future reports, with a per-report opt-i
 
 The proposed 20,000-state cap is provisional and requires benchmarks on HA Core 2026.11.0 and 2026.12.4 using the reproducible protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`. The v2 schema artifact still requires Draft 2020-12 meta-validation and the concrete positive/negative instance vectors in `docs/TESTING.md`. Runtime validation must also enforce strict integer representation, arithmetic consistency, and omission reason/status consistency. Existing v1 validation, serialization, and `/v1/` upload paths must remain compatible.
 
-V2 remains design-only. No implementation is authorized until explicit design sign-off.
+The user approved the consolidated design. Structural schema validation and runtime schema dispatch/validation are implemented on the current draft PR branch; CI is pending for the latest runtime-validation commit. The v2 report builder, typed collector, per-report opt-in service, upload version routing, and two-Core cap benchmark remain outstanding.
 
 ## CI and current repository checkpoint
 

@@ -1,4 +1,4 @@
-"""Strict, privacy-first validation and serialization for report schema v1.
+"""Strict, privacy-first validation and serialization for report schemas v1 and v2.
 
 This module deliberately has no Home Assistant object access and no network
 capabilities. Callers must construct a document from explicitly allowlisted
@@ -69,7 +69,7 @@ class ReportV1(TypedDict):
 
 
 class ReportValidationError(ValueError):
-    """A report violates the closed schema v1 contract."""
+    """A report violates a supported closed report schema contract."""
 
 
 def _require_exact_keys(value: Any, expected: set[str], path: str) -> dict[str, Any]:

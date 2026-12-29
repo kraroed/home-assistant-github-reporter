@@ -76,3 +76,8 @@ The legacy community pytest package has been replaced with Home Assistant's offi
 
 ## Schema v2 implementation — approval received 2026-12-29
 The user approved the consolidated schema-v2 design. Implementation is authorized on feature/schema-v2-validation, branched from d4b27aa64311f131bff416721627281b6ac2aa74. Begin with executable Draft 2020-12 schema meta-validation and positive/negative structural vectors using the installed date-time format checker. Subsequent gates remain runtime dispatch/validation, aggregate collector, explicit per-report opt-in service, upload version routing, v1 regression, and benchmark of the provisional 20,000-state cap on both supported Core versions. Approval does not authorize HA runtime changes/restart, real report uploads, PR merge, or release.
+
+
+
+## Schema v2 runtime validator — implementation in progress
+The user approved the consolidated schema-v2 design. PR #8 now contains the executable structural schema validation gate and a separate runtime v2 validator. The shared report API dispatches only exact supported schema identity/version pairs, preserves the existing v1 validator path, and applies v2 closed-envelope, ordered coverage, conditional payload/omission, strict integer count, arithmetic, and provisional cap checks. Runtime tests include v1 serialization byte compatibility. Exact-head CI for the runtime validator commit is pending. Next gates: inspect CI outcomes, then implement v2 report construction and the typed aggregate collector, explicit per-report opt-in service, version-aware upload path, and two-Core benchmark. No HA runtime changes or real uploads are authorized.
