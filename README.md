@@ -40,7 +40,7 @@ The user approved the consolidated design. Structural schema validation, runtime
 
 ## CI and current repository checkpoint
 
-The latest refreshed `main` head is tracked in `CURRENT_STATUS.md`. The last fully verified exact-head CI run passed all four jobs on `d2dce97c8d707c6b59ed80644553f21863443d01`; subsequent documentation-only updates are awaiting exact-head CI confirmation.
+The latest PR #8 head and exact-head CI run are tracked in `CURRENT_STATUS.md`. The v2 implementation and benchmark-result documentation are under review on the open draft PR; the branch has not been merged.
 
 The supported Python test matrix covers Home Assistant Core 2026.11.0 and 2026.12.4, alongside Home Assistant validation and HACS validation.
 
@@ -54,4 +54,4 @@ No report upload occurs automatically on startup or during report generation. Do
 
 
 ### Reproducible v2 collection benchmark
-A separate manual job in the existing GitHub Actions CI workflow benchmarks the real Home Assistant StateMachine at 0, 1,000, 10,000, and 20,000 states on both supported Core versions. It records raw timings and memory as artifacts and checks that 20,001 states are rejected without enumeration. To run it, open GitHub Actions → **CI** → **Run workflow**, select the `feature/schema-v2-validation` branch, and start the run. It is not part of the ordinary Python test job. The benchmark artifacts were reviewed and support retaining the 20,000 cap.
+A separate manual job in the existing GitHub Actions CI workflow benchmarks the real Home Assistant StateMachine at 0, 1,000, 10,000, and 20,000 states on both supported Core versions. It records raw timings and memory as artifacts and checks that 20,001 states are rejected without enumeration. The benchmark completed in run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412); both JSON artifacts were reviewed and support retaining the 20,000 cap. To reproduce it, open GitHub Actions → **CI** → **Run workflow**, select the `feature/schema-v2-validation` branch, and start the run. It is not part of the ordinary Python test job.

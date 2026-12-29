@@ -1,6 +1,6 @@
-# Proposed source: aggregate entity health summary
+# Aggregate source: entity health summary
 
-**Status: Proposed design only; consolidated contract:** See [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2_DESIGN.md) for the reviewed envelope, dispatch, payload/omission matrix, service, collector, compatibility, and acceptance contract. This document does not authorize or claim implementation. Schema v1 remains unchanged and continues to allow only `core_metadata`. No Home Assistant runtime changes, collection, upload, or private-repository writes are part of this design step.
+**Status: approved schema-v2 source contract; implementation in draft PR #8.** See [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2_DESIGN.md) for the normative envelope, dispatch, payload/omission matrix, service, collector, compatibility, and acceptance contract. Schema v1 remains unchanged and continues to allow only `core_metadata`. No user-side live collection, Home Assistant configuration changes/restart, report upload, or private-repository write is authorized by this document.
 
 ## Goal
 

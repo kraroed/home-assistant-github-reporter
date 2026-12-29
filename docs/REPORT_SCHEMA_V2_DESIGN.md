@@ -5,7 +5,7 @@
 The proposed `docs/schemas/report-v2.schema.json` was fetched from `main` and parsed as JSON successfully. Exact-head push CI run [52447147709](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52447147709) completed successfully on commit `f1950da76c4594c7cc05e88c6a55a72046c85a50`; all four jobs passed: Python tests on HA Core 2026.11.0, Python tests on HA Core 2026.12.4, Home Assistant validation, and HACS validation. **Important limitation:** the current CI tests the existing implementation and does not load or validate the proposed v2 schema artifact; JSON parsing alone is not JSON Schema Draft 2020-12 meta-validation or behavioral validation. V2 schema meta-validation and positive/negative instance tests remain mandatory before implementation acceptance.
 # Schema v2 design contract
 
-**Status: reviewed design baseline; not implemented.** This document is the consolidated design contract for schema v2 and the proposed `entity_health_summary` source. It does not authorize code changes, Home Assistant runtime changes, a restart, or a report upload. Schema v1 remains implemented and unchanged.
+**Status: approved normative contract; implementation in draft PR #8.** This document records the consolidated schema-v2 contract and acceptance criteria for `entity_health_summary`. It does not authorize user-side live collection, a Home Assistant configuration change/restart, or a report upload. Schema v1 remains implemented and regression-tested.
 
 ## 1. Versioning and compatibility
 
@@ -129,7 +129,7 @@ No per-domain breakdown, integration attribution, selected entities, entity/devi
 
 ## 9. Approval and implementation state
 
-The user explicitly approved this design on 2026-12-29. The first implementation slices now include structural schema validation and a separate runtime v2 validator/dispatcher on draft PR #8. The collector, report builder, service option, and upload version routing are not yet implemented. The 20,000-state cap is benchmark-validated on both supported Core versions. The separate one-time authorization for the earlier v1 report upload has been consumed; any later upload, retry, test write, or publication requires fresh explicit approval. No Home Assistant configuration change or restart is authorized.
+The user explicitly approved this design on 2026-12-29. The first implementation slices now include structural schema validation and a separate runtime v2 validator/dispatcher on draft PR #8. The collector, report builder, service option, and upload version routing are implemented on draft PR #8. The 20,000-state cap is benchmark-validated on both supported Core versions. The separate one-time authorization for the earlier v1 report upload has been consumed; any later upload, retry, test write, or publication requires fresh explicit approval. No Home Assistant configuration change or restart is authorized.
 
 
 ## Typed collector outcome clarification — 2026-12-29

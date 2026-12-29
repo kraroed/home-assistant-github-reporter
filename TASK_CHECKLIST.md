@@ -1,3 +1,5 @@
+Historical design-only and pre-implementation checkboxes below are retained as chronological records. The final implementation and cap-acceptance sections at the end supersede earlier pending items.
+
 ## Schema v2 design baseline — 2026-12-29 (refreshed after exact-head CI)
 - [x] Refresh live `main` head `f1950da76c4594c7cc05e88c6a55a72046c85a50`.
 - [x] Exact-head CI run [52447147709](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52447147709) passed all four jobs: HACS, Home Assistant validation, HA Core 2026.11.0 tests, and HA Core 2026.12.4 tests.

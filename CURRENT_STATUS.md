@@ -1,4 +1,6 @@
-# Current verified status — schema v2 design review (2026-12-29)
+# Current verified status — schema v2 implementation and benchmark acceptance (2026-12-29)
+
+Historical checkpoint sections are retained chronologically. The final implementation and benchmark sections at the end supersede earlier pending/provisional statements.
 
 ## Repository and CI
 
@@ -153,7 +155,7 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Added a real Home Assistant StateMachine benchmark for 0, 1,000, 10,000, and 20,000 states, two warm-ups, ten measured repetitions, separate preflight/enumeration/aggregation/end-to-end timings, and peak additional memory.
 - [x] Added a 20,001-state correctness check that patches enumeration to fail if called and requires the typed `record_limit` outcome.
 - [x] Benchmark output records environment metadata and raw repetitions as downloadable GitHub Actions artifacts. Timing thresholds are not enforced.
-- [ ] The manual workflow has not yet been run; no performance measurements are claimed. The 20,000-state cap remains provisional.
+- [x] Benchmark workflow run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) completed; both artifacts were retrieved and reviewed. The 20,000-state cap is benchmark-validated.
 - The benchmark test is skipped in ordinary pytest runs and executes only when the manual CI benchmark job sets `RUN_ENTITY_HEALTH_BENCHMARK=1`.
 
 
@@ -165,4 +167,4 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] At 20,000 states, median end-to-end collection was 1.582 ms (maximum 1.594 ms) on Core 2026.11.0 and 1.586 ms (maximum 1.661 ms) on Core 2026.12.4. Median aggregation was 1.133 ms and 1.141 ms, respectively; median enumeration was 0.150 ms and 0.169 ms. Peak additional memory for one collection was 160,472 bytes on both.
 - [x] Both versions passed the 20,001-state check: typed `record_limit`, no partial payload, and `async_all()` confirmed not called.
 - [x] Decision: retain and mark the 20,000-state cap benchmark-validated. The results do not justify lowering it; do not raise it without new evidence. Incremental memory figures describe temporary collection allocations, not the Home Assistant state machine's pre-existing memory footprint.
-- [ ] Exact-head CI for the documentation/source-comment reconciliation commit remains pending. PR #8 remains draft/open/unmerged; no live HA collection or report upload was performed.
+- [ ] Exact-head CI for the latest benchmark-result documentation commit remains pending. PR #8 remains draft/open/unmerged; no live HA collection or report upload was performed.
