@@ -64,3 +64,10 @@
 - [x] Documented preferred test-only dependency `jsonschema[format]>=4.23,<5`, active `date-time` checker assertion, and impossible-calendar-date negative control in `docs/TESTING.md`.
 - [ ] Exact-head run [52449942570](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449942570) on `20de92c39d8a0a2379ed9b6ccc9a303dfbdf2473` had both HA validation jobs passed; Python test jobs for 2026.11.0 and 2026.12.4 were still running at latest check.
 - [ ] Verify exact-head CI for the subsequent documentation commit; v2 schema/runtime tests and benchmarks remain unperformed.
+
+
+## RFC 3339 gate and exact-head CI update — 2026-12-29
+- [x] Run [52449942570](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449942570) passed all four jobs on `20de92c39d8a0a2379ed9b6ccc9a303dfbdf2473`.
+- [x] Documented `jsonschema[format]>=4.23,<5` as the preferred test-only dependency and added explicit active-checker and impossible-date acceptance criteria; no dependency file changed.
+- [ ] Exact-head run [52450106610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450106610) for current main `5a59269c14805b2de653596b390eb7d0a3f29b62` is queued.
+- [ ] Schema v2 tests, runtime validation, and cap benchmarks remain outstanding; design sign-off still required before implementation.
