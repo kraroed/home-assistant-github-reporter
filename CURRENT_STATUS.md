@@ -149,9 +149,9 @@ The design now explicitly requires a closed collector result (aggregate success,
 
 ## Reproducible benchmark harness — 2026-12-29
 
-- [x] Added a separate pull-request-triggered GitHub Actions workflow `.github/workflows/entity-health-benchmark.yml` with a matrix for HA Core 2026.11.0 and 2026.12.4.
+- [x] Added a separate manual benchmark job to the existing `.github/workflows/ci.yml` workflow with a matrix for HA Core 2026.11.0 and 2026.12.4.
 - [x] Added a real Home Assistant StateMachine benchmark for 0, 1,000, 10,000, and 20,000 states, two warm-ups, ten measured repetitions, separate preflight/enumeration/aggregation/end-to-end timings, and peak additional memory.
 - [x] Added a 20,001-state correctness check that patches enumeration to fail if called and requires the typed `record_limit` outcome.
 - [x] Benchmark output records environment metadata and raw repetitions as downloadable GitHub Actions artifacts. Timing thresholds are not enforced.
 - [ ] The manual workflow has not yet been run; no performance measurements are claimed. The 20,000-state cap remains provisional.
-- The benchmark test is skipped in ordinary pytest runs and executes only when the dedicated benchmark workflow sets `RUN_ENTITY_HEALTH_BENCHMARK=1`.
+- The benchmark test is skipped in ordinary pytest runs and executes only when the manual CI benchmark job sets `RUN_ENTITY_HEALTH_BENCHMARK=1`.
