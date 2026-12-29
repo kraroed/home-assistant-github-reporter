@@ -1,3 +1,14 @@
+## Brand assets added — 2026-12-28
+
+The PR #7 feature branch now contains original local brand assets:
+
+- `custom_components/github_reporter/brand/icon.png` — 256×256 transparent PNG.
+- `custom_components/github_reporter/brand/icon@2x.png` — 512×512 transparent PNG.
+
+Added in commit `965c6c6292ce0833000aba0d7aa1e0f7c8264106`. The artwork uses generic report/document/upload motifs and does not copy Home Assistant branding. HACS validation must confirm that the brand check now passes; run [52422915209](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52422915209) was queued on that exact commit at last check.
+
+The GitHub repository description and topics are still empty. The existing root MIT `LICENSE` file is present on the feature branch, but GitHub's repository metadata reports no recognized license because the default branch `main` still contains only the initial README. The license check therefore remains blocked until an approved default-branch distribution path includes the license.
+
 ## Latest public HACS validation — 2026-12-28
 
 Repository visibility is confirmed public. PR #7 head `3f9076a1e7ce04d5e1a25ceea43cc7e77436a61e` completed workflow run [52422499882](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52422499882). Home Assistant validation and both Python test legs passed; HACS validation executed and failed 4/10 checks:
