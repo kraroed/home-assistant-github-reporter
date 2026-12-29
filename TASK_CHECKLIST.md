@@ -188,3 +188,17 @@ Historical design-only and pre-implementation checkboxes below are retained as c
 - [x] Recorded the live collected-path acceptance separately from CI, automated tests, and benchmark evidence.
 - [ ] Live disabled-path and controlled failure-path generation have not been exercised by the user; automated tests remain the current evidence for those branches.
 - [ ] No additional report upload is authorized. Obtain fresh explicit approval before any upload, retry, or private-repository write.
+
+
+## Live schema-v2 disabled-path acceptance — 2026-12-29
+- [x] User ran `github_reporter.generate_report` with `include_entity_health_summary: false` on installed integration `0.2.0`, HA Core `2026.12.4`.
+- [x] Verified exact schema-v2 ID/version and reporter version.
+- [x] Verified exactly ordered coverage: `core_metadata: collected`, `entity_health_summary: disabled`.
+- [x] Verified entity-health payload absent and omissions empty.
+- [x] Both live generation branches (collected and disabled) are now user-tested. Controlled failure branches remain evidenced by automated tests, not live induced failures.
+- [x] No upload was performed; no further upload is authorized without fresh explicit approval.
+
+## Latest main CI reconciliation — 2026-12-29
+- [x] Exact-head run [52567764112](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52567764112) passed all four required jobs on `5d6ab0fc08b2f8d385dae24088fc1b4062703bcc`: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4.
+- [x] Ordinary CI benchmark matrix skipped as expected; separate benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both Core jobs.
+- [ ] New documentation checkpoint must receive exact-head CI verification.

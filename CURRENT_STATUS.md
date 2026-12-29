@@ -202,3 +202,21 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] This is live user-side evidence for the v2 **collected** generation path only. It is separate from automated tests, exact-head CI, and the two-Core benchmark. It does not independently re-test the disabled/failure branches or upload path.
 - [x] No report upload or private-repository write was performed. The previous one-time upload authorization remains consumed; another upload requires fresh explicit approval.
 - Public documentation intentionally omits the report ID, generation timestamp, and actual Home Assistant aggregate values.
+
+
+## Live Home Assistant schema-v2 disabled-path generation — 2026-12-29
+
+- [x] User ran `github_reporter.generate_report` with `include_entity_health_summary: false` on installed integration `0.2.0`, Home Assistant Core `2026.12.4`.
+- [x] Returned schema identity/version were the exact v2 pair; reporter integration version was `0.2.0`.
+- [x] Coverage contained exactly the required ordered records: `core_metadata: collected`, then `entity_health_summary: disabled`.
+- [x] Entity-health summary payload was absent and `omissions` was empty.
+- [x] This is live user-side evidence for the **disabled generation branch**. Together with the previously recorded collected-path result, both supported generation branches have now been exercised on the user's HA installation. Controlled-failure branches remain covered by automated tests; upload was not exercised.
+- [x] No report upload or private-repository write was performed. Another upload requires fresh explicit approval.
+- Public documentation intentionally omits the report ID and generation timestamp.
+
+## Latest main exact-head CI — 2026-12-29
+
+- [x] Exact-head run [52567764112](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52567764112) completed successfully on `5d6ab0fc08b2f8d385dae24088fc1b4062703bcc`.
+- [x] All four required jobs passed: HACS validation, Home Assistant validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
+- [x] The entity-health benchmark matrix was skipped as expected in ordinary CI; its separate two-Core benchmark run remains [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412).
+- [ ] The documentation evidence update in this commit requires its own exact-head CI verification.

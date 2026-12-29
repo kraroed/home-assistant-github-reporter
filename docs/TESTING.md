@@ -251,3 +251,21 @@ The returned report passed these live checks:
 - No per-entity identifiers, names, or attributes appeared in the returned report.
 
 This is live Home Assistant evidence for the **collected generation branch**. It does not replace automated tests, exact-head CI, or the separate two-Core benchmark, and it does not establish live behavior for the disabled or controlled-failure branches. No upload was performed. The report ID, timestamp, and actual aggregate values are intentionally excluded from this public test documentation.
+
+
+## Live Home Assistant schema-v2 disabled-path generation evidence — 2026-12-29
+
+A second user-side generation check was completed with integration version `0.2.0` installed on Home Assistant Core `2026.12.4`. The user ran `github_reporter.generate_report` with `include_entity_health_summary: false`.
+
+The returned report confirmed:
+
+- Exact schema-v2 ID/version and reporter integration version.
+- Exactly two coverage records in the required order: `core_metadata: collected`, then `entity_health_summary: disabled`.
+- No `entity_health_summary` payload.
+- Empty `omissions`.
+
+Together with the previously recorded live collected-path check, this establishes user-side live generation evidence for both supported opt-in and opt-out branches. Controlled-failure branches remain supported by automated tests; no live failure was induced. This test did not exercise upload. No upload was performed, and any additional upload requires fresh explicit approval. The report ID and timestamp are intentionally excluded from public test documentation.
+
+## Exact-head CI reconciliation — 2026-12-29
+
+Exact-head run [52567764112](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52567764112) completed successfully on commit `5d6ab0fc08b2f8d385dae24088fc1b4062703bcc`. All four required jobs passed: HACS validation, Home Assistant validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4. The ordinary CI benchmark matrix was skipped as expected; the separate two-Core benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both benchmark jobs. The documentation update recording this evidence requires its own exact-head CI run.
