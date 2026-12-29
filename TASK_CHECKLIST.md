@@ -35,3 +35,9 @@
 ## Documentation consistency review — 2026-12-29
 - [x] Correct `docs/TESTING.md` so the v1 schema section accurately states that the runtime validator/serializer and v1 schema tests are implemented; distinguish those completed v1 tests from the unvalidated v2 artifact.
 - [ ] Verify exact-head CI for the resulting documentation commits; the current workflow still does not execute v2 schema tests.
+
+
+## CI completion reconciliation — 2026-12-29
+- [x] Exact-head run [52449172283](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449172283) completed successfully on `95453e09a1da8ba3ad24cbb8b124505654020615`; all four jobs passed.
+- [x] Exact-head run [52449239496](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449239496) completed successfully on `f5ebd22ec7d869eac33dd7e2c2cb597b044fb67c`; all four jobs passed.
+- [x] `CURRENT_STATUS.md` reconciled to reflect these completed outcomes; its follow-up commit requires separate exact-head CI verification.
