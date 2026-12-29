@@ -1,3 +1,12 @@
+## Public repository follow-up — 2026-12-28
+- [x] Verify GitHub repository visibility is public.
+- [x] Recheck PRs #1–#7: all remain open, draft, and unmerged.
+- [x] Verify PR #7 current head `4e6ae7f85a25fe6b1bf21c6284fef30a71195864` completed run [52416765401](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52416765401): Home Assistant validation and both Python test legs passed.
+- [ ] Rerun the PR workflow in the public-repository context; HACS validation was skipped in run `52416765401` and is not passed.
+- [ ] Add reviewed local brand assets and repository description/topics.
+- [ ] Obtain explicit approval before integrating the PR stack into the default `main` branch; no PR merge is authorized by the visibility change.
+- [ ] Re-run HACS, hassfest, and the supported Python matrix against the default-branch candidate before Marketplace installation.
+
 # Task checklist
 
 Update this checklist in the same work cycle as implementation, tests, CI, and live validation. Do not mark a task complete based on plans alone.
@@ -363,7 +372,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Document Marketplace Add from link requirements separately from general catalog inclusion in `docs/MARKETPLACE_READINESS.md`.
 - [ ] Prepare approved Home Assistant brand icon and complete brand registration/validation.
 - [ ] Set an accurate GitHub repository description and relevant topics after approval.
-- [ ] Obtain explicit approval before making the repository public.
+- [x] Repository visibility is public (verified 2026-12-28).
 - [ ] Obtain explicit approval before integrating the reviewed implementation into the default `main` branch; keep PRs #1–#7 open/draft/unmerged until then.
 - [ ] Run HACS Action on a public candidate; resolve all findings without ignored checks.
 - [ ] Confirm the complete integration tree is available from the default branch and rerun hassfest plus the supported Python matrix there.
@@ -379,7 +388,8 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Python tests passed on HA Core 2026.11.0 and 2026.12.4.
 - [x] HACS validation was skipped because the repository is private; it is not counted as passed.
 - [ ] Prepare an approved Home Assistant brand asset and validate its registration requirements.
-- [ ] Obtain explicit approval before changing repository description/topics, visibility, or default-branch content.
+- [x] Repository visibility is public (verified 2026-12-28).
+- [ ] Obtain explicit approval before changing repository description/topics or default-branch content.
 - [ ] Do not request mobile Actions-editor validation until Marketplace installation is available.
 - [ ] Keep PRs #1–#7 open, draft, and unmerged; no HA installation or real GitHub upload without separate approval.
 
