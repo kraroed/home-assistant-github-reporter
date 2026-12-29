@@ -14,14 +14,24 @@ from homeassistant.helpers.service import async_register_admin_service
 
 from .const import DOMAIN, SERVICE_GENERATE_REPORT, SERVICE_UPLOAD_REPORT
 from .github_upload import UploadError, async_upload_report
-from .metadata import async_build_core_metadata_report
+from .metadata import async_build_report
 from .report import serialize_report
+
+
+def _strict_boolean(value: object) -> bool:
+    """Validate an actual bool without coercion (including bool/int lookalikes)."""
+    if type(value) is not bool:
+        raise vol.Invalid("include_entity_health_summary must be a boolean")
+    return value
 
 
 async def _async_generate_report(call: ServiceCall) -> dict[str, object]:
     """Build and return one validated, bounded report when explicitly called."""
     try:
-        report = await async_build_core_metadata_report(call.hass)
+        report = await async_build_report(
+            call.hass,
+            include_entity_health_summary=call.data["include_entity_health_summary"],
+        )
         return json.loads(serialize_report(report))
     except Exception as err:
         raise HomeAssistantError("Unable to generate a valid report") from err
@@ -51,7 +61,12 @@ def async_register_services(hass: HomeAssistant) -> None:
         DOMAIN,
         SERVICE_GENERATE_REPORT,
         _async_generate_report,
-        schema=vol.Schema({}, extra=vol.PREVENT_EXTRA),
+        schema=vol.Schema(
+            {
+                vol.Optional("include_entity_health_summary", default=False): _strict_boolean
+            },
+            extra=vol.PREVENT_EXTRA,
+        ),
         supports_response=SupportsResponse.ONLY,
     )
     async_register_admin_service(

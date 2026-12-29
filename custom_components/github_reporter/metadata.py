@@ -1,4 +1,4 @@
-"""Home Assistant runtime adapter for the allowlisted Core metadata report."""
+"""Home Assistant runtime adapters for allowlisted report metadata."""
 
 from __future__ import annotations
 
@@ -10,8 +10,18 @@ from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
 
 from .const import DOMAIN
+from .entity_health import async_collect_entity_health
 from .report import ReportV1
 from .report_builder import build_core_metadata_report
+from .report_builder_v2 import build_report_v2
+
+
+async def _integration_version(hass: HomeAssistant) -> str:
+    integration = await async_get_integration(hass, DOMAIN)
+    version = str(integration.version) if integration.version is not None else None
+    if not isinstance(version, str) or not version:
+        raise ValueError("Integration manifest must declare a version string")
+    return version
 
 
 async def async_build_core_metadata_report(
@@ -20,23 +30,36 @@ async def async_build_core_metadata_report(
     generated_at: datetime | None = None,
     report_id: UUID | None = None,
 ) -> ReportV1:
-    """Read only the two approved version scalars and build a validated report.
-
-    This adapter performs no network requests, config-entry reads, collection,
-    scheduling, or writes. It is intentionally not called during integration
-    setup. The integration version comes from Home Assistant's loaded
-    Integration metadata, rather than a separately hard-coded version.
-    """
-    integration = await async_get_integration(hass, DOMAIN)
-    # Home Assistant exposes this manifest version as AwesomeVersion, not a
-    # built-in str. Convert the trusted scalar explicitly for schema v1.
-    integration_version = str(integration.version) if integration.version is not None else None
-    if not isinstance(integration_version, str) or not integration_version:
-        raise ValueError("Integration manifest must declare a version string")
-
+    """Retain the v1 builder adapter for compatibility and regression tests."""
     return build_core_metadata_report(
         CORE_VERSION,
+        await _integration_version(hass),
+        generated_at=generated_at,
+        report_id=report_id,
+    )
+
+
+async def async_build_report(
+    hass: HomeAssistant,
+    *,
+    include_entity_health_summary: bool = False,
+    generated_at: datetime | None = None,
+    report_id: UUID | None = None,
+) -> dict[str, object]:
+    """Build a v2 report; collect states only for an explicit true opt-in."""
+    if type(include_entity_health_summary) is not bool:
+        raise TypeError("include_entity_health_summary must be a boolean")
+
+    integration_version = await _integration_version(hass)
+    outcome = (
+        await async_collect_entity_health(hass)
+        if include_entity_health_summary
+        else None
+    )
+    return build_report_v2(
+        CORE_VERSION,
         integration_version,
+        entity_health=outcome,
         generated_at=generated_at,
         report_id=report_id,
     )

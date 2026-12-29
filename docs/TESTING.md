@@ -182,3 +182,58 @@ The normative design baseline is [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2
 - Benchmark and cap acceptance: measure at 20,000 and test 20,001 under HA Core 2026.11.0 and 2026.12.4; do not use brittle wall-clock assertions.
 - Upload: fixed validated version map, v2 `/v2/`, v1 `/v1/`, create-only behavior unchanged, and all invalid/unknown versions make zero network requests.
 - Run full tests on both Core versions plus hassfest and HACS; verify exact commit/run. User-side live collection and any real upload require separate approval.
+
+
+## Schema v2 structural validation — implementation started
+
+The consolidated v2 design has explicit user approval. Implementation is proceeding on the focused branch feature/schema-v2-validation.
+
+The first implementation slice adds:
+- A test-only jsonschema[format]>=4.23,<5 dependency so the RFC 3339 date-time format checker is actually installed.
+- Draft 2020-12 meta-schema validation for docs/schemas/report-v2.schema.json.
+- Structural positive/negative instance vectors for disabled, collected, and failed coverage states; exact coverage order; closed objects; conditional payload/omission rules; count bounds/types; and timestamp validation.
+- A negative control for the impossible calendar date 2026-02-30T20:00:00Z and checks for the active date-time checker.
+- Explicit tests that document JSON Schema's integral-float acceptance for schema_version, entity counts, and omission count. The stricter runtime rejection of floats for counts remains a separate upcoming validator test gate.
+
+These tests validate the structural schema artifact only. They do not implement v2 report generation, runtime validation, collection, or upload. The provisional 20,000-state cap remains unbenchmarked.
+
+## Runtime schema-v2 validation tests
+The runtime validator now has a separate test module covering exact schema-pair dispatch, disabled/collected/failed status behavior, strict Python integer counts, boolean and integral-float rejection, the provisional 20,000 bound, arithmetic consistency, closed objects, ordered coverage, duplicate JSON keys, and v1 serialization-byte compatibility. These tests do not cover the collector, service option, builder mapping of typed failure results, or v2 upload path; those remain separate gates.
+
+
+## Schema v2 builder, collector, and service tests
+
+The next implementation slice adds separate v2 report construction and a typed aggregate collector. Collector tests cover empty and mixed state sets, preflight count mismatch, malformed state values, state-property exceptions, preflight exceptions, and the over-cap no-enumeration guarantee. Builder tests prove each typed outcome maps directly to its matching coverage/omission state. Service tests cover schema-v2 default generation and reject non-boolean opt-in values. The opt-out path is tested to avoid both state preflight and enumeration.
+
+These tests do not establish live Home Assistant validation or performance. The 20,000 cap remains provisional pending the documented benchmark protocol on both supported Core versions. Upload path routing remains a separate gate.
+
+
+## Exact-head v2 implementation CI
+Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on commit `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`: Home Assistant validation, HACS validation, and Python test suites on HA Core 2026.11.0 and 2026.12.4. This includes the v2 collector, builder, service opt-in, and upload-routing tests. Performance benchmarking remains a separate gate and is not covered by this CI result.
+
+
+## Manual two-Core entity-health benchmark
+The **Entity health benchmark** completed in run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412). To reproduce it, open GitHub Actions → **CI** → **Run workflow**, select branch `feature/schema-v2-validation`, and start the run. Its separate benchmark job matrix installs HA Core 2026.11.0 and 2026.12.4, creates real state-machine entries at 0, 1,000, 10,000, and 20,000, performs two warm-ups and ten measured repetitions, and uploads one JSON artifact per Core version. Each artifact contains raw timings for preflight, enumeration, aggregation, and end-to-end collection, plus peak additional memory and environment metadata. The workflow separately creates 20,001 states and proves enumeration is not called. It enforces correctness only, not timing thresholds. Ordinary pytest skips this benchmark test; only the manual CI benchmark job sets its opt-in environment flag. Both artifacts have been reviewed; retain the 20,000 cap as benchmark-validated.
+
+
+## Recorded benchmark results and cap decision
+Benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both jobs. Artifacts: `entity-health-benchmark-2026.11.0` (18114629726) and `entity-health-benchmark-2026.12.4` (18116297135). Both used Ubuntu Linux x86_64 and Python 3.14.11, with real Home Assistant StateMachine fixtures, two warm-ups, and ten measured repetitions at each population.
+
+| States | Core 2026.11.0 median end-to-end | Core 2026.12.4 median end-to-end |
+|---:|---:|---:|
+| 0 | 0.006 ms | 0.007 ms |
+| 1,000 | 0.077 ms | 0.078 ms |
+| 10,000 | 0.778 ms | 0.804 ms |
+| 20,000 | 1.582 ms | 1.586 ms |
+
+At 20,000, maximum end-to-end times were 1.594 ms and 1.661 ms; median aggregation times were 1.133 ms and 1.141 ms; median enumeration times were 0.150 ms and 0.169 ms. Peak additional memory for one collection was 160,472 bytes on both versions. The separate 20,001-state checks returned `record_limit` without calling `async_all()`.
+
+**Cap decision:** retain 20,000 as benchmark-validated. The memory figure measures temporary allocations during collection, not the state machine's pre-existing state storage. No fixed timing threshold is enforced; rerun the protocol before raising the cap or if the collection implementation materially changes.
+
+
+## Final implementation and documentation CI checkpoint
+Exact-head run [52453160824](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453160824) passed all four required jobs on commit `cf8abd6dbe8693d3a8fdda1d0ecb7601f0683a92`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4. The separate benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) also passed both Core-specific benchmark jobs.
+
+
+## Exact-head PR #8 CI result
+The final pre-reconciliation PR head `f9ffce096cfcda573699298b442896939cd17a61` passed all four required jobs in [run 52453353672](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453353672): Home Assistant validation, HACS validation, and Python tests against HA Core 2026.11.0 and 2026.12.4. The benchmark matrix is a separate manual workflow; its two jobs passed in [run 52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412), with both artifacts reviewed.

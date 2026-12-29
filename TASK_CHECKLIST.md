@@ -1,3 +1,5 @@
+Historical design-only and pre-implementation checkboxes below are retained as chronological records. The final implementation and cap-acceptance sections at the end supersede earlier pending items.
+
 ## Schema v2 design baseline — 2026-12-29 (refreshed after exact-head CI)
 - [x] Refresh live `main` head `f1950da76c4594c7cc05e88c6a55a72046c85a50`.
 - [x] Exact-head CI run [52447147709](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52447147709) passed all four jobs: HACS, Home Assistant validation, HA Core 2026.11.0 tests, and HA Core 2026.12.4 tests.
@@ -92,3 +94,74 @@
 - [x] Manual v2 schema/design matrix review completed; no executable JSON Schema meta-validation or instance tests were performed.
 - [x] Explicitly documented schema/runtime numeric distinction and UTC timestamp format-checker requirement; test dependency is not installed and `requirements_test.txt` is unchanged.
 - [ ] V2 schema/runtime tests, collector tests, and two-Core benchmark remain outstanding; 20,000 cap provisional; implementation blocked on explicit design sign-off.
+
+
+## Schema v2 implementation authorization — 2026-12-29
+- [x] User approved the consolidated v2 design; implementation may proceed.
+- [x] Created branch feature/schema-v2-validation from approved docs head d4b27aa64311f131bff416721627281b6ac2aa74.
+- [ ] Add test-only jsonschema[format]>=4.23,<5 and executable Draft 2020-12 schema meta-validation.
+- [ ] Add v2 structural positive/negative instance tests and prove the active RFC 3339 date-time checker rejects impossible dates.
+- [ ] Keep runtime implementation, service/collector changes, upload version routing, and two-Core benchmark as separate subsequent acceptance gates.
+- [ ] Preserve v1 behavior and compatibility; no HA runtime changes, uploads, merges, or releases without separate approval.
+
+## Runtime schema-v2 validation implementation
+- [x] Exact schema ID/version dispatcher for v1/v2; unknown and mismatched pairs fail closed.
+- [x] Separate runtime v2 validator; v1 validator body retained.
+- [x] Enforce strict integer entity counts, no booleans/floats, max 20,000 provisional, arithmetic consistency, exact coverage ordering, closed objects, and status/omission contract.
+- [x] Add v2 runtime tests and v1 serialization byte-regression test.
+- [ ] Verify exact-head CI on both supported Core versions.
+- [ ] Implement v2 report builder and typed aggregate collector separately.
+- [ ] Implement explicit per-report opt-in service and fixed upload version mapping.
+- [ ] Benchmark cap on both Core versions before finalizing 20,000.
+
+
+## V2 builder, aggregate collector, and opt-in service implementation
+- [x] Add separate v2 report builder; preserve the v1 builder and v1 adapter.
+- [x] Add closed typed collector outcomes for aggregate success, record_limit, and source_error.
+- [x] Enforce count preflight before enumeration; above-cap requests never call async_all.
+- [x] Keep preflight and async_all adjacent without an intervening await/yield.
+- [x] Read only state.state, classify unavailable/unknown/other, verify enumerated count, and fail closed without partial counts.
+- [x] Add strict per-report include_entity_health_summary boolean, default false; opt-out avoids preflight and enumeration.
+- [x] Add collector, builder, adapter, and service tests.
+- [ ] Verify exact-head CI for this implementation commit.
+- [ ] Implement fixed v1/v2 upload path dispatch and zero-network invalid-input tests.
+- [ ] Benchmark 0, 1,000, 10,000, and 20,000 states on both supported HA Core versions; test 20,001 without enumeration. Keep 20,000 provisional until recorded.
+
+
+## V2 collector/service/upload implementation checkpoint
+- [x] Separate v2 builder and typed aggregate collector implemented.
+- [x] Strict per-report boolean opt-in defaults false; disabled path skips collection.
+- [x] Collector performs count preflight before enumeration, no intervening await/yield, and no enumeration above the provisional cap.
+- [x] Collector reads only the state scalar and fails closed without partial counts.
+- [x] Fixed version mapping routes validated v1 to /v1/ and v2 to /v2/; unknown/mismatched reports are rejected before network calls.
+- [x] Added collector, builder, service, and upload path regression tests.
+- [x] Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on b0a1e470469cb320c70222f721d4a63c2d3a0a9a.
+- [ ] Benchmark 0, 1,000, 10,000, and 20,000 states on HA Core 2026.11.0 and 2026.12.4; test 20,001 without enumeration. Do not finalize the 20,000 cap until results are recorded.
+
+
+## Two-Core benchmark harness
+- [x] Add manual workflow matrix for HA Core 2026.11.0 and 2026.12.4.
+- [x] Measure 0, 1,000, 10,000, and 20,000 real StateMachine states after two warm-ups, with ten raw repetitions per size.
+- [x] Record preflight, enumeration, aggregation, end-to-end median/maximum, peak additional memory, runner/Python/Core/commit metadata.
+- [x] Add 20,001 over-cap correctness test proving async_all is not called.
+- [x] Keep the benchmark out of the standard test job; expose it as a separate job on manual dispatch of the existing CI workflow.
+- [ ] Manually dispatch CI with the feature branch selected, then retrieve both benchmark artifacts.
+- [ ] Review results and decide whether the provisional 20,000 cap is acceptable; synchronize schema and documentation if it changes.
+
+
+## Final cap benchmark acceptance
+- [x] Retrieve and inspect both benchmark artifacts from run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412).
+- [x] Verify identical runner/Python environment for Core 2026.11.0 and 2026.12.4.
+- [x] Confirmed 20,000-state median end-to-end collection: 1.582 ms / 1.586 ms; maximum: 1.594 ms / 1.661 ms.
+- [x] Confirmed peak additional collection allocation: 160,472 bytes on both Core versions.
+- [x] Confirmed 20,001 states returns record_limit without async_all enumeration on both versions.
+- [x] Retain 20,000 as the benchmark-validated maximum. Do not raise without new measurements.
+- [x] Exact-head run [52453160824](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453160824) passed all four required jobs on `cf8abd6dbe8693d3a8fdda1d0ecb7601f0683a92`.
+
+
+## Exact-head PR #8 acceptance checkpoint
+- [x] Verify exact PR head `f9ffce096cfcda573699298b442896939cd17a61` in run [52453353672](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453353672).
+- [x] All four required CI jobs passed: HA validation, HACS validation, HA Core 2026.11.0 tests, and HA Core 2026.12.4 tests.
+- [x] Confirm separate benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both matrix jobs and reviewed its artifacts.
+- [x] Preserve PR #8 as draft/open/unmerged; no user-side live collection or report upload was attempted.
+- [ ] Obtain separate user approval before live HA collection testing or any report upload.

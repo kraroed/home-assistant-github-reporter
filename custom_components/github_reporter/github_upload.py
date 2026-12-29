@@ -32,7 +32,7 @@ from .github import (
     is_valid_report_directory,
     is_valid_repository,
 )
-from .report import serialize_report
+from .report import SCHEMA_ID, SCHEMA_ID_V2, SCHEMA_VERSION_V2, serialize_report
 
 
 class UploadError(HomeAssistantError):
@@ -70,11 +70,15 @@ def _destination(entry: ConfigEntry) -> tuple[str, str, str, str, str]:
 
 def _report_path(directory: str, report: dict) -> str:
     """Build a deterministic date-partitioned path from the validated report."""
+    version_path = {
+        (SCHEMA_ID, 1): "v1",
+        (SCHEMA_ID_V2, SCHEMA_VERSION_V2): "v2",
+    }.get((report.get("schema_id"), report.get("schema_version")))
+    if version_path is None:
+        raise UploadError("The supplied report has an unsupported schema version")
     report_id = str(UUID(report["report_id"]))
     generated_at = datetime.fromisoformat(report["generated_at"].replace("Z", "+00:00"))
-    return (
-        f"{directory}/v1/{generated_at:%Y/%m/%d}/{report_id}.json"
-    )
+    return f"{directory}/{version_path}/{generated_at:%Y/%m/%d}/{report_id}.json"
 
 
 def _headers(token: str) -> dict[str, str]:

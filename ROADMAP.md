@@ -4,7 +4,7 @@
 
 The implementation phases through the current reporting pipeline are integrated on public `main`; PRs #1–#7 are merged. Current head: `aab32bb8155d9da2d051c7001c1cb26f85ee8dad`. Exact-head CI [52445250456](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52445250456) passed all four jobs: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4. Marketplace installation, private destination configuration, schema-v1 local generation, and one manually authorized upload with independent GitHub verification are confirmed. The single upload approval is consumed; any further write to the private report repository requires fresh explicit approval.
 
-**Current next milestone: design review only — aggregate entity-health source for schema v2.** No source provider or schema-v2 support is implemented. The proposed per-report opt-in defaults off. The proposed 20,000-state maximum is provisional and must be benchmarked; preflight must use the count-only state-machine API and reject over-limit installations before calling `async_all()`. Preserve schema-v1 validation and upload compatibility. No HA runtime change/restart, release, catalog submission, or private report-repository write is authorized. Earlier phase notes below are historical implementation snapshots and are superseded wherever they conflict with this checkpoint.
+**Current milestone: complete schema-v2 acceptance on draft PR #8.** Schema-v2 validation, report construction, typed aggregate collection, strict per-report opt-in, and fixed v1/v2 upload routing are implemented. The 20,000-state cap is benchmark-validated on both supported Core versions; over-cap preflight rejects 20,001 states without enumeration. Preserve schema-v1 compatibility. No live HA collection, runtime change/restart, report upload, release, catalog submission, or private report-repository write is authorized. Earlier phase notes below are historical snapshots and are superseded wherever they conflict with this checkpoint.
 
 This is a quality-gated roadmap, not a deadline commitment. Each phase advances only after its acceptance checks pass.
 
@@ -72,3 +72,24 @@ The typed Core metadata report builder and its narrow Home Assistant metadata ad
 
 ## Test framework migration and compatibility gate — 2026-12-28
 The legacy community pytest package has been replaced with Home Assistant's official version-matched `pytest-homeassistant`. Exact-head run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both Core 2026.11.0 and 2026.12.4 Python test legs and Home Assistant validation. The workflow matches `habluetooth` to each Core release's manifest pin (7.1.2 and 7.2.1 respectively). HACS was skipped because the repository is private. Next: reconcile all living docs and PR metadata, verify the service API/lifecycle contracts, then implement the explicitly invoked local-only report action in a separate draft PR. No upload or live HA changes are included.
+
+
+## Schema v2 implementation — approval received 2026-12-29
+The user approved the consolidated schema-v2 design. Implementation is authorized on feature/schema-v2-validation, branched from d4b27aa64311f131bff416721627281b6ac2aa74. Begin with executable Draft 2020-12 schema meta-validation and positive/negative structural vectors using the installed date-time format checker. Subsequent gates remain runtime dispatch/validation, aggregate collector, explicit per-report opt-in service, upload version routing, v1 regression, and benchmark of the provisional 20,000-state cap on both supported Core versions. Approval does not authorize HA runtime changes/restart, real report uploads, PR merge, or release.
+
+
+
+## Schema v2 runtime validator — implementation in progress
+The user approved the consolidated schema-v2 design. PR #8 now contains the executable structural schema validation gate and a separate runtime v2 validator. The shared report API dispatches only exact supported schema identity/version pairs, preserves the existing v1 validator path, and applies v2 closed-envelope, ordered coverage, conditional payload/omission, strict integer count, arithmetic, and provisional cap checks. Runtime tests include v1 serialization byte compatibility. Exact-head CI for the runtime validator commit is pending. Next gates: inspect CI outcomes, then implement v2 report construction and the typed aggregate collector, explicit per-report opt-in service, version-aware upload path, and two-Core benchmark. No HA runtime changes or real uploads are authorized.
+
+
+## V2 report construction and aggregate collection — implementation slice
+PR #8 now adds a separate v2 builder, a closed typed aggregate collector, and a strict per-report opt-in (default false). The collector preflights the tracked-state count, refuses over-cap enumeration, reads only the state scalar, and discards partial counts on any failure. Automated tests cover typed outcome mapping, privacy boundaries, zero/mixed states, malformed/mismatched enumeration, and service input validation. Exact-head CI for this slice remains pending. Next: fixed v1/v2 upload routing, then two-Core benchmarking before finalizing the provisional cap.
+
+
+## V2 upload routing and CI checkpoint — 2026-12-29
+The v2 builder, typed collector, per-report opt-in, and fixed v1/v2 upload routing are implemented on draft PR #8. Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`. The two-Core benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both Core versions; the measured 20,000-state end-to-end medians were 1.582 ms and 1.586 ms, and both 20,001 no-enumeration checks passed. Retain 20,000 as benchmark-validated.
+
+
+## Two-Core benchmark harness — ready for manual execution
+A dedicated manual-dispatch benchmark job in the existing CI workflow now benchmarks the real Home Assistant StateMachine on both supported Core pins. It records raw timing repetitions and memory artifacts without fixed performance thresholds, and verifies the 20,001 no-enumeration path. Ordinary CI skips this benchmark. The workflow must complete and its artifacts be reviewed before cap finalization.

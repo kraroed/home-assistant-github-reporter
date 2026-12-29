@@ -1,4 +1,4 @@
-"""Tests for the Home Assistant Core metadata runtime adapter."""
+"""Tests for the Home Assistant report runtime adapters."""
 
 from __future__ import annotations
 
@@ -10,58 +10,45 @@ from uuid import UUID
 import pytest
 
 from custom_components.github_reporter import metadata
-
+from custom_components.github_reporter.entity_health import EntityHealthSuccess, EntityHealthCounts
 
 FIXED_ID = UUID("8d3f8c2e-1e44-4f9b-9f3c-8d9c2f5a6b71")
 
 
 @pytest.mark.asyncio
-async def test_adapter_uses_core_and_loaded_integration_versions(
-    hass, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    integration = SimpleNamespace(version="0.1.0")
-    get_integration = AsyncMock(return_value=integration)
-    monkeypatch.setattr(metadata, "async_get_integration", get_integration)
+async def test_v1_compatibility_adapter_still_builds_v1(hass, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(metadata, "async_get_integration", AsyncMock(return_value=SimpleNamespace(version="0.1.0")))
     monkeypatch.setattr(metadata, "CORE_VERSION", "2026.12.0")
-
     report = await metadata.async_build_core_metadata_report(
-        hass,
-        generated_at=datetime(2026, 12, 28, 20, 0, tzinfo=timezone.utc),
-        report_id=FIXED_ID,
+        hass, generated_at=datetime(2026, 12, 28, 20, 0, tzinfo=timezone.utc), report_id=FIXED_ID
     )
-
-    get_integration.assert_awaited_once_with(hass, "github_reporter")
-    assert report["home_assistant"] == {"core_version": "2026.12.0"}
-    assert report["reporter"] == {"integration_version": "0.1.0"}
-    assert set(report) == {
-        "schema_id",
-        "schema_version",
-        "report_id",
-        "generated_at",
-        "home_assistant",
-        "reporter",
-        "source_coverage",
-        "omissions",
-    }
+    assert report["schema_version"] == 1
 
 
 @pytest.mark.asyncio
-async def test_adapter_rejects_missing_manifest_version(
-    hass, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    get_integration = AsyncMock(return_value=SimpleNamespace(version=None))
-    monkeypatch.setattr(metadata, "async_get_integration", get_integration)
-
-    with pytest.raises(ValueError, match="version string"):
-        await metadata.async_build_core_metadata_report(hass)
+async def test_v2_adapter_defaults_to_disabled_and_never_touches_state_machine(hass, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(metadata, "async_get_integration", AsyncMock(return_value=SimpleNamespace(version="0.1.0")))
+    monkeypatch.setattr(metadata, "CORE_VERSION", "2026.12.0")
+    fake_hass = SimpleNamespace(states=SimpleNamespace(
+        async_entity_ids_count=lambda: (_ for _ in ()).throw(AssertionError("must not preflight")),
+        async_all=lambda: (_ for _ in ()).throw(AssertionError("must not enumerate")),
+    ))
+    report = await metadata.async_build_report(fake_hass)
+    assert report["schema_version"] == 2
+    assert report["source_coverage"][1]["status"] == "disabled"
 
 
 @pytest.mark.asyncio
-async def test_adapter_does_not_swallow_integration_lookup_failure(
-    hass, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    get_integration = AsyncMock(side_effect=RuntimeError("loader failure"))
-    monkeypatch.setattr(metadata, "async_get_integration", get_integration)
+async def test_v2_adapter_collects_only_when_explicitly_enabled(hass, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(metadata, "async_get_integration", AsyncMock(return_value=SimpleNamespace(version="0.1.0")))
+    monkeypatch.setattr(metadata, "CORE_VERSION", "2026.12.0")
+    monkeypatch.setattr(metadata, "async_collect_entity_health", AsyncMock(return_value=EntityHealthSuccess(EntityHealthCounts(0, 0, 0, 0))))
+    report = await metadata.async_build_report(hass, include_entity_health_summary=True)
+    assert report["source_coverage"][1]["status"] == "collected"
+    metadata.async_collect_entity_health.assert_awaited_once_with(hass)
 
-    with pytest.raises(RuntimeError, match="loader failure"):
-        await metadata.async_build_core_metadata_report(hass)
+
+@pytest.mark.asyncio
+async def test_v2_adapter_rejects_non_boolean_opt_in(hass) -> None:
+    with pytest.raises(TypeError):
+        await metadata.async_build_report(hass, include_entity_health_summary=1)

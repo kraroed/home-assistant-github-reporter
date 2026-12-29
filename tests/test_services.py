@@ -36,7 +36,7 @@ async def test_setup_registers_service_without_generating_report(hass) -> None:
     entry.add_to_hass(hass)
 
     with patch(
-        "custom_components.github_reporter.services.async_build_core_metadata_report",
+        "custom_components.github_reporter.services.async_build_report",
         new_callable=AsyncMock,
     ) as build:
         assert await hass.config_entries.async_setup(entry.entry_id)
@@ -57,6 +57,8 @@ async def test_service_returns_valid_json_native_report(hass) -> None:
     )
 
     validate_report(response)
+    assert response["schema_version"] == 2
+    assert response["source_coverage"][1]["status"] == "disabled"
     assert set(response) == {
         "schema_id",
         "schema_version",
@@ -126,7 +128,7 @@ async def test_service_wraps_adapter_errors_without_leaking_details(hass) -> Non
 
     with (
         patch(
-            "custom_components.github_reporter.services.async_build_core_metadata_report",
+            "custom_components.github_reporter.services.async_build_report",
             new_callable=AsyncMock,
             side_effect=RuntimeError("sensitive loader detail"),
         ),
@@ -205,4 +207,18 @@ async def test_service_stays_registered_until_last_entry_unloads(hass) -> None:
     with pytest.raises(ServiceNotFound):
         await hass.services.async_call(
             DOMAIN, SERVICE_GENERATE_REPORT, {}, blocking=True, return_response=True
+        )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("value", ["true", 1, None])
+async def test_service_rejects_non_boolean_entity_health_opt_in(hass, value) -> None:
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    with pytest.raises(vol.Invalid):
+        await hass.services.async_call(
+            DOMAIN, SERVICE_GENERATE_REPORT,
+            {"include_entity_health_summary": value},
+            blocking=True, return_response=True,
         )

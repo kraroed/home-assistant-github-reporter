@@ -16,7 +16,8 @@ from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.github_reporter.const import DOMAIN, SERVICE_UPLOAD_REPORT
 from custom_components.github_reporter.github_upload import UploadError, async_upload_report
-from custom_components.github_reporter.report import SCHEMA_ID
+from custom_components.github_reporter.report import SCHEMA_ID, SCHEMA_ID_V2
+from custom_components.github_reporter.report_builder_v2 import build_report_v2
 
 
 def _report() -> dict:
@@ -484,3 +485,47 @@ async def test_malformed_created_response_is_verified_once(hass):
     session.get.assert_called_once()
     assert session.put.call_args.kwargs["allow_redirects"] is False
     assert session.get.call_args.kwargs["allow_redirects"] is False
+
+
+
+@pytest.mark.asyncio
+async def test_schema_v2_upload_uses_fixed_v2_partition(hass):
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    report = build_report_v2(
+        "2026.12.4", "0.1.0",
+        generated_at=datetime(2026, 12, 28, 18, 0, tzinfo=timezone.utc),
+    )
+    path = f"ha-reports/v2/2026/12/28/{report['report_id']}.json"
+    session = MagicMock()
+    session.put.return_value = _Response(201, _success_payload(path))
+    with patch(
+        "custom_components.github_reporter.github_upload.async_get_clientsession",
+        return_value=session,
+    ):
+        result = await async_upload_report(hass, entry, report)
+    assert result["path"] == path
+    session.put.assert_called_once()
+    session.get.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_unknown_schema_version_is_rejected_before_network(hass):
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    report = _report()
+    report["schema_id"] = SCHEMA_ID_V2
+    report["schema_version"] = 99
+    session = MagicMock()
+    with (
+        patch(
+            "custom_components.github_reporter.github_upload.async_get_clientsession",
+            return_value=session,
+        ),
+        pytest.raises(UploadError, match="supplied report is invalid"),
+    ):
+        await async_upload_report(hass, entry, report)
+    session.put.assert_not_called()
+    session.get.assert_not_called()

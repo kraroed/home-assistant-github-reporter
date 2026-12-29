@@ -1,4 +1,4 @@
-"""Strict, privacy-first validation and serialization for report schema v1.
+"""Strict, privacy-first validation and serialization for report schemas v1 and v2.
 
 This module deliberately has no Home Assistant object access and no network
 capabilities. Callers must construct a document from explicitly allowlisted
@@ -69,7 +69,7 @@ class ReportV1(TypedDict):
 
 
 class ReportValidationError(ValueError):
-    """A report violates the closed schema v1 contract."""
+    """A report violates a supported closed report schema contract."""
 
 
 def _require_exact_keys(value: Any, expected: set[str], path: str) -> dict[str, Any]:
@@ -106,7 +106,7 @@ def _validate_timestamp(value: Any) -> None:
         raise ReportValidationError("generated_at: timestamp must be UTC")
 
 
-def validate_report(document: Any) -> None:
+def _validate_report_v1(document: Any) -> None:
     """Validate a JSON-native report document against schema v1 and its invariants."""
     report = _require_exact_keys(
         document,
@@ -187,6 +187,32 @@ def validate_report(document: Any) -> None:
         if pair in seen_omissions:
             raise ReportValidationError(f"{path}: duplicate omission pair")
         seen_omissions.add(pair)
+
+
+
+SCHEMA_ID_V2 = "urn:github:kraroed:home-assistant-github-reporter:report:2"
+SCHEMA_VERSION_V2 = 2
+
+
+def validate_report(document: Any) -> None:
+    """Dispatch strict validation using the exact schema identity/version pair."""
+    if type(document) is not dict:
+        raise ReportValidationError("report: expected object")
+    schema_id = document.get("schema_id")
+    schema_version = document.get("schema_version")
+    if type(schema_id) is not str:
+        raise ReportValidationError("schema_id: unsupported schema")
+    if type(schema_version) not in (int, float):
+        raise ReportValidationError("schema_version: unsupported schema version")
+    if schema_id == SCHEMA_ID and schema_version == SCHEMA_VERSION:
+        _validate_report_v1(document)
+        return
+    if schema_id == SCHEMA_ID_V2 and schema_version == SCHEMA_VERSION_V2:
+        from .report_v2 import validate_report_v2
+
+        validate_report_v2(document)
+        return
+    raise ReportValidationError("schema_id/schema_version: unsupported or mismatched schema")
 
 
 def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
