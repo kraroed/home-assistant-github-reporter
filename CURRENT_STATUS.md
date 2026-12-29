@@ -4,56 +4,67 @@
 
 ## Repository
 - Repository: https://github.com/kraroed/home-assistant-github-reporter
-- Visibility: private.
-- Default branch: `main`.
-- Repository was created by the user and was empty when inspected.
-- Initial README commit on `main`: `f9e253b54b9f6c289f54f4c7e94b037c8bd8e66e`.
-- Handbook branch: `docs/project-handbook`.
-- Handbook PR: [#1 — Establish Home Assistant GitHub Reporter project handbook](https://github.com/kraroed/home-assistant-github-reporter/pull/1), open, draft, unmerged.
-- The PR head advances with documentation reconciliation commits; the live PR page is the source of truth for its current SHA.
-- PR #1 contains the living handbook, architecture decisions, architecture/security/data-source/testing docs, and MIT license; use the live PR page for exact file and commit totals.
-- No integration implementation, config flow, GitHub API client, report collector, scheduler, automated tests, CI workflow, HACS validation, release, or live HA installation has been established yet.
+- Visibility: private; default branch: main.
+- Handbook PR #1: https://github.com/kraroed/home-assistant-github-reporter/pull/1 — open, draft, unmerged.
+- Implementation branch: `feature/integration-foundation`, stacked on `docs/project-handbook`.
+- Implementation PR #2: https://github.com/kraroed/home-assistant-github-reporter/pull/2 — open, draft, unmerged; stacked on PR #1.
+- No release or live HA installation has been performed.
 
 ## Current milestone
-Documentation and architecture baseline is prepared in PR #1. Review the handbook and settle open architecture decisions before implementation.
+Phase 2 — initial integration foundation implemented; code-level CI gates passed. Live Home Assistant validation remains outstanding.
+
+### Implemented in `feature/integration-foundation`
+- Custom integration domain `github_reporter` with manifest and config flow enabled.
+- User-initiated setup form for GitHub owner, private repository, and fine-grained token.
+- Password-masked token input.
+- Read-only GitHub repository metadata validation using Home Assistant's shared aiohttp session.
+- Requires the configured repository to be private and API-reported account-level `permissions.push` to be true. This does not prove the token itself has Contents: write; the first actual upload must verify token scope.
+- Config-entry data stores owner, repository, and token; options store branch and dedicated report directory.
+- Branch and report-directory path validation.
+- Integration setup/unload return the required boolean and make no outbound requests.
+- HACS metadata and CI workflow for tests, hassfest, and HACS validation.
+- Automated tests for API validation, unsafe paths, config flow, options flow, and startup network isolation.
+
+### Explicitly not implemented
+- No Home Assistant data collection or report schema.
+- No report generation, JSON/Markdown serialization, redaction pipeline, or GitHub Contents write client.
+- No upload service, schedule, retries, upload history, entities, or dashboard.
+- No token reauthentication flow yet; add when runtime GitHub operations are implemented.
+- No public-repository support.
+- No minimum supported Home Assistant version has been declared.
 
 ## Evidence categories
-Track these independently:
-- **Specified:** documented intended behavior or architecture.
+- **Specified:** behavior documented.
 - **Implemented:** code exists in a named commit.
-- **Automated-tested:** tests cover the behavior.
+- **Automated-tested:** tests cover behavior.
 - **CI-passed:** exact commit passed named CI jobs.
 - **Installed:** user installed an identified version/commit.
 - **Live-confirmed:** user verified behavior in their Home Assistant instance.
 
-Do not promote a feature to a later category without evidence.
+The code foundation at `ca0c7d51beb3256d76e7160c7b3ab47c20e7fad9` is **implemented and automated-tested**. The latest verified PR head `dcef13938bbfd2f62906b2823fbc5f575f263126` passed all 24 Python tests and hassfest in exact-head CI run `52381459661`. HACS validation was skipped because the repository is private. CI used Python 3.14.11 and the test plugin installed Home Assistant 2026.10.4; compatibility with the user's Home Assistant 2026.12.0 instance remains unverified. Subsequent branch changes in this cycle are documentation-only. The integration is not installed or live-confirmed.
 
 ## Current decisions
-- Product scope is exclusively Home Assistant reporting to GitHub.
-- Multiple destinations/profiles may be supported, but each reports Home Assistant data only.
-- RustGIS and unrelated software projects are explicitly out of scope.
-- Health Manager may be the first optional HA integration adapter; reporter must not depend on it.
-- Reporting is opt-in, read-only, privacy-first, and failure-isolated.
-- Prefer private repositories and least-privilege fine-grained credentials; first live validation is private-repository-only.
-- Initial auth decision: fine-grained PAT scoped to one destination repository with Contents: write; this is provisional pending implementation testing.
-- One config entry per repository destination; credentials in config-entry data, optional preferences in options.
-- Manual report upload is the first vertical slice; scheduled/event-triggered upload comes later.
-- No automatic HA repairs/control, GitHub issue/PR/code/release operations, or silent changes to report scope.
-- No public release or merge without explicit user approval.
+- Home Assistant-only product boundary; RustGIS and unrelated projects are out of scope.
+- One config entry per private GitHub repository destination.
+- Fine-grained PAT restricted to selected repository, Contents: write.
+- Token stored in config-entry data; optional destination preferences in options.
+- Manual reporting first; no upload until a future explicit user action.
+- Setup validates GitHub repository metadata only; startup does not contact GitHub.
+- No automatic HA repairs/control or arbitrary GitHub issue/PR/code/release operations.
 
-## Open questions for architecture review
-- Minimum supported Home Assistant Core version and Python version.
-- Whether private-only destinations should be enforced for the first public release or public destinations can be safely supported with explicit disclosure.
-- Supported GitHub Enterprise hosts: default target should be GitHub.com unless separately justified.
-- Exact first-party HA data providers and stable public APIs.
-- Whether scheduled uploads use HA-supported coordinator/time helpers or a dedicated scheduler.
-- Report retention and local upload-history bounds.
-- Whether Markdown summaries are optional per profile or always paired with JSON.
+## Open decisions
+- Minimum supported HA Core and Python versions.
+- Reauthentication/reconfiguration UX and credential rotation.
+- Versioned report schema and deterministic report naming.
+- First report source contract and privacy allowlist.
+- Redaction behavior, payload caps, upload-history retention, and idempotency.
+- GitHub Contents API write behavior and conflict/rate-limit policy.
+- HACS brand submission and public Marketplace eligibility.
 
 ## Validation status
-- Repository existence/private visibility/default branch: verified via GitHub.
-- PR #1 branch/commit/files: verified; draft PR remains unmerged.
-- Automated tests: not implemented.
-- CI: no workflow configured; validation not available yet.
-- HACS/hassfest: not run.
-- Live HA installation/configuration/runtime validation: not performed.
+- Repository and PR #1: verified.
+- PR #2: open, draft, unmerged; based on PR #1's handbook branch.
+- Python tests: 24 passed on verified PR head `dcef13938bbfd2f62906b2823fbc5f575f263126`, run `52381459661`.
+- Home Assistant hassfest: passed on the same exact PR head/run.
+- HACS: deferred until the repository is public; upstream HACS action rejects private repositories.
+- Live Home Assistant installation/configuration/runtime validation: not performed.

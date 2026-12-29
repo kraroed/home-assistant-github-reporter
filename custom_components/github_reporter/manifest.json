@@ -1,0 +1,14 @@
+{
+  "domain": "github_reporter",
+  "name": "Home Assistant GitHub Reporter",
+  "codeowners": [
+    "@kraroed"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/kraroed/home-assistant-github-reporter",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/kraroed/home-assistant-github-reporter/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

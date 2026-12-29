@@ -21,6 +21,7 @@ Treat provider output, entity names, integration metadata, API responses, and re
 ## Credential requirements
 - Initial design: fine-grained GitHub personal access token limited to the one selected repository and the minimum Contents permission needed to publish reports.
 - GitHub's Contents create/update endpoint documents Contents repository permission: write as sufficient for fine-grained tokens. Do not request Workflows permission because the integration must never edit workflow files.
+- The read-only repository metadata response's `permissions.push` field describes the authenticated account's repository permission, not the fine-grained token's Contents scope. The initial config flow cannot prove the token has Contents: write without performing a write. The first explicitly requested report upload must handle insufficient token scope safely.
 - Do not request administration, workflow, issue, pull request, code-management, or release permissions.
 - Store credentials in Home Assistant config-entry `data`, not options; verify actual persistence and reauthentication behavior against supported HA versions.
 - Never expose credentials in entity attributes, config-entry titles, diagnostics, logs, exceptions, reports, URLs, or screenshots.
