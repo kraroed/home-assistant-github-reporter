@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kraroed/home-assistant-github-reporter/blob/main/docs/schemas/report-v2.schema.json",
+  "title": "Home Assistant GitHub Reporter report v2",
+  "description": "Closed schema-v2 envelope. Runtime validation additionally enforces arithmetic consistency, omission reason/status consistency, duplicate JSON key rejection, and encoded payload size.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "report_id",
+    "generated_at",
+    "home_assistant",
+    "reporter",
+    "source_coverage",
+    "omissions"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "urn:github:kraroed:home-assistant-github-reporter:report:2"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 2
+    },
+    "report_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+      "maxLength": 40
+    },
+    "home_assistant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core_version"
+      ],
+      "properties": {
+        "core_version": {
+          "$ref": "#/$defs/version"
+        }
+      }
+    },
+    "reporter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "integration_version"
+      ],
+      "properties": {
+        "integration_version": {
+          "$ref": "#/$defs/version"
+        }
+      }
+    },
+    "source_coverage": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id",
+            "status"
+          ],
+          "properties": {
+            "source_id": {
+              "const": "core_metadata"
+            },
+            "status": {
+              "const": "collected"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id",
+            "status"
+          ],
+          "properties": {
+            "source_id": {
+              "const": "entity_health_summary"
+            },
+            "status": {
+              "enum": [
+                "disabled",
+                "collected",
+                "failed"
+              ]
+            }
+          }
+        }
+      ],
+      "items": false
+    },
+    "omissions": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "reason",
+          "count"
+        ],
+        "properties": {
+          "source_id": {
+            "const": "entity_health_summary"
+          },
+          "reason": {
+            "enum": [
+              "record_limit",
+              "source_error"
+            ]
+          },
+          "count": {
+            "const": 1
+          }
+        }
+      }
+    },
+    "entity_health_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_entities",
+        "unavailable_entities",
+        "unknown_entities",
+        "other_entities"
+      ],
+      "properties": {
+        "total_entities": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "unavailable_entities": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "unknown_entities": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "other_entities": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_coverage": {
+            "prefixItems": [
+              {},
+              {
+                "properties": {
+                  "status": {
+                    "const": "disabled"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "entity_health_summary"
+          ]
+        },
+        "properties": {
+          "omissions": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_coverage": {
+            "prefixItems": [
+              {},
+              {
+                "properties": {
+                  "status": {
+                    "const": "collected"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "entity_health_summary"
+        ],
+        "properties": {
+          "omissions": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_coverage": {
+            "prefixItems": [
+              {},
+              {
+                "properties": {
+                  "status": {
+                    "const": "failed"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "entity_health_summary"
+          ]
+        },
+        "properties": {
+          "omissions": {
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}$"
+    }
+  }
+}
