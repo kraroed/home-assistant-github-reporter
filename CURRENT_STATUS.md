@@ -3,10 +3,11 @@
 ## Repository and CI
 
 - Repository: public, default branch `main`.
-- Latest refreshed `main` head: `83afef092482f783323f4ead12df5ed37c206f05`.
-- Exact-head push CI run [52448096527](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448096527) was queued at the time of this update. Do not mark this head validated until all four jobs complete successfully.
-- Earlier exact-head run [52447926867](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52447926867) passed all four jobs on `5a681c781d32be8ef61b7230ddc43fe66ba12521`.
-- Exact-head run [52447601847](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52447601847) passed all four jobs on `a9cfd210353a2c0af1c553f6602dba2fa6a070ed`.
+- Latest refreshed `main` head at this checkpoint: `126203abd63635f745a2d9f0520c3a40e53c9dea`.
+- Exact-head CI run [52448440013](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448440013) passed all four jobs on `2bc110e098959d7537ebc36f7eae5655bbd44d81`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
+- The later design-documentation updates on the current head have triggered new CI; exact-head validation for `126203abd63635f745a2d9f0520c3a40e53c9dea` must be checked separately before claiming the latest head is validated.
+- Earlier exact-head run [52448394364](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448394364) passed all four jobs on `99df24c4922c54a2750a6e2724cfafa1395e7ba9`.
+
 
 ## Implemented and live-confirmed v1
 
@@ -28,6 +29,7 @@
 - Structural review now explicitly distinguishes schema-level integral-number acceptance from stricter runtime integer validation, including omission `count`.
 
 - The latest schema review added concrete positive/negative v2 instance vectors in `docs/TESTING.md` and a reproducible benchmark protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`. Structural schema validation, runtime arithmetic/failure-cause validation, and performance benchmarking remain unexecuted gates.
+- A dependency review found that `requirements_test.txt` currently installs `jsonschema` without its optional format extras. A `FormatChecker()` alone may not activate the RFC 3339 date-time checker. The test gate now explicitly requires the optional format implementation (or direct validator dependency) and a negative control proving impossible calendar dates are rejected. This is a design/test-plan finding only; dependency files and executable tests have not been changed.
 - Required before implementation: Draft 2020-12 schema meta-validation; positive/negative schema-instance tests with `FormatChecker`; runtime parity tests for numeric edge cases, arithmetic, and omission reason/status; benchmark; explicit design sign-off.
 
 ## Approval and safety boundaries
