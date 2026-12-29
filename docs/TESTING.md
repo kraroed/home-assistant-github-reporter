@@ -199,3 +199,10 @@ These tests validate the structural schema artifact only. They do not implement 
 
 ## Runtime schema-v2 validation tests
 The runtime validator now has a separate test module covering exact schema-pair dispatch, disabled/collected/failed status behavior, strict Python integer counts, boolean and integral-float rejection, the provisional 20,000 bound, arithmetic consistency, closed objects, ordered coverage, duplicate JSON keys, and v1 serialization-byte compatibility. These tests do not cover the collector, service option, builder mapping of typed failure results, or v2 upload path; those remain separate gates.
+
+
+## Schema v2 builder, collector, and service tests
+
+The next implementation slice adds separate v2 report construction and a typed aggregate collector. Collector tests cover empty and mixed state sets, preflight count mismatch, malformed state values, state-property exceptions, preflight exceptions, and the over-cap no-enumeration guarantee. Builder tests prove each typed outcome maps directly to its matching coverage/omission state. Service tests cover schema-v2 default generation and reject non-boolean opt-in values. The opt-out path is tested to avoid both state preflight and enumeration.
+
+These tests do not establish live Home Assistant validation or performance. The 20,000 cap remains provisional pending the documented benchmark protocol on both supported Core versions. Upload path routing remains a separate gate.

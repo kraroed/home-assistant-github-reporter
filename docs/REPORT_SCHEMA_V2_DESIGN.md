@@ -135,3 +135,7 @@ The user explicitly approved this design on 2026-12-29. The first implementation
 ## Typed collector outcome clarification — 2026-12-29
 
 The collector/report-builder boundary is a closed tagged outcome: aggregate counts on success, or one of the controlled `record_limit` / `source_error` failures. The builder maps the failure variant directly to the corresponding report coverage and omission. It must not infer or reconstruct failure causes from exception text or partial counts. Runtime validation checks the report-level status/omission contract; unit tests must separately prove that the builder preserves the actual typed collector outcome. This clarification does not change the v2 schema or authorize implementation.
+
+
+## Implementation reconciliation — builder, collector, and service
+The current draft PR #8 now includes a separate v2 report builder, a typed aggregate-only collector, and the explicit per-report boolean opt-in (default false). The collector's preflight and enumeration calls are adjacent with no await/yield between them; over-cap requests do not enumerate. It reads only the `.state` scalar and maps typed outcomes directly into report coverage and omissions. Automated tests have been added; exact-head CI for this slice is pending. Upload version routing and the two-Core performance benchmark remain outstanding. The 20,000-state cap is still provisional.

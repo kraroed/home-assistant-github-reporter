@@ -122,3 +122,17 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Added runtime dispatch, v2 branch, numeric, arithmetic, duplicate-key, and v1 byte-regression tests.
 - [ ] Exact-head CI and actual test outcomes pending. The provisional cap remains unbenchmarked.
 - [ ] Report builder, typed collector, explicit opt-in service, and upload version path dispatch remain future implementation gates.
+
+
+## V2 aggregate collection and report-generation implementation — 2026-12-29
+
+- [x] Latest verified parent head `210609f3a9e477b16dbb3ac572dc0cbc78b53069` passed exact-head CI run [52451355004](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52451355004), all four jobs.
+- [x] Added separate `report_builder_v2.py`; the existing v1 builder and compatibility adapter remain in place.
+- [x] Added typed collector outcomes: aggregate success, `record_limit`, and `source_error`. The collector performs count preflight first, refuses enumeration above the provisional cap, and calls enumeration without an intervening await/yield.
+- [x] Collector reads only each state's `.state` scalar, classifies only unavailable/unknown/other, checks enumerated count, and discards all partial counts on malformed values, mismatches, or exceptions.
+- [x] Added per-invocation `include_entity_health_summary` service input, strict boolean validation, default false, and service metadata. The opt-out path does not invoke preflight or enumeration.
+- [x] Added tests for aggregate classification, zero states, over-cap no-enumeration, malformed/mismatched state lists, source failures, typed builder mapping, v1 adapter compatibility, and strict opt-in input.
+- [ ] The new implementation commit and its tests require exact-head CI; no pass is claimed yet.
+- [ ] Upload routing remains v1-only pending the separate fixed schema-version-to-path implementation and zero-network invalid-report tests.
+- [ ] The 20,000-state cap remains provisional until benchmarked at 0, 1,000, 10,000, and 20,000 on HA Core 2026.11.0 and 2026.12.4; 20,001 remains a correctness gate.
+- No HA runtime configuration/restart or real report upload is authorized. PR #8 remains draft/open/unmerged.

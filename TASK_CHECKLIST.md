@@ -111,3 +111,16 @@
 - [ ] Implement v2 report builder and typed aggregate collector separately.
 - [ ] Implement explicit per-report opt-in service and fixed upload version mapping.
 - [ ] Benchmark cap on both Core versions before finalizing 20,000.
+
+
+## V2 builder, aggregate collector, and opt-in service implementation
+- [x] Add separate v2 report builder; preserve the v1 builder and v1 adapter.
+- [x] Add closed typed collector outcomes for aggregate success, record_limit, and source_error.
+- [x] Enforce count preflight before enumeration; above-cap requests never call async_all.
+- [x] Keep preflight and async_all adjacent without an intervening await/yield.
+- [x] Read only state.state, classify unavailable/unknown/other, verify enumerated count, and fail closed without partial counts.
+- [x] Add strict per-report include_entity_health_summary boolean, default false; opt-out avoids preflight and enumeration.
+- [x] Add collector, builder, adapter, and service tests.
+- [ ] Verify exact-head CI for this implementation commit.
+- [ ] Implement fixed v1/v2 upload path dispatch and zero-network invalid-input tests.
+- [ ] Benchmark 0, 1,000, 10,000, and 20,000 states on both supported HA Core versions; test 20,001 without enumeration. Keep 20,000 provisional until recorded.

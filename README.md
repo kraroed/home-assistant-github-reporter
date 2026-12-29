@@ -36,7 +36,7 @@ A reviewed design proposes schema v2 for future reports, with a per-report opt-i
 
 The proposed 20,000-state cap is provisional and requires benchmarks on HA Core 2026.11.0 and 2026.12.4 using the reproducible protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`. The v2 schema artifact still requires Draft 2020-12 meta-validation and the concrete positive/negative instance vectors in `docs/TESTING.md`. Runtime validation must also enforce strict integer representation, arithmetic consistency, and omission reason/status consistency. Existing v1 validation, serialization, and `/v1/` upload paths must remain compatible.
 
-The user approved the consolidated design. Structural schema validation and runtime schema dispatch/validation are implemented on the current draft PR branch; CI is pending for the latest runtime-validation commit. The v2 report builder, typed collector, per-report opt-in service, upload version routing, and two-Core cap benchmark remain outstanding.
+The user approved the consolidated design. Structural schema validation, runtime schema dispatch/validation, a separate v2 report builder, a typed aggregate collector, and the strict per-report opt-in service are implemented on draft PR #8. The latest verified exact-head CI checkpoint is recorded in CURRENT_STATUS.md. Version-aware upload routing and the two-Core cap benchmark remain outstanding.
 
 ## CI and current repository checkpoint
 
