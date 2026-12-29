@@ -63,6 +63,7 @@ The implemented local-only report-generation service is documented in [docs/LOCA
 - Data sources: docs/DATA_SOURCES.md
 - Testing: docs/TESTING.md
 - Current status: CURRENT_STATUS.md
+- Development workflow and mandatory response handoff: DEVELOPMENT_WORKFLOW.md
 
 ## Marketplace installation status
 
