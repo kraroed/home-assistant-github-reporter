@@ -9,7 +9,7 @@ This catalog distinguishes candidates from supported/implemented sources. A sour
 - **Tested:** automated tests cover provider and privacy boundary.
 - **Live-confirmed:** user verified in a real HA installation.
 
-All sources are currently **Candidate** unless explicitly updated below.
+The Core-metadata source is **Implemented** and **Live-confirmed**. All other source groups remain **Candidate** unless explicitly updated below. The aggregate entity-health proposal is **Specified** only; it is not implemented or live-confirmed.
 
 ## Candidate source groups
 
@@ -27,7 +27,7 @@ All sources are currently **Candidate** unless explicitly updated below.
 | Custom integration adapters | Explicit provider-defined diagnostic summary | Disabled until user enables adapter | Common schema, limits, redaction and review cannot be bypassed |
 
 ## First diagnostic source proposal
-The Core-metadata-only pipeline is now implemented and live-confirmed. The next proposed source is the narrow, per-report opt-in `entity_health_summary`, specified in [`ENTITY_HEALTH_SUMMARY_SOURCE.md`](ENTITY_HEALTH_SUMMARY_SOURCE.md). It would report only total/unavailable/unknown/other counts, without domain or entity identifiers, names, values, or attributes. It is **not implemented**; schema v1 remains unchanged. A schema-v2 design and compatibility plan are required before coding.
+The Core-metadata-only pipeline is now implemented and live-confirmed. The next proposed source is the narrow, per-report opt-in `entity_health_summary`, specified in [`ENTITY_HEALTH_SUMMARY_SOURCE.md`](ENTITY_HEALTH_SUMMARY_SOURCE.md). It would report only total/unavailable/unknown/other counts, without domain or entity identifiers, names, values, or attributes. It is **not implemented**; schema v1 remains unchanged. The provisional design proposes a 20,000-state cap with count-only preflight before enumeration; this limit is not benchmark-validated. A reviewed schema-v2 contract and v1 compatibility plan are required before coding.
 
 Do not implement Supervisor/OS details until the supported interface and compatibility behavior are confirmed. Do not claim that all platform fields are always available.
 
