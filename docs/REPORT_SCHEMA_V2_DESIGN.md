@@ -143,3 +143,7 @@ The current draft PR #8 now includes a separate v2 report builder, a typed aggre
 
 ## Upload routing implementation and CI checkpoint
 The fixed version map is implemented: validated schema v1 documents retain the `v1` storage partition, and schema v2 documents use `v2`. Validation and serialization precede any network call; invalid or unknown schema pairs are covered by zero-network tests. Exact-head CI run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four required jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`. The 20,000-state cap remains provisional pending the separate two-Core benchmark.
+
+
+## Benchmark harness implementation
+A manually dispatched workflow now implements the documented protocol on HA Core 2026.11.0 and 2026.12.4. It measures real StateMachine populations at 0, 1,000, 10,000, and 20,000, uses two warm-ups and ten measured repetitions, records separate phase timings and peak additional memory, and uploads raw JSON artifacts. A 20,001-state check patches enumeration to fail if invoked and requires the typed `record_limit` outcome. The benchmark is excluded from normal CI and has not yet been run; the 20,000 cap remains provisional pending artifact review.

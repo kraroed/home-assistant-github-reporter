@@ -89,3 +89,7 @@ PR #8 now adds a separate v2 builder, a closed typed aggregate collector, and a 
 
 ## V2 upload routing and CI checkpoint — 2026-12-29
 The v2 builder, typed collector, per-report opt-in, and fixed v1/v2 upload routing are implemented on draft PR #8. Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`. The remaining performance gate is the reproducible two-Core benchmark; the 20,000 cap stays provisional until measurements and 20,001 correctness checks are recorded.
+
+
+## Two-Core benchmark harness — ready for manual execution
+A dedicated `workflow_dispatch` workflow now benchmarks the real Home Assistant StateMachine on both supported Core pins. It records raw timing repetitions and memory artifacts without fixed performance thresholds, and verifies the 20,001 no-enumeration path. Ordinary CI skips this benchmark. The workflow has not yet been run; cap finalization remains blocked on artifact review.

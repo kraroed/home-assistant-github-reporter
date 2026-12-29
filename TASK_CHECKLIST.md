@@ -135,3 +135,13 @@
 - [x] Added collector, builder, service, and upload path regression tests.
 - [x] Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on b0a1e470469cb320c70222f721d4a63c2d3a0a9a.
 - [ ] Benchmark 0, 1,000, 10,000, and 20,000 states on HA Core 2026.11.0 and 2026.12.4; test 20,001 without enumeration. Do not finalize the 20,000 cap until results are recorded.
+
+
+## Two-Core benchmark harness
+- [x] Add manual workflow matrix for HA Core 2026.11.0 and 2026.12.4.
+- [x] Measure 0, 1,000, 10,000, and 20,000 real StateMachine states after two warm-ups, with ten raw repetitions per size.
+- [x] Record preflight, enumeration, aggregation, end-to-end median/maximum, peak additional memory, runner/Python/Core/commit metadata.
+- [x] Add 20,001 over-cap correctness test proving async_all is not called.
+- [x] Keep the benchmark out of ordinary CI; manual workflow only.
+- [ ] Run the manual workflow and retrieve both artifacts.
+- [ ] Review results and decide whether the provisional 20,000 cap is acceptable; synchronize schema and documentation if it changes.

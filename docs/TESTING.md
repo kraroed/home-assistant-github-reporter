@@ -210,3 +210,7 @@ These tests do not establish live Home Assistant validation or performance. The 
 
 ## Exact-head v2 implementation CI
 Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on commit `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`: Home Assistant validation, HACS validation, and Python test suites on HA Core 2026.11.0 and 2026.12.4. This includes the v2 collector, builder, service opt-in, and upload-routing tests. Performance benchmarking remains a separate gate and is not covered by this CI result.
+
+
+## Manual two-Core entity-health benchmark
+Run GitHub Actions → **Entity health benchmark** → **Run workflow**. The workflow matrix installs HA Core 2026.11.0 and 2026.12.4, creates real state-machine entries at 0, 1,000, 10,000, and 20,000, performs two warm-ups and ten measured repetitions, and uploads one JSON artifact per Core version. Each artifact contains raw timings for preflight, enumeration, aggregation, and end-to-end collection, plus peak additional memory and environment metadata. The workflow separately creates 20,001 states and proves enumeration is not called. It enforces correctness only, not timing thresholds. Ordinary pytest skips this manual benchmark test. The cap remains provisional until both artifacts are reviewed.

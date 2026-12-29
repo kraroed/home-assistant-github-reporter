@@ -145,3 +145,13 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Implemented fixed schema-pair upload routing: v1 remains under `/v1/`; v2 uses `/v2/`. Report validation and serialization still occur before HTTP access. Added v2 path and unknown-version zero-network tests.
 - [ ] Benchmark 0, 1,000, 10,000, and 20,000 states on both supported Core versions; test 20,001 as a no-enumeration correctness gate. The 20,000 cap remains provisional.
 - PR #8 remains open, draft, and unmerged. No HA runtime change/restart or report upload was performed.
+
+
+## Reproducible benchmark harness — 2026-12-29
+
+- [x] Added a separate manually dispatched GitHub Actions workflow `.github/workflows/entity-health-benchmark.yml` with a matrix for HA Core 2026.11.0 and 2026.12.4.
+- [x] Added a real Home Assistant StateMachine benchmark for 0, 1,000, 10,000, and 20,000 states, two warm-ups, ten measured repetitions, separate preflight/enumeration/aggregation/end-to-end timings, and peak additional memory.
+- [x] Added a 20,001-state correctness check that patches enumeration to fail if called and requires the typed `record_limit` outcome.
+- [x] Benchmark output records environment metadata and raw repetitions as downloadable GitHub Actions artifacts. Timing thresholds are not enforced.
+- [ ] The manual workflow has not yet been run; no performance measurements are claimed. The 20,000-state cap remains provisional.
+- The benchmark test is skipped in ordinary pytest runs and executes only when the dedicated manual workflow sets `RUN_ENTITY_HEALTH_BENCHMARK=1`.

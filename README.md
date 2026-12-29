@@ -51,3 +51,7 @@ This repository reports Home Assistant data only. It is not a generic reporting 
 ## Safety
 
 No report upload occurs automatically on startup or during report generation. Do not share GitHub tokens in chat. Do not enable a new data source or upload a report without reviewing the exact data and obtaining explicit approval.
+
+
+### Reproducible v2 collection benchmark
+A separate manual GitHub Actions workflow benchmarks the real Home Assistant StateMachine at 0, 1,000, 10,000, and 20,000 states on both supported Core versions. It records raw timings and memory as artifacts and checks that 20,001 states are rejected without enumeration. It does not run as part of ordinary CI. Use GitHub Actions → **Entity health benchmark** → **Run workflow** to produce the two benchmark artifacts. Until those artifacts are reviewed, the 20,000 cap remains provisional.
