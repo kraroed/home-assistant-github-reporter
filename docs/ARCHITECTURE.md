@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** integration foundation implemented on `feature/integration-foundation`; report schema v1 is specified on `docs/report-schema-v1`. Report collection, serialization, and upload do not exist yet.
+**Status:** integration foundation and report schema v1 contract are implemented on their stacked draft branches. PR #4 adds an isolated runtime validator and deterministic serializer with independent schema tests. Report collection and upload do not exist yet.
 
 ## Implemented foundation
 
@@ -70,7 +70,7 @@ The first version is intentionally JSON-only and metadata-only:
 - Bounded omission counters using controlled reason codes.
 - No free-text fields, extension maps, or arbitrary attributes.
 
-Schema v1 permits only the `core_metadata` source. Additional providers require a reviewed schema change or a new schema version; they cannot introduce new source IDs or data fields silently. Every object rejects unknown properties. The final UTF-8 JSON payload is capped at 256 KiB. The schema and contract specify behavior; no runtime validator or serializer is implemented yet.
+Schema v1 permits only the `core_metadata` source. Additional providers require a reviewed schema change or a new schema version; they cannot introduce new source IDs or data fields silently. Every object rejects unknown properties. The final UTF-8 JSON payload is capped at 256 KiB. The runtime validator and deterministic serializer are implemented in `custom_components/github_reporter/report.py` on PR #4. They remain isolated from Home Assistant startup and GitHub transport; no collector or uploader exists.
 
 ## Data flow
 
@@ -112,3 +112,16 @@ Schema v1 permits only the `core_metadata` source. Additional providers require 
 - Whether private-only destinations are mandatory for the first release or public destinations can be supported safely with a strong disclosure gate.
 - First report path/rotation model and local upload-history retention.
 - Schedule model and event sources for later phases.
+
+
+## Implemented report v1 validation layer
+
+The pure module `custom_components/github_reporter/report.py` now implements:
+- Exact-key validation for the root, nested version objects, coverage records, and omission records.
+- Fixed schema identifier/version, UUIDv4 report ID, UTC timestamp shape and calendar validation.
+- Version string limits, source/status/reason allowlists, unique source IDs, unique omission pairs, and strict bounded integer counts.
+- JSON parsing with duplicate object-key rejection.
+- Deterministic compact UTF-8 serialization with stable key ordering and non-finite values disabled.
+- Final encoded payload-size enforcement.
+
+The module is deliberately isolated: it does not access Home Assistant objects, config entries, network clients, or GitHub. Integration setup does not call it. It is not a collector, report factory, service, or uploader. Automated tests are in `tests/test_report.py`; exact-head CI evidence is recorded in `CURRENT_STATUS.md` after completion.

@@ -1,6 +1,6 @@
 # Home Assistant report schema v1
 
-**Status:** normative design contract; runtime model, validator, collector, serializer, and uploader are not implemented.
+**Status:** normative design contract. The isolated runtime validator and deterministic serializer are implemented; report collection and upload are not implemented.
 
 Machine-readable schema: [`docs/schemas/report-v1.schema.json`](schemas/report-v1.schema.json), JSON Schema draft 2020-12.
 
@@ -12,7 +12,7 @@ Schema v1 is the smallest useful report contract for validating the end-to-end r
 urn:github:kraroed:home-assistant-github-reporter:report:1
 ```
 
-The integer `schema_version` is `1`. Consumers must reject an unknown identifier or version rather than guessing. A breaking change to field meaning, required fields, allowed values, or privacy boundary requires a new schema version. Additive fields are not implicitly compatible: v1 objects are closed and reject unknown properties.
+The `schema_version` is the JSON number `1`. Under JSON Schema Draft 2020-12, `type: integer` includes mathematically integral JSON numbers such as `1.0`; booleans and non-integral numbers are not valid versions. Consumers must reject an unknown identifier or version rather than guessing. A breaking change to field meaning, required fields, allowed values, or privacy boundary requires a new schema version. Additive fields are not implicitly compatible: v1 objects are closed and reject unknown properties.
 
 ## Allowed document
 

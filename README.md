@@ -2,7 +2,7 @@
 
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
-**Development status:** early foundation. No report collection or upload capability is implemented yet.
+**Development status:** early foundation plus isolated report schema v1 validation/serialization. Report collection and upload are not implemented.
 
 ## Scope
 
@@ -15,11 +15,11 @@ This project reports Home Assistant data only. Multiple GitHub destinations may 
 - Requires the authenticated GitHub account to have push access to the selected private repository. GitHub's read-only repository metadata response does not prove that the fine-grained token has Contents: write; the first actual upload will verify that token scope.
 - Stores the token in config-entry data and destination preferences in options.
 - Does not make a GitHub request on Home Assistant startup.
-- Does not collect, serialize, or upload Home Assistant data.
+- Does not collect or upload Home Assistant data. The standalone schema validator/serializer is not wired into startup or an upload path.
 
 ## Report contract
 
-A strict, minimal JSON report schema v1 is documented in [docs/REPORT_SCHEMA.md](docs/REPORT_SCHEMA.md), with a machine-readable [JSON Schema](docs/schemas/report-v1.schema.json). This is a specification only; report generation and upload are not implemented. Version 1 contains only minimal version metadata, source coverage, and bounded omission metadata.
+A strict, minimal JSON report schema v1 is documented in [docs/REPORT_SCHEMA.md](docs/REPORT_SCHEMA.md), with a machine-readable [JSON Schema](docs/schemas/report-v1.schema.json). The isolated standard-library runtime validator and deterministic serializer are implemented on draft PR #4, with independent Draft 2020-12 schema tests. No Home Assistant data collector or upload path is implemented. Version 1 contains only minimal version metadata, source coverage, and bounded omission metadata.
 
 ## Installation for development
 

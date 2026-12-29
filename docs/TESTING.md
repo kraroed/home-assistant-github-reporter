@@ -78,3 +78,23 @@ The HACS job is intentionally skipped while this repository remains private; thi
 
 ## Live test evidence
 Record HA Core/OS versions, integration version/commit, destination visibility, explicitly enabled sources, exact action, upload result, and report schema version. Do not include credentials or actual private diagnostic contents in the public repository docs. Distinguish CI and mocked API tests from live Home Assistant behavior.
+
+
+## Executable report v1 validator tests
+
+The pure validator and serializer are implemented in `custom_components/github_reporter/report.py`; tests are in `tests/test_report.py`. The module uses only the Python standard library and is not connected to Home Assistant runtime or GitHub transport.
+
+Current test coverage includes:
+- Valid minimal report and every allowed coverage status.
+- Every omission reason.
+- Unknown fields at root and nested levels.
+- Unsupported schema identity/version (including boolean and non-integral numeric versions), malformed/non-v4 UUID, invalid and non-UTC timestamps.
+- Invalid version strings, duplicate source IDs, duplicate omission pairs, and invalid omission counts including booleans/floats.
+- Duplicate keys in incoming JSON.
+- Deterministic compact UTF-8 serialization and round-trip parsing.
+- Exact payload limit acceptance and one-byte-over-limit rejection.
+- JSON Schema artifact passes Draft 2020-12 meta-validation and format-aware validation; integral numeric version representations follow JSON Schema integer semantics.
+
+The PR #4 exact-head CI result must be recorded only after the latest branch SHA completes. PR #3 run `52382455049` passed on its own exact head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`; that run does not validate PR #4 implementation.
+
+Independent Draft 2020-12 schema validation is included in the test suite through the test-only `jsonschema` dependency. The runtime package remains standard-library-only.

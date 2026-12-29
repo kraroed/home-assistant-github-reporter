@@ -19,7 +19,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Specify explicit top-level, source, and omission-reason allowlists for v1.
 - [x] Specify field bounds, strict unknown-field rejection, and 256 KiB serialized payload cap.
 - [x] Specify privacy exclusions and adversarial schema/serialization test cases.
-- [ ] Implement and execute schema validation and strict serialization tests.
+- [x] Implement and execute schema validation and strict serialization tests (independent JSON Schema test suite; latest corrective CI pending).
 - [ ] Define redaction behavior for future text-bearing sources and test it.
 - [x] Add initial GitHub owner/repository and path validation.
 - [ ] Define API rate-limit, retry/backoff, idempotency, and upload-history behavior.
@@ -37,11 +37,11 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 
 ## Reporting engine
 - [x] Document schema-versioned JSON envelope v1.
-- [ ] Implement strict version-1 model/validator from the checked-in JSON Schema.
+- [x] Implement strict version-1 runtime validator from the checked-in JSON Schema contract.
 - [ ] Implement bounded collection interface and provider contracts.
 - [ ] Implement redaction before serialization for any future text-bearing provider.
-- [ ] Implement deterministic UTF-8 JSON serialization.
-- [ ] Implement 256 KiB payload cap and bounded omission metadata.
+- [x] Implement deterministic UTF-8 JSON serialization.
+- [x] Implement 256 KiB payload cap and bounded omission metadata.
 - [ ] Implement deterministic paths and idempotent upload.
 - [ ] Verify uploaded content without exposing credentials.
 - [ ] Implement local delivery history and retention.
@@ -62,9 +62,48 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add CI workflow for Python tests, hassfest, and conditional HACS validation.
 - [x] Pass Python tests and hassfest on PR #2 exact head `f7e80be63339a0d6fd9976c0e0ad50236ed8894b` (run `52381703725`).
 - [x] Record HACS as skipped while repository is private; do not describe it as passed.
-- [ ] Add executable schema validation, serializer, boundary, and adversarial privacy tests.
+- [x] Add executable schema validation, serializer, boundary, and adversarial privacy tests (corrective exact-head CI pending).
 - [ ] Run HACS validation after the repository becomes public; do not change repository visibility just to satisfy CI.
 - [ ] Install on user's HA OS and validate initial disabled/no-upload behavior.
 - [ ] Validate private test-repository report upload after implementation and explicit approval.
 - [ ] Prepare release notes and exact tag/manifest version check.
 - [ ] Obtain explicit approval before merge and release.
+
+
+## Report schema v1 implementation update
+- [x] Add isolated strict runtime validator for report schema v1.
+- [x] Add duplicate JSON object-key rejection when parsing report JSON.
+- [x] Add deterministic UTF-8 JSON serializer with non-finite numbers rejected.
+- [x] Enforce final serialized payload byte ceiling.
+- [x] Add validator tests for allowlists, enums, UUID/timestamp rules, duplicates, count bounds, and payload boundary.
+- [x] Add tests confirming the checked-in JSON Schema artifact is parseable and has closed-object/version constraints.
+- [ ] Pass Python tests and Home Assistant validation on PR #4's latest exact head.
+- [x] Reconcile implementation and tests with the JSON Schema using independent Draft 2020-12 conformance and format checks (corrective exact-head CI pending).
+- [ ] Implement a typed Core metadata provider and report construction factory; keep it separate from integration startup.
+- [ ] Wire no automatic collection or upload; manual generation/upload remains a later milestone.
+
+
+## PR #4 CI and schema parity follow-up
+- [x] PR #4 exact-head workflow run `52383205414`: Python tests passed and Home Assistant validation passed.
+- [x] Record HACS validation as skipped while repository remains private; not a pass.
+- [x] Align runtime timestamp maximum length with the JSON Schema's 40-character bound.
+- [x] Require integer type for `schema_version` in the JSON Schema, in addition to the constant value.
+- [x] Add independent JSON Schema Draft 2020-12 meta-validation and format-aware contract tests using a test-only dependency.
+- [ ] Pass CI on the new schema-parity commit's exact head.
+- [ ] Implement and test the typed Core metadata report builder, still isolated from integration startup and all upload paths.
+
+
+## PR #4 JSON Schema integer semantics correction
+- [x] Diagnose run `52384057375`: one test incorrectly expected JSON Schema to reject numeric `1.0`.
+- [x] Align runtime validator with Draft 2020-12 integer semantics for numeric value 1; continue rejecting booleans and non-integral values.
+- [x] Test integral numeric version acceptance and non-integral version rejection in both schema and runtime validator.
+- [x] Clarify schema contract and testing documentation.
+- [ ] Pass CI on the correction's exact PR head.
+
+
+## Latest exact-head CI gate
+- [x] Diagnose prior run `52384057375`: schema test incorrectly expected JSON Schema to reject integral numeric `1.0`.
+- [x] Align runtime behavior and tests with Draft 2020-12 integer semantics.
+- [x] Reconcile current status and architecture documentation with implemented validator/serializer.
+- [ ] Pass run `52384348811` on PR #4 head `677fc77a0df81de7d531e2492c140e37ad9ea58e`.
+- [ ] After CI passes, implement the typed Core metadata provider and report factory in isolation; do not connect to setup, automatic collection, or upload.
