@@ -66,6 +66,7 @@ The proposed maximum is **20,000 tracked states** per invocation. This is a prov
 4. Read only each returned state's `.state` scalar. Compare only with Home Assistant's `STATE_UNAVAILABLE` and `STATE_UNKNOWN` constants; all other valid strings count as other.
 5. Require each state scalar to be a string and require the enumerated list length to match the preflight count. Any malformed state, mismatch, or exception discards all counts and fails closed.
 6. The collector returns only typed aggregate counts or a controlled failure result. It has no report-builder or GitHub responsibilities.
+7. Model the collector result as a closed tagged outcome: successful aggregate counts, `record_limit`, or `source_error`. The report builder must map the failure variant directly to the matching coverage/omission representation; it must not infer the reason from exception text, counters, or a generic failed status. The runtime validator independently rejects any contradictory status/omission combination.
 
 Never read or emit entity IDs, domains, object IDs, friendly names, attributes, timestamps, context, registry/device/config-entry information, or any per-entity data. Do not log state values or entity details. Do not use REST/WebSocket, Recorder, SQL, history, or state mutation. Discard per-entity references after aggregation.
 
@@ -129,3 +130,8 @@ No per-domain breakdown, integration attribution, selected entities, entity/devi
 ## 9. Approval state
 
 This is a design baseline only. No v2 code, schema validator, collector, service option, or runtime behavior is implemented. The separate one-time authorization for the earlier v1 report upload has been consumed; any later upload, retry, test write, or publication requires fresh explicit approval. No Home Assistant configuration change or restart is authorized.
+
+
+## Typed collector outcome clarification — 2026-12-29
+
+The collector/report-builder boundary is a closed tagged outcome: aggregate counts on success, or one of the controlled `record_limit` / `source_error` failures. The builder maps the failure variant directly to the corresponding report coverage and omission. It must not infer or reconstruct failure causes from exception text or partial counts. Runtime validation checks the report-level status/omission contract; unit tests must separately prove that the builder preserves the actual typed collector outcome. This clarification does not change the v2 schema or authorize implementation.
