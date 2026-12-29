@@ -1,3 +1,12 @@
+## Brand asset and CI follow-up — 2026-12-28
+- [x] Create and add `custom_components/github_reporter/brand/icon.png` (256×256 transparent PNG).
+- [x] Create and add `custom_components/github_reporter/brand/icon@2x.png` (512×512 transparent PNG).
+- [x] Keep the artwork independent of Home Assistant's own logo/branding.
+- [ ] Confirm the HACS brand validation check passes on a public-repository PR run.
+- [ ] Set repository description and valid topics in GitHub repository settings; the connected GitHub actions do not expose these settings.
+- [ ] Resolve GitHub license detection after an approved default-branch distribution path makes the existing MIT `LICENSE` visible on `main`.
+- [ ] Reconcile exact-head CI after all documentation changes; run `52422915209` on icon commit `965c6c6292ce0833000aba0d7aa1e0f7c8264106` was queued at last check.
+
 ## Public HACS validation follow-up — 2026-12-28
 - [x] Verify repository visibility is public.
 - [x] Recheck PRs #1–#7: all open, draft, and unmerged.
