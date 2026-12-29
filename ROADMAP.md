@@ -1,5 +1,11 @@
 # Roadmap
 
+## Authoritative roadmap checkpoint — 2026-12-29
+
+The implementation phases through the current reporting pipeline are integrated on public `main`; PRs #1–#7 are merged. Current head: `aab32bb8155d9da2d051c7001c1cb26f85ee8dad`. Exact-head CI [52445250456](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52445250456) passed all four jobs: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4. Marketplace installation, private destination configuration, schema-v1 local generation, and one manually authorized upload with independent GitHub verification are confirmed. The single upload approval is consumed; any further write to the private report repository requires fresh explicit approval.
+
+**Current next milestone: design review only — aggregate entity-health source for schema v2.** No source provider or schema-v2 support is implemented. The proposed per-report opt-in defaults off. The proposed 20,000-state maximum is provisional and must be benchmarked; preflight must use the count-only state-machine API and reject over-limit installations before calling `async_all()`. Preserve schema-v1 validation and upload compatibility. No HA runtime change/restart, release, catalog submission, or private report-repository write is authorized. Earlier phase notes below are historical implementation snapshots and are superseded wherever they conflict with this checkpoint.
+
 This is a quality-gated roadmap, not a deadline commitment. Each phase advances only after its acceptance checks pass.
 
 ## Phase 0 — Project handbook and scope
