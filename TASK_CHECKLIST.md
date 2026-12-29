@@ -359,7 +359,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 ## Marketplace installation readiness — 2026-12-28
 - [x] Confirm root `README.md`, `hacs.json`, and `info.md` exist on PR #7's feature branch.
 - [x] Confirm exactly one integration directory exists under `custom_components/` and its manifest contains required identity/version metadata.
-- [x] Confirm PR #7 latest exact-head CI run `52411498612` passed Home Assistant validation and both Python matrix legs.
+- [x] Confirm PR #7 exact-head CI run `52412006324` passed Home Assistant validation and both Python matrix legs.
 - [x] Document Marketplace Add from link requirements separately from general catalog inclusion in `docs/MARKETPLACE_READINESS.md`.
 - [ ] Prepare approved Home Assistant brand icon and complete brand registration/validation.
 - [ ] Set an accurate GitHub repository description and relevant topics after approval.
@@ -370,3 +370,15 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Add the repository through Home Assistant Marketplace → Add from link and install only after the above gates pass.
 - [ ] Only after installation, perform mobile Actions-editor validation without executing the upload service.
 - [ ] Treat a full GitHub release and `hacs/default` catalog submission as a separate optional milestone requiring explicit approval.
+
+
+## PR #7 Marketplace-readiness documentation — exact-head CI closure (2026-12-28)
+- [x] Complete Marketplace readiness documentation for Add from link versus general catalog inclusion.
+- [x] Pass exact-head CI run [52412006324](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52412006324) on head `3ffbf53442f3f7bc868b24f74120a564f9a04dda`.
+- [x] Home Assistant validation passed.
+- [x] Python tests passed on HA Core 2026.11.0 and 2026.12.4.
+- [x] HACS validation was skipped because the repository is private; it is not counted as passed.
+- [ ] Prepare an approved Home Assistant brand asset and validate its registration requirements.
+- [ ] Obtain explicit approval before changing repository description/topics, visibility, or default-branch content.
+- [ ] Do not request mobile Actions-editor validation until Marketplace installation is available.
+- [ ] Keep PRs #1–#7 open, draft, and unmerged; no HA installation or real GitHub upload without separate approval.
