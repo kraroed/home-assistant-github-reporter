@@ -396,3 +396,12 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Verify Marketplace catalog brand preview uses assets from the latest release of catalog integrations; this is distinct from installing a custom repository by link.
 - [ ] Create and review original transparent, trimmed PNG brand assets: `icon.png` 256×256 and `icon@2x.png` 512×512; optional logo and dark-mode variants.
 - [ ] Add assets to `custom_components/github_reporter/brand/` only after approval; do not use Home Assistant's logo or branded imagery.
+
+
+## PR #7 exact-head CI — 2026-12-28
+- [x] Verify latest PR #7 head `e435449e9eb936534d92ed1c42a7c51393e8d350` completed workflow run [52414075838](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52414075838).
+- [x] Home Assistant validation passed.
+- [x] Python tests passed on HA Core 2026.11.0 and 2026.12.4.
+- [x] Record HACS validation as skipped (private repository), not passed.
+- [x] Recheck PRs #1–#7: all remain open, draft, and unmerged.
+- [ ] Continue Marketplace distribution preparation; no public visibility, default-branch changes, merges, or releases without explicit approval.
