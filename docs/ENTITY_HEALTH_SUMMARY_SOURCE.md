@@ -1,6 +1,6 @@
 # Proposed source: aggregate entity health summary
 
-**Status: Proposed design only.** This document does not authorize or claim implementation. Schema v1 remains unchanged and continues to allow only `core_metadata`. No Home Assistant runtime changes, collection, upload, or private-repository writes are part of this design step.
+**Status: Proposed design only; consolidated contract:** See [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2_DESIGN.md) for the reviewed envelope, dispatch, payload/omission matrix, service, collector, compatibility, and acceptance contract. This document does not authorize or claim implementation. Schema v1 remains unchanged and continues to allow only `core_metadata`. No Home Assistant runtime changes, collection, upload, or private-repository writes are part of this design step.
 
 ## Goal
 
@@ -105,3 +105,10 @@ Therefore the earlier phrase “schema-version agnostic at the transport layer�
 ## Explicit non-goals
 
 No per-domain breakdown, integration attribution, entity/device identifiers, names, values, attributes, registry joins, user-selected entity export, logs, Recorder/history, health scoring, repair suggestions, or automatic remediation. This is a narrow aggregate diagnostic only.
+
+
+## Design decision reconciliation — 2026-12-29
+
+The reviewed baseline selects schema v2 for all newly generated reports, including opt-out reports where entity-health coverage is `disabled`. Existing v1 reports remain valid and retain `/v1/` upload paths. Exact `(schema_id, schema_version)` dispatch is required. The proposed 20,000-state cap remains provisional pending benchmark evidence on both supported Core versions. This proposal remains unimplemented; no runtime changes or uploads are authorized by this document.
+
+See [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2_DESIGN.md) and [`schemas/report-v2.schema.json`](schemas/report-v2.schema.json) for the consolidated contract and structural schema.
