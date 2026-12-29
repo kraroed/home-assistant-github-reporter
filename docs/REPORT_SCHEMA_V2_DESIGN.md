@@ -1,0 +1,116 @@
+# Schema v2 design contract
+
+**Status: reviewed design baseline; not implemented.** This document is the consolidated design contract for schema v2 and the proposed `entity_health_summary` source. It does not authorize code changes, Home Assistant runtime changes, a restart, or a report upload. Schema v1 remains implemented and unchanged.
+
+## 1. Versioning and compatibility
+
+- V1 identity: `urn:github:kraroed:home-assistant-github-reporter:report:1`, version `1`.
+- V2 identity: `urn:github:kraroed:home-assistant-github-reporter:report:2`, version `2`.
+- Dispatch on the exact pair `(schema_id, schema_version)`. Missing, unknown, or mismatched pairs fail closed; never infer a version from fields or a storage path.
+- New reports are schema v2, including reports where entity-health collection is disabled. This makes disabled coverage explicit rather than making an opt-out indistinguishable from an old v1 report.
+- Existing v1 documents remain valid, serialize under the existing v1 rules, and upload to the existing `/v1/` date-partitioned path. Do not migrate, rewrite, or silently reserialize historical v1 reports.
+- The v2 uploader validates and serializes before any network request. The path segment comes from a fixed internal mapping selected only after successful validation: v1 → `v1`, v2 → `v2`. Never interpolate an untrusted report field into the path.
+- Preserve duplicate-JSON-key rejection, deterministic UTF-8 serialization, the 262,144-byte report ceiling, and all existing create-only/idempotency behavior.
+
+## 2. V2 envelope
+
+V2 preserves the v1 envelope fields and meanings: `schema_id`, `schema_version`, `report_id`, `generated_at`, `home_assistant`, `reporter`, `source_coverage`, and `omissions`. It adds only the optional root property `entity_health_summary`. Root, nested objects, coverage records, omission records, and the summary are closed to unknown properties.
+
+The source coverage array contains exactly two records in deterministic order:
+1. `core_metadata`, status `collected`.
+2. `entity_health_summary`, status `disabled`, `collected`, or `failed`.
+
+No duplicate, missing, reordered, or unknown source IDs are accepted. V2 omissions are empty except for an entity-health failure; the only permitted omission is one record with source ID `entity_health_summary`, reason `record_limit` or `source_error`, and count exactly `1`. Runtime validation must verify that the reason matches the failure condition.
+
+## 3. Entity-health payload
+
+When and only when coverage is `collected`, the root contains exactly one `entity_health_summary` object with these non-negative integer fields:
+- `total_entities`
+- `unavailable_entities`
+- `unknown_entities`
+- `other_entities`
+
+The invariant is `total_entities = unavailable_entities + unknown_entities + other_entities`. Booleans are not integers for this contract and must be rejected. Each value and the total are bounded by the configured collection cap. Empty installations may produce four zero values.
+
+| Coverage status | Payload | Omission |
+|---|---|---|
+| `disabled` | Absent | Absent |
+| `collected` | Present; exactly four fields | Absent |
+| `failed` due to cap | Absent | Exactly one `record_limit`, count 1 |
+| `failed` due to collection error | Absent | Exactly one `source_error`, count 1 |
+
+The JSON Schema enforces structural closure, primitive types, numeric ranges, exact coverage shape/order, and the conditional presence/absence of the payload and omission. Runtime validation additionally enforces arithmetic consistency and the failure-reason relationship. A validator must not accept a structurally valid but internally contradictory report.
+
+## 4. Per-report user control
+
+Add a generation-service input named `include_entity_health_summary`:
+- Optional boolean, default `false`.
+- Strict type validation; reject strings, integers, null, and coercible lookalikes.
+- When false, report v2 coverage is `disabled`; neither count preflight nor state enumeration is called.
+- When true, collection runs only during that explicit `generate_report` invocation.
+- No persistent option, listener, polling, schedule, background collection, automatic upload, or implicit enablement.
+- The administrator receives the JSON-native report for review. Upload remains a separate manual action.
+
+## 5. Collector boundary and provisional resource limit
+
+The proposed maximum is **20,000 tracked states** per invocation. This is a provisional design bound, not a benchmark-validated implementation limit.
+
+1. Call `hass.states.async_entity_ids_count()` first as a count-only preflight.
+2. If the count exceeds 20,000, do not call `async_all()`; return a controlled `record_limit` failure and no partial payload.
+3. If within the cap, call `hass.states.async_all()` without an intervening await/yield.
+4. Read only each returned state's `.state` scalar. Compare only with Home Assistant's `STATE_UNAVAILABLE` and `STATE_UNKNOWN` constants; all other valid strings count as other.
+5. Require each state scalar to be a string and require the enumerated list length to match the preflight count. Any malformed state, mismatch, or exception discards all counts and fails closed.
+6. The collector returns only typed aggregate counts or a controlled failure result. It has no report-builder or GitHub responsibilities.
+
+Never read or emit entity IDs, domains, object IDs, friendly names, attributes, timestamps, context, registry/device/config-entry information, or any per-entity data. Do not log state values or entity details. Do not use REST/WebSocket, Recorder, SQL, history, or state mutation. Discard per-entity references after aggregation.
+
+The 20,000 cap must be benchmarked at the cap and tested at 20,001 on both supported Home Assistant Core versions (2026.11.0 and 2026.12.4). Include zero-state, mixed-state, malformed-state, enumeration-mismatch, property-access-trap, and no-enumeration-when-disabled tests. Do not introduce fragile fixed-duration CI assertions; benchmark separately and record measured environment/results before finalizing the cap.
+
+## 6. Implementation architecture
+
+- Keep the existing v1 validator/serializer and v1 report construction behavior intact.
+- Add a separate v2 schema, validator, and report-construction path; avoid rewriting the v1 builder in place.
+- Add one shared public validation/serialization dispatcher keyed by exact schema ID and version.
+- Keep the collector independent of report dictionaries and upload transport.
+- Validate report input and resolve its version before any network request.
+- Use a fixed version-to-path mapping; preserve create-only writes, exact-byte conflict verification, bounded timeout, and no automatic retry.
+- Add the service input to the service schema and `services.yaml`; default false and strict boolean only.
+
+## 7. Required tests and acceptance gates
+
+**Dispatch and v1 regression**
+- Every supported and unsupported schema ID/version pair, including mismatches and unknown future versions.
+- Existing v1 fixtures validate and serialize identically; duplicate-key rejection remains.
+- Existing v1 upload paths remain byte-for-byte/path compatible.
+- Invalid v2, unknown versions, and mismatches cause zero network calls.
+
+**V2 validation**
+- Exact two-record coverage and ordering; missing, duplicate, reordered, extra, and unknown records rejected.
+- All three entity-health statuses and all four payload/omission combinations.
+- Closed objects at every level; reject extra keys.
+- Reject booleans, negatives, floats, oversized counts, arithmetic mismatch, and reason/status mismatch.
+- Preserve v1's documented JSON Schema integer semantics rather than accidentally tightening v1.
+
+**Service and collection**
+- Default false; explicit true; reject non-boolean values and unknown service inputs.
+- Prove opt-out calls neither preflight nor enumeration.
+- Zero states and mixed sentinel/ordinary states.
+- Over-cap preflight proves `async_all()` is never called.
+- Malformed state, enumeration failure, preflight/list mismatch, and access traps fail closed with no partial counts or exception text.
+- Property-access traps prove no entity ID/name/domain/attributes/context/registry/device data is read.
+- Benchmark 20,000 and test 20,001 under HA Core 2026.11.0 and 2026.12.4.
+
+**Upload and CI**
+- V2 uses `/v2/`; v1 remains `/v1/`.
+- Validate/serialize before network access; fixed version map; create-only behavior unchanged.
+- Full Python suite on HA Core 2026.11.0 and 2026.12.4, Home Assistant validation, and HACS validation.
+- Obtain exact-head CI for the complete implementation and documentation.
+- Do not perform user-side live collection until separately approved. Do not upload a real report without fresh explicit approval.
+
+## 8. Explicit non-goals
+
+No per-domain breakdown, integration attribution, selected entities, entity/device identifiers, names, values, attributes, registry joins, logs, Recorder/history, health scoring, repair suggestions, remediation, automatic upload, or unrelated project reporting.
+
+## 9. Approval state
+
+This is a design baseline only. No v2 code, schema validator, collector, service option, or runtime behavior is implemented. The separate one-time authorization for the earlier v1 report upload has been consumed; any later upload, retry, test write, or publication requires fresh explicit approval. No Home Assistant configuration change or restart is authorized.
