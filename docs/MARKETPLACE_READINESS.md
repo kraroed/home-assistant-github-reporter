@@ -21,7 +21,7 @@ The following gates remain:
 
 1. **Repository visibility:** it is currently private. Marketplace cannot add a private repository.
 2. **Default branch:** the current `main` branch contains only the original README. The integration and HACS metadata currently exist on the stacked feature branch `design/manual-github-report-upload`. They must reach the repository's default branch before a normal Add from link installation can use them.
-3. **Brand assets:** no Home Assistant brand asset directory/icon is present in the feature-branch tree. HACS integration publishing guidance requires brand assets; prepare an approved icon and complete the applicable Home Assistant Brands submission/validation.
+3. **Brand assets:** no local brand asset directory/icon is present in the feature-branch tree. For custom integrations on Home Assistant 2026.3 and later, brand images belong inside `custom_components/github_reporter/brand/`; a separate pull request to the Home Assistant Brands repository is no longer the normal path. Add at least `icon.png`; use a transparent, trimmed PNG at 256×256 pixels and provide `icon@2x.png` at 512×512 for high-DPI. Optional `logo.png`, `dark_icon.png`, `dark_logo.png`, and corresponding @2x variants are supported. Do not use Home Assistant's own logo or branding. The Marketplace brand site displays pre-install images from the latest release of catalog integrations, so a release will matter for catalog presentation even though Add from link itself can install from the default branch.
 4. **Repository metadata:** the GitHub repository currently has no description and no topics. HACS general publishing guidance expects both.
 5. **HACS validation:** the workflow defines `hacs/action`, but its job is deliberately skipped while the repository is private. It has not passed. Run it against the public candidate and resolve every finding before claiming HACS validation.
 6. **Home Assistant validation:** hassfest and the Python matrix have passed on PR #7's latest exact head, but these checks do not establish Marketplace installation or live Home Assistant behavior.
@@ -37,7 +37,7 @@ A full GitHub release is not required merely to add a custom repository by link:
 ## Safe sequence
 
 1. Finish the stacked implementation/documentation review and exact-head CI.
-2. Prepare brand assets and repository description/topics.
+2. Add local custom-integration brand assets under `custom_components/github_reporter/brand/` and prepare repository description/topics.
 3. Obtain explicit approval for the required GitHub distribution changes, including making the repository public and integrating the reviewed code into the default branch. Do not merge any existing draft PR without approval.
 4. Run HACS Action on the public candidate and resolve all findings; rerun hassfest and the supported Python test matrix on the candidate default branch.
 5. Add the repository to Home Assistant Marketplace using **Add from link** and install it.
@@ -48,6 +48,9 @@ A full GitHub release is not required merely to add a custom repository by link:
 
 - [Home Assistant Marketplace: Custom repositories](https://www.home-assistant.io/integrations/marketplace)
 - [HACS: General publishing requirements](https://www.hacs.dev/docs/publish/start/)
+- [Home Assistant: Custom integration brand images (2026.3+)](https://contributors.home-assistant.io/blog/2026/02/24/brands-proxy-api/)
+- [Home Assistant: Marketplace custom integration publishing guide](https://contributors.home-assistant.io/marketplace/guides/integrations/)
+- [Home Assistant: Brand image file requirements](https://github.com/home-assistant/brands)
 - [HACS: Integration requirements](https://hacs.dev/docs/publish/integration/)
 - [HACS: GitHub Action](https://www.hacs.dev/docs/publish/action/)
 - [HACS: Include default repositories](https://www.hacs.dev/docs/publish/include/)
