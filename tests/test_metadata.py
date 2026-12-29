@@ -29,9 +29,11 @@ async def test_v1_compatibility_adapter_still_builds_v1(hass, monkeypatch: pytes
 async def test_v2_adapter_defaults_to_disabled_and_never_touches_state_machine(hass, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(metadata, "async_get_integration", AsyncMock(return_value=SimpleNamespace(version="0.1.0")))
     monkeypatch.setattr(metadata, "CORE_VERSION", "2026.12.0")
-    hass.states.async_entity_ids_count = lambda: (_ for _ in ()).throw(AssertionError("must not preflight"))
-    hass.states.async_all = lambda: (_ for _ in ()).throw(AssertionError("must not enumerate"))
-    report = await metadata.async_build_report(hass)
+    fake_hass = SimpleNamespace(states=SimpleNamespace(
+        async_entity_ids_count=lambda: (_ for _ in ()).throw(AssertionError("must not preflight")),
+        async_all=lambda: (_ for _ in ()).throw(AssertionError("must not enumerate")),
+    ))
+    report = await metadata.async_build_report(fake_hass)
     assert report["schema_version"] == 2
     assert report["source_coverage"][1]["status"] == "disabled"
 

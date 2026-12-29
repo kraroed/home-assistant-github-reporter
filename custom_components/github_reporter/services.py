@@ -18,6 +18,13 @@ from .metadata import async_build_report
 from .report import serialize_report
 
 
+def _strict_boolean(value: object) -> bool:
+    """Validate an actual bool without coercion (including bool/int lookalikes)."""
+    if type(value) is not bool:
+        raise vol.Invalid("include_entity_health_summary must be a boolean")
+    return value
+
+
 async def _async_generate_report(call: ServiceCall) -> dict[str, object]:
     """Build and return one validated, bounded report when explicitly called."""
     try:
@@ -56,9 +63,7 @@ def async_register_services(hass: HomeAssistant) -> None:
         _async_generate_report,
         schema=vol.Schema(
             {
-                vol.Optional("include_entity_health_summary", default=False): vol.Is(
-                    lambda value: type(value) is bool
-                )
+                vol.Optional("include_entity_health_summary", default=False): _strict_boolean
             },
             extra=vol.PREVENT_EXTRA,
         ),
