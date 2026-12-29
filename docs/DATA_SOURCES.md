@@ -26,13 +26,8 @@ All sources are currently **Candidate** unless explicitly updated below.
 | Lifecycle events | Startup/restart/integration recovery timestamps and categories | Minimal metadata | Bounded history; timestamps can reveal activity patterns |
 | Custom integration adapters | Explicit provider-defined diagnostic summary | Disabled until user enables adapter | Common schema, limits, redaction and review cannot be bypassed |
 
-## First vertical slice recommendation
-Start with a minimal system metadata report using only stable public Home Assistant interfaces and no entity identifiers:
-- Home Assistant Core version;
-- platform type and versions only where supported and available;
-- reporter integration version;
-- report timestamp;
-- provider coverage and omissions.
+## First diagnostic source proposal
+The Core-metadata-only pipeline is now implemented and live-confirmed. The next proposed source is the narrow, per-report opt-in `entity_health_summary`, specified in [`ENTITY_HEALTH_SUMMARY_SOURCE.md`](ENTITY_HEALTH_SUMMARY_SOURCE.md). It would report only total/unavailable/unknown/other counts, without domain or entity identifiers, names, values, or attributes. It is **not implemented**; schema v1 remains unchanged. A schema-v2 design and compatibility plan are required before coding.
 
 Do not implement Supervisor/OS details until the supported interface and compatibility behavior are confirmed. Do not claim that all platform fields are always available.
 
