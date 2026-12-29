@@ -237,3 +237,17 @@ Exact-head run [52453160824](https://github.com/kraroed/home-assistant-github-re
 
 ## Exact-head PR #8 CI result
 The final pre-reconciliation PR head `f9ffce096cfcda573699298b442896939cd17a61` passed all four required jobs in [run 52453353672](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453353672): Home Assistant validation, HACS validation, and Python tests against HA Core 2026.11.0 and 2026.12.4. The benchmark matrix is a separate manual workflow; its two jobs passed in [run 52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412), with both artifacts reviewed.
+
+## Live Home Assistant schema-v2 generation evidence — 2026-12-29
+
+A user-side generation check was completed with integration version `0.2.0` installed on Home Assistant Core `2026.12.4`. The user ran `github_reporter.generate_report` with `include_entity_health_summary: true`.
+
+The returned report passed these live checks:
+
+- Exact schema-v2 ID/version and reporter integration version.
+- Exactly two coverage records, ordered `core_metadata: collected` then `entity_health_summary: collected`.
+- The entity-health summary contained exactly the four aggregate fields; values were nonnegative integers, within the 20,000-state cap, and satisfied `total_entities = unavailable_entities + unknown_entities + other_entities`.
+- `omissions` was empty.
+- No per-entity identifiers, names, or attributes appeared in the returned report.
+
+This is live Home Assistant evidence for the **collected generation branch**. It does not replace automated tests, exact-head CI, or the separate two-Core benchmark, and it does not establish live behavior for the disabled or controlled-failure branches. No upload was performed. The report ID, timestamp, and actual aggregate values are intentionally excluded from this public test documentation.
