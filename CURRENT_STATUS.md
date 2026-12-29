@@ -185,11 +185,11 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Exact-head push CI run [52543739281](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52543739281) completed successfully on `c328cc20cce6e08431fbf85657f976b522e87df3`; all four standard jobs passed: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
 - [x] Replaced stale README claims that v1 was the only implementation and PR #8 remained open; README now describes merged schema v2 and release-candidate status.
 - [x] Added `docs/RELEASE_PROCESS.md`, making copy-ready tag name, release title, and complete release description mandatory for every release preparation.
-- [ ] Verify exact-head CI for the README/release-process documentation commits.
-- [ ] Confirm `v0.2.0` tag absence and current release list immediately before publication.
-- [ ] Obtain explicit user approval before creating the `v0.2.0` tag and GitHub release.
-- [ ] After publication, independently verify the release/tag and then verify HACS/Marketplace availability. Do not conflate publication with Marketplace availability or installed version.
-- [ ] User-side local schema-v2 collection test remains pending; no Home Assistant restart/configuration change or further report upload is authorized.
+- [x] Exact-head CI run [52544196075](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52544196075) passed all four required jobs on the final pre-release documentation head `208e924c333eed3ea04db972773766915d364722`.
+- [x] Rechecked the release/tag immediately before publication; the stable `v0.2.0` release was subsequently published and independently verified.
+- [x] User explicitly approved publication; the `v0.2.0` GitHub release was created.
+- [x] Independently verified stable release `v0.2.0` and its tag at `208e924c333eed3ea04db972773766915d364722`. User subsequently confirmed the custom-repository HACS update to `0.2.0` was installed. This does not mean the repository is in HACS's default catalog.
+- [x] User-side local schema-v2 collected-path generation test completed; see the live acceptance section below. No Home Assistant restart/configuration change or further report upload was performed.
 
 ## Live Home Assistant schema-v2 generation acceptance — 2026-12-29
 
