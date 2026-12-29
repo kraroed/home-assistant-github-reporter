@@ -18,3 +18,9 @@
 - [ ] Implement validated fixed version-to-path mapping; verify v1 `/v1/` and v2 `/v2/` paths with zero-network invalid-input tests.
 - [ ] Run full tests on HA Core 2026.11.0 and 2026.12.4, hassfest, HACS, and exact-head CI.
 - [ ] Obtain separate approval before live HA collection/runtime changes and any additional report upload.
+
+
+## Latest documentation-head CI checkpoint — 2026-12-29
+- [x] Refresh latest `main` head `dfe3d63d3b7a61b9e2bcee85694f91ca06db4e1d`.
+- [ ] Exact-head CI run [52448870674](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448870674) is in progress. HACS validation passed; Home Assistant validation and both Python test jobs were still in progress at the latest inspection. Recheck all four job conclusions before marking this gate complete.
+- [ ] Continue v2 design-only validation gates; current CI does not load or behaviorally validate the proposed v2 schema artifact.
