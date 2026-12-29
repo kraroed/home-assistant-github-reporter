@@ -415,3 +415,9 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Recheck PRs #1–#7: all remain open, draft, and unmerged.
 - [ ] Continue Marketplace preparation without changing repository visibility, default-branch content, release state, or PR merge state absent explicit approval.
 - [ ] Do not request mobile Actions-editor validation until Marketplace installation is available.
+
+
+## Documentation-only head after exact-head CI — 2026-12-28
+- [x] Reconcile README, CURRENT_STATUS, and TASK_CHECKLIST with exact-head run `52416191683` on validated head `d83f304437da7d2e43a65c5d1b8a4fe26fe1a2a3`.
+- [x] Preserve the distinction between the validated head and later documentation-only commits.
+- [ ] Obtain a workflow run for current documentation-only head after the documentation reconciliation commits before describing that head as exact-head CI-passed.
