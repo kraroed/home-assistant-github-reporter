@@ -1,6 +1,6 @@
 # Security and privacy model
 
-**Status:** baseline requirements; threat model and implementation review are pending.
+**Status:** baseline requirements; report schema v1 contract specified; runtime collection/redaction/serialization implementation and security tests are pending.
 
 ## Assets to protect
 - GitHub credentials and repository access.
@@ -28,6 +28,29 @@ Treat provider output, entity names, integration metadata, API responses, and re
 - Provide clear revocation/reconfiguration instructions and handle revoked/expired credentials safely.
 - Never silently fall back to a broader token or alternate account.
 
+## Version 1 report allowlist
+
+The normative contract is `docs/REPORT_SCHEMA.md` and `docs/schemas/report-v1.schema.json`. Schema v1 permits only the following data:
+- `schema_id` and `schema_version`: fixed contract identity.
+- `report_id`: random UUIDv4 generated for this report; not a stable installation identifier.
+- `generated_at`: UTC timestamp.
+- `home_assistant.core_version`: Home Assistant Core version string.
+- `reporter.integration_version`: this integration's version string.
+- `source_coverage[]`: fixed source ID plus one controlled status.
+- `omissions[]`: fixed source ID, controlled omission reason, and bounded count.
+
+Schema v1 has no free-text values, arbitrary dictionaries, user-controlled labels, raw source objects, or extension fields. All object levels reject unknown properties. The serialized UTF-8 JSON document must not exceed 256 KiB.
+
+### Explicit default exclusions
+Never include by default:
+- Entity IDs, entity names, friendly names, state values, attributes, device IDs, registry IDs, area names, or user-authored labels.
+- User/account names, email addresses, addresses, precise or approximate location, coordinates, network identifiers, or IP/MAC addresses.
+- Raw YAML/configuration, secrets, credentials, tokens, authorization headers, environment variables, filesystem paths, or URLs containing credentials.
+- Logs, stack traces, event payloads, recorder/history contents, screenshots, backups, or arbitrary file contents.
+- Unreviewed integration-provided dictionaries, exception strings, or free-form text.
+
+A future source cannot use a generic "metadata" object to bypass these exclusions. It must have a named, versioned contract with field-level classification, explicit user-facing selection, bounds, and adversarial tests.
+
 ## Collection requirements
 - Explicit source and field allowlists; source providers cannot return unrestricted HA objects for direct serialization.
 - No unrestricted state dumps, full YAML/config exports, secrets files, arbitrary filesystem reads, raw log archives, or full Recorder database/history.
@@ -35,6 +58,16 @@ Treat provider output, entity names, integration metadata, API responses, and re
 - Avoid personally identifying entity/device names and user-authored labels unless specifically enabled and clearly disclosed.
 - Default reports should use aggregate counts and stable non-identifying source labels.
 - Record unavailable/disabled/failed sources and truncation without inventing values.
+
+## Validation and serialization requirements
+- Construct output from typed, allowlisted fields; do not serialize Home Assistant objects or arbitrary provider dictionaries.
+- Reject unknown keys, unknown enum values, invalid types, missing required fields, and invalid bounds. Do not silently preserve, coerce, or drop unknown input.
+- Reject non-finite numbers and non-JSON Python values; schema v1 itself has no numeric measurement fields.
+- Use deterministic UTF-8 JSON, no BOM, compact separators, stable key ordering, and no implicit custom-object serialization.
+- Enforce collection/item limits before creating large intermediate structures and enforce the 256 KiB cap against final encoded UTF-8 bytes.
+- Omission metadata may contain only an allowlisted source ID, a controlled reason code, and a bounded positive integer count. Never include raw values, free-form descriptions, or raw field names.
+- Validation failure means no upload; never upload a partial or invalid document.
+- Any redaction needed for a future text-bearing source must occur before serialization and must not log removed values. Regex redaction is not a guarantee of anonymity.
 
 ## Redaction
 - Redact before writing any serialized artifact or sending to GitHub.

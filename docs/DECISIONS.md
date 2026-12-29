@@ -45,16 +45,25 @@ Use Home Assistant's diagnostics redaction helper for the integration's own down
 **Rationale:** the built-in diagnostics export and the product's outbound report are distinct data flows with different threat surfaces.
 
 ## ADR-007 — Minimal first report
-**Status:** Accepted as the first vertical-slice target.
+**Status:** Accepted; narrowed into the versioned v1 contract below.
 
 Start with Core version, reporter version, report timestamp, and source coverage/omissions. Add Supervisor, OS, integrations, entities, automations, devices, backups, and recorder only after their stable supported interfaces and privacy contracts are documented and tested.
-
-**Rationale:** prove the full pipeline with low-sensitivity metadata before expanding the collection surface.
 
 ## ADR-008 — Private repository destination for the initial validation
 **Status:** Accepted for development validation; public-destination product support remains undecided.
 
 All first live uploads must target a private test repository. Do not add public-destination support until disclosure, config UX, and irreversible-publication risks are explicitly reviewed.
+
+## ADR-009 — Strict minimal JSON report schema v1
+**Status:** Accepted for the first report contract; implementation pending.
+
+The first report is JSON-only and contains a fixed schema identifier/version, random UUIDv4 report ID, UTC generation timestamp, Home Assistant Core version, reporter integration version, source coverage, and bounded omission metadata. Version 1 permits only the `core_metadata` source. Coverage statuses and omission reasons are fixed enums.
+
+Every object rejects unknown properties. No free-text fields, arbitrary extension maps, raw Home Assistant objects, entity/device identifiers, user labels, addresses, coordinates, raw configuration, logs, or arbitrary attributes are allowed. The final UTF-8 JSON payload is limited to 256 KiB. Invalid or unknown input is rejected, not silently copied, coerced, or dropped.
+
+**Rationale:** a deliberately small and closed contract is easier to audit and test than an extensible generic diagnostic envelope. New data sources require an explicit schema/privacy review and a schema revision where compatibility requires it.
+
+**Normative artifacts:** `docs/REPORT_SCHEMA.md` and `docs/schemas/report-v1.schema.json`.
 
 ## Official references
 - [Home Assistant config entries](https://developers.home-assistant.io/docs/core/integration/config_entries/)

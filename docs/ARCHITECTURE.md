@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** proposed architecture with the first integration foundation implemented on `feature/integration-foundation`. Report collection and upload do not exist yet.
+**Status:** integration foundation implemented on `feature/integration-foundation`; report schema v1 is specified on `docs/report-schema-v1`. Report collection, serialization, and upload do not exist yet.
 
 ## Implemented foundation
 
@@ -10,7 +10,7 @@
 - The setup check is read-only; it does not create a test file, call the Contents write API, or collect Home Assistant data. GitHub does not provide a read-only endpoint that proves the token's Contents: write grant.
 - `options` stores only a branch and validated relative report directory.
 - `async_setup_entry` intentionally performs no network request.
-- The initial tests and CI workflow are authored; exact-head results remain pending.
+- PR #2 exact head `f7e80be63339a0d6fd9976c0e0ad50236ed8894b` passed Python tests and Home Assistant validation in CI run `52381703725`; HACS validation was skipped because the repository is private.
 
 ## Component boundaries
 
@@ -33,8 +33,8 @@
    - Each provider declares schema/version, fields, limits, omissions, and privacy classification.
    - Optional custom-integration adapters are opt-in and cannot bypass the common validation/redaction pipeline.
 5. **Report pipeline**
-   - Collect -> normalize -> validate -> redact -> apply limits -> serialize JSON/Markdown -> calculate content hash.
-   - Never send raw provider objects directly to GitHub.
+   - Collect -> construct typed allowlisted model -> validate -> redact where a future reviewed source needs it -> apply limits -> serialize JSON -> calculate content hash.
+   - Never send raw provider objects or arbitrary dictionaries directly to GitHub.
 6. **GitHub transport**
    - GitHub.com HTTPS REST API client with strict host/path validation, bounded timeouts, rate-limit handling, and least-privilege writes.
    - Use the repository Contents API to create/update only files inside a dedicated report directory.
@@ -57,16 +57,33 @@
 - The config flow must not upload diagnostic content. It may make a minimal authenticated API request to validate repository access and permissions.
 - Follow current Home Assistant config-entry lifecycle rules and ensure unload cancels listeners/jobs and closes resources.
 
+## Version 1 report contract
+
+The normative contract is `docs/REPORT_SCHEMA.md`; the machine-readable JSON Schema is `docs/schemas/report-v1.schema.json`.
+
+The first version is intentionally JSON-only and metadata-only:
+- Fixed schema identifier and integer schema version.
+- Random UUIDv4 report identifier; it is not derived from a user, installation, device, or repository.
+- UTC generation timestamp.
+- Home Assistant Core version and reporter integration version.
+- Bounded source-coverage records using fixed source IDs and controlled status values.
+- Bounded omission counters using controlled reason codes.
+- No free-text fields, extension maps, or arbitrary attributes.
+
+Schema v1 permits only the `core_metadata` source. Additional providers require a reviewed schema change or a new schema version; they cannot introduce new source IDs or data fields silently. Every object rejects unknown properties. The final UTF-8 JSON payload is capped at 256 KiB. The schema and contract specify behavior; no runtime validator or serializer is implemented yet.
+
 ## Data flow
 
 1. User configures a destination and credential.
-2. User explicitly enables one or more report sources for that destination.
+2. User explicitly enables one or more report sources.
 3. An explicit manual action requests a report in the first release.
-4. Providers collect only enabled sources.
-5. Common pipeline validates schema, redacts, caps payload, and records omissions/coverage.
-6. User-selected repository receives only the final serialized report.
-7. Delivery outcome is recorded locally without storing credential material.
-8. User can inspect report status and upload history.
+4. Providers collect only enabled sources and return bounded typed values.
+5. The report model is constructed from the allowlist; validation rejects unknown or invalid data.
+6. Any future text-bearing source passes a separately reviewed redaction stage before serialization.
+7. The serializer emits deterministic UTF-8 JSON and enforces the final byte cap.
+8. User-selected repository receives only the validated final serialized report.
+9. Delivery outcome is recorded locally without storing credential material.
+10. User can inspect report status and upload history.
 
 ## Isolation and lifecycle
 
@@ -77,19 +94,6 @@
 - Bound concurrency per destination and avoid parallel writes to the same path.
 - Separate collection failures from upload failures in the result model.
 - Keep failed uploads retryable without recollecting sensitive data unnecessarily; define whether a sanitized payload may be retained locally and cap its retention before implementation.
-
-## Report contract (proposed)
-
-A versioned envelope should contain:
-- schema identifier and version;
-- report ID and generated timestamp;
-- Home Assistant Core version and reporter integration version;
-- source coverage (collected, unavailable, disabled, failed);
-- bounded source sections with source-specific versions;
-- omission/truncation counts and reasons;
-- redaction summary that does not reveal removed secret values.
-
-Avoid user names, addresses, precise location, credentials, raw config, arbitrary entity IDs, and raw attribute values by default. Any future exception requires an explicit source-specific privacy review and user-facing explanation.
 
 ## GitHub write model
 
@@ -104,8 +108,7 @@ Avoid user names, addresses, precise location, credentials, raw config, arbitrar
 ## Decisions still required
 
 - Exact supported HA/Core/Python versions (not yet declared).
-- Whether the first report is JSON-only or paired with Markdown.
-- Exact first-party Home Assistant data providers and stable public APIs.
+- Exact first-party Home Assistant data providers beyond Core metadata.
 - Whether private-only destinations are mandatory for the first release or public destinations can be supported safely with a strong disclosure gate.
 - First report path/rotation model and local upload-history retention.
 - Schedule model and event sources for later phases.

@@ -17,6 +17,10 @@ This project reports Home Assistant data only. Multiple GitHub destinations may 
 - Does not make a GitHub request on Home Assistant startup.
 - Does not collect, serialize, or upload Home Assistant data.
 
+## Report contract
+
+A strict, minimal JSON report schema v1 is documented in [docs/REPORT_SCHEMA.md](docs/REPORT_SCHEMA.md), with a machine-readable [JSON Schema](docs/schemas/report-v1.schema.json). This is a specification only; report generation and upload are not implemented. Version 1 contains only minimal version metadata, source coverage, and bounded omission metadata.
+
 ## Installation for development
 
 The integration is not released through HACS yet. For development testing, copy the integration folder from custom_components/github_reporter into Home Assistant's custom_components directory and restart Home Assistant only when you choose to test this development build.
@@ -31,6 +35,7 @@ The initial config flow only reads repository metadata to verify private visibil
 
 - Project scope: PROJECT_SCOPE.md
 - Architecture: docs/ARCHITECTURE.md
+- Report schema: docs/REPORT_SCHEMA.md
 - Architecture decisions: docs/DECISIONS.md
 - Security and privacy: docs/SECURITY_AND_PRIVACY.md
 - Data sources: docs/DATA_SOURCES.md
