@@ -34,7 +34,7 @@ A reviewed design proposes schema v2 for future reports, with a per-report opt-i
 - [Security and privacy model](docs/SECURITY_AND_PRIVACY.md)
 - [Data-source catalog](docs/DATA_SOURCES.md)
 
-The proposed 20,000-state cap is provisional and requires benchmarks on HA Core 2026.11.0 and 2026.12.4 using the reproducible protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`. The v2 schema artifact still requires Draft 2020-12 meta-validation and the concrete positive/negative instance vectors in `docs/TESTING.md`. Runtime validation must also enforce strict integer representation, arithmetic consistency, and omission reason/status consistency. Existing v1 validation, serialization, and `/v1/` upload paths must remain compatible.
+The 20,000-state cap remains provisional and requires benchmarks on HA Core 2026.11.0 and 2026.12.4 using the reproducible protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`. Structural schema validation, runtime validation, the typed aggregate collector, strict per-report opt-in, and fixed v1/v2 upload routing are implemented on PR #8. Existing v1 validation, serialization, and `/v1/` upload behavior remain covered by regression tests.
 
 The user approved the consolidated design. Structural schema validation, runtime schema dispatch/validation, a separate v2 report builder, a typed aggregate collector, and the strict per-report opt-in service are implemented on draft PR #8. The latest verified exact-head CI checkpoint is recorded in CURRENT_STATUS.md. Version-aware upload routing and the two-Core cap benchmark remain outstanding.
 

@@ -206,3 +206,7 @@ The runtime validator now has a separate test module covering exact schema-pair 
 The next implementation slice adds separate v2 report construction and a typed aggregate collector. Collector tests cover empty and mixed state sets, preflight count mismatch, malformed state values, state-property exceptions, preflight exceptions, and the over-cap no-enumeration guarantee. Builder tests prove each typed outcome maps directly to its matching coverage/omission state. Service tests cover schema-v2 default generation and reject non-boolean opt-in values. The opt-out path is tested to avoid both state preflight and enumeration.
 
 These tests do not establish live Home Assistant validation or performance. The 20,000 cap remains provisional pending the documented benchmark protocol on both supported Core versions. Upload path routing remains a separate gate.
+
+
+## Exact-head v2 implementation CI
+Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on commit `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`: Home Assistant validation, HACS validation, and Python test suites on HA Core 2026.11.0 and 2026.12.4. This includes the v2 collector, builder, service opt-in, and upload-routing tests. Performance benchmarking remains a separate gate and is not covered by this CI result.

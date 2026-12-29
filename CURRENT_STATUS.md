@@ -136,3 +136,12 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [ ] Upload routing remains v1-only pending the separate fixed schema-version-to-path implementation and zero-network invalid-report tests.
 - [ ] The 20,000-state cap remains provisional until benchmarked at 0, 1,000, 10,000, and 20,000 on HA Core 2026.11.0 and 2026.12.4; 20,001 remains a correctness gate.
 - No HA runtime configuration/restart or real report upload is authorized. PR #8 remains draft/open/unmerged.
+
+
+## Exact-head CI and upload routing reconciliation — 2026-12-29
+
+- [x] Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
+- [x] Recorded and corrected the earlier test failures: the test Voluptuous shim lacked `vol.Is`, and the Home Assistant state machine's methods are read-only on fixture instances. The service now uses a strict callable validator; collector tests use isolated fake state-machine objects.
+- [x] Implemented fixed schema-pair upload routing: v1 remains under `/v1/`; v2 uses `/v2/`. Report validation and serialization still occur before HTTP access. Added v2 path and unknown-version zero-network tests.
+- [ ] Benchmark 0, 1,000, 10,000, and 20,000 states on both supported Core versions; test 20,001 as a no-enumeration correctness gate. The 20,000 cap remains provisional.
+- PR #8 remains open, draft, and unmerged. No HA runtime change/restart or report upload was performed.

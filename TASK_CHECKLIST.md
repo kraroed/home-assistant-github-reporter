@@ -124,3 +124,14 @@
 - [ ] Verify exact-head CI for this implementation commit.
 - [ ] Implement fixed v1/v2 upload path dispatch and zero-network invalid-input tests.
 - [ ] Benchmark 0, 1,000, 10,000, and 20,000 states on both supported HA Core versions; test 20,001 without enumeration. Keep 20,000 provisional until recorded.
+
+
+## V2 collector/service/upload implementation checkpoint
+- [x] Separate v2 builder and typed aggregate collector implemented.
+- [x] Strict per-report boolean opt-in defaults false; disabled path skips collection.
+- [x] Collector performs count preflight before enumeration, no intervening await/yield, and no enumeration above the provisional cap.
+- [x] Collector reads only the state scalar and fails closed without partial counts.
+- [x] Fixed version mapping routes validated v1 to /v1/ and v2 to /v2/; unknown/mismatched reports are rejected before network calls.
+- [x] Added collector, builder, service, and upload path regression tests.
+- [x] Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on b0a1e470469cb320c70222f721d4a63c2d3a0a9a.
+- [ ] Benchmark 0, 1,000, 10,000, and 20,000 states on HA Core 2026.11.0 and 2026.12.4; test 20,001 without enumeration. Do not finalize the 20,000 cap until results are recorded.

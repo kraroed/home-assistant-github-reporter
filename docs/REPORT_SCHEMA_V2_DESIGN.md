@@ -139,3 +139,7 @@ The collector/report-builder boundary is a closed tagged outcome: aggregate coun
 
 ## Implementation reconciliation — builder, collector, and service
 The current draft PR #8 now includes a separate v2 report builder, a typed aggregate-only collector, and the explicit per-report boolean opt-in (default false). The collector's preflight and enumeration calls are adjacent with no await/yield between them; over-cap requests do not enumerate. It reads only the `.state` scalar and maps typed outcomes directly into report coverage and omissions. Automated tests have been added; exact-head CI for this slice is pending. Upload version routing and the two-Core performance benchmark remain outstanding. The 20,000-state cap is still provisional.
+
+
+## Upload routing implementation and CI checkpoint
+The fixed version map is implemented: validated schema v1 documents retain the `v1` storage partition, and schema v2 documents use `v2`. Validation and serialization precede any network call; invalid or unknown schema pairs are covered by zero-network tests. Exact-head CI run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four required jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`. The 20,000-state cap remains provisional pending the separate two-Core benchmark.

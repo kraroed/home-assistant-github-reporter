@@ -85,3 +85,7 @@ The user approved the consolidated schema-v2 design. PR #8 now contains the exec
 
 ## V2 report construction and aggregate collection — implementation slice
 PR #8 now adds a separate v2 builder, a closed typed aggregate collector, and a strict per-report opt-in (default false). The collector preflights the tracked-state count, refuses over-cap enumeration, reads only the state scalar, and discards partial counts on any failure. Automated tests cover typed outcome mapping, privacy boundaries, zero/mixed states, malformed/mismatched enumeration, and service input validation. Exact-head CI for this slice remains pending. Next: fixed v1/v2 upload routing, then two-Core benchmarking before finalizing the provisional cap.
+
+
+## V2 upload routing and CI checkpoint — 2026-12-29
+The v2 builder, typed collector, per-report opt-in, and fixed v1/v2 upload routing are implemented on draft PR #8. Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`. The remaining performance gate is the reproducible two-Core benchmark; the 20,000 cap stays provisional until measurements and 20,001 correctness checks are recorded.
