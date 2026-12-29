@@ -214,3 +214,18 @@ Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-re
 
 ## Manual two-Core entity-health benchmark
 To run the **Entity health benchmark**, open GitHub Actions → **CI** → **Run workflow**, select branch `feature/schema-v2-validation`, and start the run. Its separate benchmark job matrix installs HA Core 2026.11.0 and 2026.12.4, creates real state-machine entries at 0, 1,000, 10,000, and 20,000, performs two warm-ups and ten measured repetitions, and uploads one JSON artifact per Core version. Each artifact contains raw timings for preflight, enumeration, aggregation, and end-to-end collection, plus peak additional memory and environment metadata. The workflow separately creates 20,001 states and proves enumeration is not called. It enforces correctness only, not timing thresholds. Ordinary pytest skips this benchmark test; only the manual CI benchmark job sets its opt-in environment flag. The cap remains provisional until both artifacts are reviewed.
+
+
+## Recorded benchmark results and cap decision
+Benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both jobs. Artifacts: `entity-health-benchmark-2026.11.0` (18114629726) and `entity-health-benchmark-2026.12.4` (18116297135). Both used Ubuntu Linux x86_64 and Python 3.14.11, with real Home Assistant StateMachine fixtures, two warm-ups, and ten measured repetitions at each population.
+
+| States | Core 2026.11.0 median end-to-end | Core 2026.12.4 median end-to-end |
+|---:|---:|---:|
+| 0 | 0.006 ms | 0.007 ms |
+| 1,000 | 0.077 ms | 0.078 ms |
+| 10,000 | 0.778 ms | 0.804 ms |
+| 20,000 | 1.582 ms | 1.586 ms |
+
+At 20,000, maximum end-to-end times were 1.594 ms and 1.661 ms; median aggregation times were 1.133 ms and 1.141 ms; median enumeration times were 0.150 ms and 0.169 ms. Peak additional memory for one collection was 160,472 bytes on both versions. The separate 20,001-state checks returned `record_limit` without calling `async_all()`.
+
+**Cap decision:** retain 20,000 as benchmark-validated. The memory figure measures temporary allocations during collection, not the state machine's pre-existing state storage. No fixed timing threshold is enforced; rerun the protocol before raising the cap or if the collection implementation materially changes.

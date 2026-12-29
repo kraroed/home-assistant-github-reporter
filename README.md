@@ -34,9 +34,9 @@ A reviewed design proposes schema v2 for future reports, with a per-report opt-i
 - [Security and privacy model](docs/SECURITY_AND_PRIVACY.md)
 - [Data-source catalog](docs/DATA_SOURCES.md)
 
-The 20,000-state cap remains provisional and requires benchmarks on HA Core 2026.11.0 and 2026.12.4 using the reproducible protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`. Structural schema validation, runtime validation, the typed aggregate collector, strict per-report opt-in, and fixed v1/v2 upload routing are implemented on PR #8. Existing v1 validation, serialization, and `/v1/` upload behavior remain covered by regression tests.
+The 20,000-state cap has been benchmark-validated on HA Core 2026.11.0 and 2026.12.4; the measured results and environment are recorded in `docs/REPORT_SCHEMA_V2_DESIGN.md` and `docs/TESTING.md`. Structural schema validation, runtime validation, the typed aggregate collector, strict per-report opt-in, and fixed v1/v2 upload routing are implemented on PR #8. Existing v1 validation, serialization, and `/v1/` upload behavior remain covered by regression tests.
 
-The user approved the consolidated design. Structural schema validation, runtime schema dispatch/validation, a separate v2 report builder, a typed aggregate collector, and the strict per-report opt-in service are implemented on draft PR #8. The latest verified exact-head CI checkpoint is recorded in CURRENT_STATUS.md. Version-aware upload routing and the two-Core cap benchmark remain outstanding.
+The user approved the consolidated design. Structural schema validation, runtime schema dispatch/validation, the separate v2 report builder, typed aggregate collector, strict per-report opt-in service, and fixed v1/v2 upload routing are implemented on draft PR #8. Exact-head CI and the two-Core benchmark passed; see CURRENT_STATUS.md.
 
 ## CI and current repository checkpoint
 
@@ -54,4 +54,4 @@ No report upload occurs automatically on startup or during report generation. Do
 
 
 ### Reproducible v2 collection benchmark
-A separate manual job in the existing GitHub Actions CI workflow benchmarks the real Home Assistant StateMachine at 0, 1,000, 10,000, and 20,000 states on both supported Core versions. It records raw timings and memory as artifacts and checks that 20,001 states are rejected without enumeration. To run it, open GitHub Actions → **CI** → **Run workflow**, select the `feature/schema-v2-validation` branch, and start the run. It is not part of the ordinary Python test job. Until those artifacts are reviewed, the 20,000 cap remains provisional.
+A separate manual job in the existing GitHub Actions CI workflow benchmarks the real Home Assistant StateMachine at 0, 1,000, 10,000, and 20,000 states on both supported Core versions. It records raw timings and memory as artifacts and checks that 20,001 states are rejected without enumeration. To run it, open GitHub Actions → **CI** → **Run workflow**, select the `feature/schema-v2-validation` branch, and start the run. It is not part of the ordinary Python test job. The benchmark artifacts were reviewed and support retaining the 20,000 cap.

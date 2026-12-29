@@ -155,3 +155,14 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Benchmark output records environment metadata and raw repetitions as downloadable GitHub Actions artifacts. Timing thresholds are not enforced.
 - [ ] The manual workflow has not yet been run; no performance measurements are claimed. The 20,000-state cap remains provisional.
 - The benchmark test is skipped in ordinary pytest runs and executes only when the manual CI benchmark job sets `RUN_ENTITY_HEALTH_BENCHMARK=1`.
+
+
+## Final two-Core benchmark result — 2026-12-29
+
+- [x] Benchmark workflow run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) completed successfully on PR head `a651c69dddfc364e6ba5ac5102a3f12cecb7d25e`; both HA Core 2026.11.0 and 2026.12.4 benchmark jobs passed.
+- [x] Retrieved both artifacts: `entity-health-benchmark-2026.11.0` (artifact 18114629726) and `entity-health-benchmark-2026.12.4` (artifact 18116297135). Both contain 0, 1,000, 10,000, and 20,000-state measurements, two warm-ups, ten raw repetitions, separate phase timings, memory, and environment metadata.
+- [x] Environment was identical across versions: Ubuntu Linux x86_64 runner, Python 3.14.11. The benchmark used real Home Assistant StateMachine entries and created fixtures outside timed regions.
+- [x] At 20,000 states, median end-to-end collection was 1.582 ms (maximum 1.594 ms) on Core 2026.11.0 and 1.586 ms (maximum 1.661 ms) on Core 2026.12.4. Median aggregation was 1.133 ms and 1.141 ms, respectively; median enumeration was 0.150 ms and 0.169 ms. Peak additional memory for one collection was 160,472 bytes on both.
+- [x] Both versions passed the 20,001-state check: typed `record_limit`, no partial payload, and `async_all()` confirmed not called.
+- [x] Decision: retain and mark the 20,000-state cap benchmark-validated. The results do not justify lowering it; do not raise it without new evidence. Incremental memory figures describe temporary collection allocations, not the Home Assistant state machine's pre-existing memory footprint.
+- [ ] Exact-head CI for the documentation/source-comment reconciliation commit remains pending. PR #8 remains draft/open/unmerged; no live HA collection or report upload was performed.

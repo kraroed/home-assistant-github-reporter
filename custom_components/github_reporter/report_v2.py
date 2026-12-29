@@ -9,6 +9,7 @@ from .report import ReportValidationError, _validate_timestamp, _validate_versio
 
 SCHEMA_ID_V2 = "urn:github:kraroed:home-assistant-github-reporter:report:2"
 SCHEMA_VERSION_V2 = 2
+# Benchmark-validated on HA Core 2026.11.0 and 2026.12.4; see the v2 design record.
 MAX_ENTITY_COUNT = 20_000
 _ENTITY_STATUSES = frozenset({"disabled", "collected", "failed"})
 _FAILURE_REASONS = frozenset({"record_limit", "source_error"})

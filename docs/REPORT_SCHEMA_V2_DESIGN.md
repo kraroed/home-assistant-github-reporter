@@ -58,7 +58,7 @@ Add a generation-service input named `include_entity_health_summary`:
 
 ## 5. Collector boundary and provisional resource limit
 
-The proposed maximum is **20,000 tracked states** per invocation. This is a provisional design bound, not a benchmark-validated implementation limit.
+The implemented maximum is **20,000 tracked states** per invocation. It is now benchmark-validated on HA Core 2026.11.0 and 2026.12.4; measured results are recorded below.
 
 1. Call `hass.states.async_entity_ids_count()` first as a count-only preflight.
 2. If the count exceeds 20,000, do not call `async_all()`; return a controlled `record_limit` failure and no partial payload.
@@ -70,9 +70,9 @@ The proposed maximum is **20,000 tracked states** per invocation. This is a prov
 
 Never read or emit entity IDs, domains, object IDs, friendly names, attributes, timestamps, context, registry/device/config-entry information, or any per-entity data. Do not log state values or entity details. Do not use REST/WebSocket, Recorder, SQL, history, or state mutation. Discard per-entity references after aggregation.
 
-The 20,000 cap must be benchmarked at the cap and tested at 20,001 on both supported Home Assistant Core versions (2026.11.0 and 2026.12.4). Include zero-state, mixed-state, malformed-state, enumeration-mismatch, property-access-trap, and no-enumeration-when-disabled tests. Do not introduce fragile fixed-duration CI assertions; benchmark separately and record measured environment/results before finalizing the cap.
+The 20,000 cap was benchmarked at the cap and tested at 20,001 on both supported Home Assistant Core versions (2026.11.0 and 2026.12.4). Include zero-state, mixed-state, malformed-state, enumeration-mismatch, property-access-trap, and no-enumeration-when-disabled tests. Do not introduce fragile fixed-duration CI assertions; benchmark separately and record measured environment/results before finalizing the cap.
 
-### Reproducible benchmark protocol (required before finalizing the cap)
+### Reproducible benchmark protocol and completed acceptance record
 
 - Run the same benchmark harness against the exact supported Core pins 2026.11.0 and 2026.12.4, on the same runner class and Python version where possible. Record OS/architecture, Python version, Core version, dependency lock/resolution, runner class, and commit.
 - Populate a real Home Assistant state machine with deterministic ordinary states (not mocks for the timed path) at 0, 1,000, 10,000, and 20,000 entries. Keep fixture creation outside the timed region.
@@ -80,7 +80,7 @@ The 20,000 cap must be benchmarked at the cap and tested at 20,001 on both suppo
 - Confirm measured state count equals expected count for every successful run and that the aggregate arithmetic invariant holds. Repeat with mixed unavailable/unknown/ordinary states so classification work is represented.
 - Test 20,001 separately: assert controlled `record_limit`, zero partial payload, and that `async_all()` was never called. This is a correctness test, not a performance measurement.
 - Compare the results across both Core versions. If 20,000 creates unacceptable latency or memory pressure, lower the cap and update the schema's four numeric maxima, source documentation, test vectors, and status/checklist references together. Do not raise the cap solely because a synthetic benchmark is fast.
-- Record raw repetitions and summarized results in a benchmark artifact or a dedicated non-secret project document. Until real measurements are recorded, 20,000 remains provisional and no performance claim may be made.
+- Record raw repetitions and summarized results in a benchmark artifact or a dedicated non-secret project document. The completed benchmark results and cap decision are recorded in the implementation checkpoint below; retain 20,000 unless new evidence warrants a change.
 
 ## 6. Implementation architecture
 
@@ -129,7 +129,7 @@ No per-domain breakdown, integration attribution, selected entities, entity/devi
 
 ## 9. Approval and implementation state
 
-The user explicitly approved this design on 2026-12-29. The first implementation slices now include structural schema validation and a separate runtime v2 validator/dispatcher on draft PR #8. The collector, report builder, service option, and upload version routing are not yet implemented. The 20,000-state cap remains provisional and unbenchmarked. The separate one-time authorization for the earlier v1 report upload has been consumed; any later upload, retry, test write, or publication requires fresh explicit approval. No Home Assistant configuration change or restart is authorized.
+The user explicitly approved this design on 2026-12-29. The first implementation slices now include structural schema validation and a separate runtime v2 validator/dispatcher on draft PR #8. The collector, report builder, service option, and upload version routing are not yet implemented. The 20,000-state cap is benchmark-validated on both supported Core versions. The separate one-time authorization for the earlier v1 report upload has been consumed; any later upload, retry, test write, or publication requires fresh explicit approval. No Home Assistant configuration change or restart is authorized.
 
 
 ## Typed collector outcome clarification — 2026-12-29
@@ -138,12 +138,32 @@ The collector/report-builder boundary is a closed tagged outcome: aggregate coun
 
 
 ## Implementation reconciliation — builder, collector, and service
-The current draft PR #8 now includes a separate v2 report builder, a typed aggregate-only collector, and the explicit per-report boolean opt-in (default false). The collector's preflight and enumeration calls are adjacent with no await/yield between them; over-cap requests do not enumerate. It reads only the `.state` scalar and maps typed outcomes directly into report coverage and omissions. Automated tests have been added; exact-head CI for this slice is pending. Upload version routing and the two-Core performance benchmark remain outstanding. The 20,000-state cap is still provisional.
+The current draft PR #8 now includes a separate v2 report builder, a typed aggregate-only collector, and the explicit per-report boolean opt-in (default false). The collector's preflight and enumeration calls are adjacent with no await/yield between them; over-cap requests do not enumerate. It reads only the `.state` scalar and maps typed outcomes directly into report coverage and omissions. Automated tests have been added; exact-head CI for this slice is pending. Upload version routing and the two-Core performance benchmark remain outstanding. The 20,000-state cap is benchmark-validated on both supported Core versions.
 
 
 ## Upload routing implementation and CI checkpoint
-The fixed version map is implemented: validated schema v1 documents retain the `v1` storage partition, and schema v2 documents use `v2`. Validation and serialization precede any network call; invalid or unknown schema pairs are covered by zero-network tests. Exact-head CI run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four required jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`. The 20,000-state cap remains provisional pending the separate two-Core benchmark.
+The fixed version map is implemented: validated schema v1 documents retain the `v1` storage partition, and schema v2 documents use `v2`. Validation and serialization precede any network call; invalid or unknown schema pairs are covered by zero-network tests. Exact-head CI run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four required jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`. The 20,000-state cap is benchmark-validated on both supported Core versions.
 
 
 ## Benchmark harness implementation
 A dedicated manual-dispatch benchmark job in the existing CI workflow now implements the documented protocol on HA Core 2026.11.0 and 2026.12.4. It measures real StateMachine populations at 0, 1,000, 10,000, and 20,000, uses two warm-ups and ten measured repetitions, records separate phase timings and peak additional memory, and uploads raw JSON artifacts. A 20,001-state check patches enumeration to fail if invoked and requires the typed `record_limit` outcome. The benchmark is excluded from the standard Python test job and runs only when CI is manually dispatched with the feature branch selected; the 20,000 cap remains provisional pending artifact review.
+
+
+## Completed benchmark results and cap decision — 2026-12-29
+
+Benchmark workflow run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) completed successfully on PR head `a651c69dddfc364e6ba5ac5102a3f12cecb7d25e`. Both matrix jobs passed. Raw JSON artifacts are `entity-health-benchmark-2026.11.0` (artifact 18114629726) and `entity-health-benchmark-2026.12.4` (artifact 18116297135).
+
+The two runs used the same Ubuntu Linux x86_64 runner image and Python 3.14.11. The benchmark populated a real Home Assistant StateMachine outside timed regions, performed two warm-ups and ten measured repetitions for each size, and recorded separate preflight, enumeration, aggregation, end-to-end timings, and peak additional allocation.
+
+| State count | Core 2026.11.0 end-to-end median / maximum | Core 2026.12.4 end-to-end median / maximum |
+|---:|---:|---:|
+| 0 | 0.006 / 0.009 ms | 0.007 / 0.012 ms |
+| 1,000 | 0.077 / 0.088 ms | 0.078 / 0.106 ms |
+| 10,000 | 0.778 / 0.790 ms | 0.804 / 0.825 ms |
+| 20,000 | 1.582 / 1.594 ms | 1.586 / 1.661 ms |
+
+At 20,000 states, median preflight was approximately 0.001 ms on both versions; median enumeration was 0.150 ms and 0.169 ms; median aggregation was 1.133 ms and 1.141 ms. Peak additional allocation for one collection was 160,472 bytes on both. These are temporary collection allocations; they do not include the already-existing state-machine storage. The isolated maximum enumeration samples were 3.320 ms and 3.305 ms; end-to-end maxima remained below 1.7 ms.
+
+Both 20,001-state correctness checks returned the typed `record_limit` outcome, with enumeration confirmed not called and no partial report payload.
+
+**Decision:** retain **20,000** as the benchmark-validated per-invocation maximum. The measured latency and temporary allocation are consistent across both supported Core versions. Do not raise the cap without new benchmark evidence; rerun if the collection implementation materially changes.

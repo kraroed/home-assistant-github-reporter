@@ -25,7 +25,7 @@ A schema-v2 report is required because v1 is closed and its source ID and payloa
 
 ## Collection boundary
 
-- First call the count-only state-machine API `hass.states.async_entity_ids_count()` from the event loop. The proposed hard cap is **20,000 tracked states per collection**; this is a provisional design bound, not implemented or benchmark-validated.
+- First call the count-only state-machine API `hass.states.async_entity_ids_count()` from the event loop. The hard cap is **20,000 tracked states per collection**. The two-Core benchmark on identical Linux/Python runners supports retaining this value; measured results are recorded in `docs/REPORT_SCHEMA_V2_DESIGN.md` and `docs/TESTING.md`.
 - If the preflight count exceeds 20,000, fail closed before calling `async_all()`; emit no partial counts. If within the cap, call `hass.states.async_all()` and inspect only each returned state's `.state` scalar. Do not yield between preflight and enumeration.
 - Read only each returned state's `state` scalar, comparing it to Home Assistant's `STATE_UNAVAILABLE` and `STATE_UNKNOWN` constants.
 - Do not access or serialize `entity_id`, domain, object ID, friendly name, attributes, timestamps, context, registry data, device data, or integration/config-entry data.
@@ -50,7 +50,7 @@ No persistent option, always-on listener, scheduled collection, automatic upload
 
 - If count preflight or state enumeration fails, emit coverage status `failed`, no count payload, and a controlled `source_error` omission. Never include exception text.
 - If the preflight count exceeds the proposed 20,000-state cap, do not call `async_all()`; emit coverage status `failed`, no count payload, and a controlled `record_limit` omission. The omission count is exactly `1` (one omitted source payload), not the number of entities/states.
-- The 20,000 cap is provisional. Benchmark at the cap and test just-over-cap behavior before implementation; an over-limit test must prove `async_all()` is never called. Do not raise the cap without benchmark evidence.
+- The 20,000 cap has been benchmarked at 0, 1,000, 10,000, and 20,000 on both supported Core versions. The 20,001-state correctness test proves `async_all()` is never called. Do not raise the cap without new benchmark evidence.
 - Keep report payload under the existing 256 KiB limit and validate all counts as non-negative integers, rejecting booleans and overflow.
 - Empty installations are valid: all four counts may be zero.
 - Enforce the arithmetic invariant in both runtime validation and tests.
@@ -109,6 +109,6 @@ No per-domain breakdown, integration attribution, entity/device identifiers, nam
 
 ## Design decision reconciliation — 2026-12-29
 
-The reviewed baseline selects schema v2 for all newly generated reports, including opt-out reports where entity-health coverage is `disabled`. Existing v1 reports remain valid and retain `/v1/` upload paths. Exact `(schema_id, schema_version)` dispatch is required. The proposed 20,000-state cap remains provisional pending benchmark evidence on both supported Core versions. This proposal remains unimplemented; no runtime changes or uploads are authorized by this document.
+The reviewed baseline selects schema v2 for all newly generated reports, including opt-out reports where entity-health coverage is `disabled`. Existing v1 reports remain valid and retain `/v1/` upload paths. Exact `(schema_id, schema_version)` dispatch is required. The 20,000-state cap is benchmark-validated on both supported Core versions. The v2 builder, collector, service opt-in, validator, and upload routing are implemented on draft PR #8; live Home Assistant collection and report upload remain separate actions and are not authorized by this design document.
 
 See [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2_DESIGN.md) and [`schemas/report-v2.schema.json`](schemas/report-v2.schema.json) for the consolidated contract and structural schema.

@@ -4,7 +4,7 @@
 
 The implementation phases through the current reporting pipeline are integrated on public `main`; PRs #1–#7 are merged. Current head: `aab32bb8155d9da2d051c7001c1cb26f85ee8dad`. Exact-head CI [52445250456](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52445250456) passed all four jobs: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4. Marketplace installation, private destination configuration, schema-v1 local generation, and one manually authorized upload with independent GitHub verification are confirmed. The single upload approval is consumed; any further write to the private report repository requires fresh explicit approval.
 
-**Current next milestone: design review only — aggregate entity-health source for schema v2.** No source provider or schema-v2 support is implemented. The proposed per-report opt-in defaults off. The proposed 20,000-state maximum is provisional and must be benchmarked; preflight must use the count-only state-machine API and reject over-limit installations before calling `async_all()`. Preserve schema-v1 validation and upload compatibility. No HA runtime change/restart, release, catalog submission, or private report-repository write is authorized. Earlier phase notes below are historical implementation snapshots and are superseded wherever they conflict with this checkpoint.
+**Current milestone: complete schema-v2 acceptance on draft PR #8.** Schema-v2 validation, report construction, typed aggregate collection, strict per-report opt-in, and fixed v1/v2 upload routing are implemented. The 20,000-state cap is benchmark-validated on both supported Core versions; over-cap preflight rejects 20,001 states without enumeration. Preserve schema-v1 compatibility. No live HA collection, runtime change/restart, report upload, release, catalog submission, or private report-repository write is authorized. Earlier phase notes below are historical snapshots and are superseded wherever they conflict with this checkpoint.
 
 This is a quality-gated roadmap, not a deadline commitment. Each phase advances only after its acceptance checks pass.
 
@@ -88,7 +88,7 @@ PR #8 now adds a separate v2 builder, a closed typed aggregate collector, and a 
 
 
 ## V2 upload routing and CI checkpoint — 2026-12-29
-The v2 builder, typed collector, per-report opt-in, and fixed v1/v2 upload routing are implemented on draft PR #8. Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`. The remaining performance gate is the reproducible two-Core benchmark; the 20,000 cap stays provisional until measurements and 20,001 correctness checks are recorded.
+The v2 builder, typed collector, per-report opt-in, and fixed v1/v2 upload routing are implemented on draft PR #8. Exact-head run [52452010137](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452010137) passed all four jobs on `b0a1e470469cb320c70222f721d4a63c2d3a0a9a`. The two-Core benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both Core versions; the measured 20,000-state end-to-end medians were 1.582 ms and 1.586 ms, and both 20,001 no-enumeration checks passed. Retain 20,000 as benchmark-validated.
 
 
 ## Two-Core benchmark harness — ready for manual execution

@@ -145,3 +145,13 @@
 - [x] Keep the benchmark out of the standard test job; expose it as a separate job on manual dispatch of the existing CI workflow.
 - [ ] Manually dispatch CI with the feature branch selected, then retrieve both benchmark artifacts.
 - [ ] Review results and decide whether the provisional 20,000 cap is acceptable; synchronize schema and documentation if it changes.
+
+
+## Final cap benchmark acceptance
+- [x] Retrieve and inspect both benchmark artifacts from run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412).
+- [x] Verify identical runner/Python environment for Core 2026.11.0 and 2026.12.4.
+- [x] Confirmed 20,000-state median end-to-end collection: 1.582 ms / 1.586 ms; maximum: 1.594 ms / 1.661 ms.
+- [x] Confirmed peak additional collection allocation: 160,472 bytes on both Core versions.
+- [x] Confirmed 20,001 states returns record_limit without async_all enumeration on both versions.
+- [x] Retain 20,000 as the benchmark-validated maximum. Do not raise without new measurements.
+- [ ] Complete exact-head CI for the documentation and constant-comment update.
