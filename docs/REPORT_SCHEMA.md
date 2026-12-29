@@ -1,4 +1,4 @@
-# Home Assistant report schema v1
+# Home Assistant report schemas — v1 implemented; v2 design
 
 **Status:** normative design contract. The isolated runtime validator and deterministic serializer are implemented; report collection and upload are not implemented.
 
@@ -127,3 +127,8 @@ See [`docs/TESTING.md`](TESTING.md). At minimum test:
 ## Change control
 
 A new source, field, or output format is not authorized merely because it is technically easy to collect. Update this contract, JSON Schema, ADRs, security/privacy model, source catalog, checklist, and adversarial tests in the same change. Explain its privacy classification and user-visible opt-in behavior. Keep schema v1 closed.
+
+
+## Schema v2 design contract (not implemented)
+
+Schema v1 above remains the implemented, closed contract. The proposed v2 envelope is specified separately in [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2_DESIGN.md), with a machine-readable structural schema at [`schemas/report-v2.schema.json`](schemas/report-v2.schema.json). V2 uses exact schema-ID/version dispatch, adds only the optional aggregate `entity_health_summary` payload, and requires exactly ordered `core_metadata` plus `entity_health_summary` coverage records. All newly generated reports are proposed to use v2, even when the per-report opt-in is false; in that case coverage is `disabled` and there is no payload or omission. Existing v1 documents remain valid and retain their `/v1/` upload paths. V2 is not implemented; do not describe its schema, service input, or collector as runtime functionality. The 20,000-state cap remains provisional pending benchmark acceptance.
