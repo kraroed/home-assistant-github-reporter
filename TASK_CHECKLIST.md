@@ -9,6 +9,8 @@
 - [ ] Add Draft 2020-12 meta-validation (`Draft202012Validator.check_schema`) and positive/negative instance tests with `FormatChecker` for v2.
 - [ ] Define and test schema/runtime numeric parity for schema version, entity counts, and omission count (including integral floats accepted structurally but rejected at runtime), strict boolean rejection, count arithmetic, and omission reason/status consistency.
 - [ ] Benchmark 20,000-state cap on both supported HA Core versions; retain provisional status until measured.
+- [ ] Follow the reproducible benchmark protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`: same runner/Python where possible, real state-machine fixtures, separate preflight/enumeration/aggregation timings, at least ten measured repetitions after warm-up, and recorded environment/raw results.
+- [ ] Add the concrete positive/negative structural v2 instance vectors in `docs/TESTING.md`; keep schema-only assertions separate from runtime arithmetic and typed failure-cause assertions.
 - [ ] Review/sign off the consolidated design before implementation.
 - [ ] Implement v2 validator/serializer dispatch and maintain byte/behavior-compatible v1 regression tests.
 - [ ] Implement v2 report builder/service option and aggregate collector with privacy/resource adversarial tests.
