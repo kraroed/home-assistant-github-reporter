@@ -168,3 +168,11 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Both versions passed the 20,001-state check: typed `record_limit`, no partial payload, and `async_all()` confirmed not called.
 - [x] Decision: retain and mark the 20,000-state cap benchmark-validated. The results do not justify lowering it; do not raise it without new evidence. Incremental memory figures describe temporary collection allocations, not the Home Assistant state machine's pre-existing memory footprint.
 - [x] Exact-head CI run [52453160824](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453160824) passed all four jobs on `cf8abd6dbe8693d3a8fdda1d0ecb7601f0683a92`: Home Assistant validation, HACS validation, and Python tests on HA Core 2026.11.0 and 2026.12.4. PR #8 remains draft/open/unmerged; no live HA collection or report upload was performed.
+
+
+## Final PR #8 exact-head CI verification — 2026-12-29
+
+- [x] Exact PR head `f9ffce096cfcda573699298b442896939cd17a61` verified by workflow run [52453353672](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453353672).
+- [x] All four required jobs passed: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
+- [x] The benchmark matrix was skipped in this ordinary CI run by design; its independent run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both benchmark jobs and both artifacts were reviewed.
+- [x] PR #8 remains open, draft, and unmerged. No live HA collection, report upload, private-repository write, merge, or release was performed.

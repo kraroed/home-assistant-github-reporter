@@ -233,3 +233,7 @@ At 20,000, maximum end-to-end times were 1.594 ms and 1.661 ms; median aggregati
 
 ## Final implementation and documentation CI checkpoint
 Exact-head run [52453160824](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453160824) passed all four required jobs on commit `cf8abd6dbe8693d3a8fdda1d0ecb7601f0683a92`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4. The separate benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) also passed both Core-specific benchmark jobs.
+
+
+## Exact-head PR #8 CI result
+The final pre-reconciliation PR head `f9ffce096cfcda573699298b442896939cd17a61` passed all four required jobs in [run 52453353672](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453353672): Home Assistant validation, HACS validation, and Python tests against HA Core 2026.11.0 and 2026.12.4. The benchmark matrix is a separate manual workflow; its two jobs passed in [run 52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412), with both artifacts reviewed.

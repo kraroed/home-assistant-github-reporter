@@ -157,3 +157,11 @@ Historical design-only and pre-implementation checkboxes below are retained as c
 - [x] Confirmed 20,001 states returns record_limit without async_all enumeration on both versions.
 - [x] Retain 20,000 as the benchmark-validated maximum. Do not raise without new measurements.
 - [x] Exact-head run [52453160824](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453160824) passed all four required jobs on `cf8abd6dbe8693d3a8fdda1d0ecb7601f0683a92`.
+
+
+## Exact-head PR #8 acceptance checkpoint
+- [x] Verify exact PR head `f9ffce096cfcda573699298b442896939cd17a61` in run [52453353672](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453353672).
+- [x] All four required CI jobs passed: HA validation, HACS validation, HA Core 2026.11.0 tests, and HA Core 2026.12.4 tests.
+- [x] Confirm separate benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both matrix jobs and reviewed its artifacts.
+- [x] Preserve PR #8 as draft/open/unmerged; no user-side live collection or report upload was attempted.
+- [ ] Obtain separate user approval before live HA collection testing or any report upload.

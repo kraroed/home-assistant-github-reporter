@@ -40,7 +40,7 @@ The user approved the consolidated design. Structural schema validation, runtime
 
 ## CI and current repository checkpoint
 
-The latest PR #8 head and exact-head CI run are tracked in `CURRENT_STATUS.md`. The v2 implementation and benchmark-result documentation are under review on the open draft PR; the branch has not been merged.
+The v2 implementation and benchmark-result documentation are under review on draft PR #8. The last verified exact-head CI passed all four required jobs on `f9ffce096cfcda573699298b442896939cd17a61`; the latest branch checkpoint is tracked in `CURRENT_STATUS.md`. The branch has not been merged.
 
 The supported Python test matrix covers Home Assistant Core 2026.11.0 and 2026.12.4, alongside Home Assistant validation and HACS validation.
 
