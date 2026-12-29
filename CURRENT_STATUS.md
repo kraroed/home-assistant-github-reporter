@@ -46,3 +46,10 @@
 ## Typed collector outcome clarification
 
 The design now explicitly requires a closed collector result (aggregate success, `record_limit`, or `source_error`) and direct builder mapping of the typed failure to the corresponding coverage/omission. The builder must not infer failure causes from exception text or partial counts. This is design/test clarification only; v2 remains unimplemented.
+
+
+## Exact-head CI reconciliation — 2026-12-29
+
+- [x] Documentation checkpoint `a83cc2442081a1523a4660bd0edac1cee1a41335` completed exact-head CI run [52449482124](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449482124) successfully; Home Assistant validation, HACS validation, and Python tests on HA Core 2026.11.0 and 2026.12.4 all passed.
+- [x] The subsequent typed-outcome documentation checkpoint `449d6cef88a6731883f795bacda307395adba1e1` completed exact-head CI run [52449548900](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449548900) successfully.
+- [ ] The successful CI runs validate existing v1 code and repository checks only; they do not load or behaviorally test the proposed v2 schema artifact. V2 structural/runtime tests and benchmarks remain outstanding.
