@@ -51,3 +51,10 @@
 - [x] Exact-head run [52449482124](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449482124) passed all four jobs on `a83cc2442081a1523a4660bd0edac1cee1a41335`.
 - [x] Exact-head run [52449548900](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449548900) passed all four jobs on `449d6cef88a6731883f795bacda307395adba1e1`.
 - [ ] Continue v2 design-only validation; current CI does not execute proposed v2 schema artifact tests.
+
+
+## CI and dependency audit checkpoint — 2026-12-29
+- [x] Exact-head run [52449769456](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449769456) passed all four jobs on `502b7b7a9c255c87285d2ec0457824dcd91ab298`.
+- [ ] Latest main run [52449773429](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449773429) remains in progress; HA Core 2026.11.0 test job is the only unfinished job at the latest check.
+- [x] Confirmed `requirements_test.txt` still lacks the optional RFC 3339 date-time format-validator dependency; add it only after design sign-off/implementation gate.
+- [x] Manually reviewed the schema's conditional payload branches; runtime arithmetic and typed failure-cause validation remain separate required tests. No executable schema tests were run.
