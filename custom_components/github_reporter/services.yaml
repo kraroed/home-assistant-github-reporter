@@ -1,6 +1,14 @@
 generate_report:
   name: Generate report
-  description: Generate and return a minimal Home Assistant Core metadata report. No file is written and no data is uploaded.
+  description: Generate a schema-v2 report. Entity-health aggregation is opt-in for this invocation only; generation never writes a file or uploads data.
+  fields:
+    include_entity_health_summary:
+      name: Include aggregate entity health
+      description: When enabled, collect only total, unavailable, unknown, and other state counts for this report. No entity identifiers, names, domains, or attributes are read or included. Defaults to false.
+      required: false
+      default: false
+      selector:
+        boolean:
 
 upload_report:
   name: Upload reviewed report
