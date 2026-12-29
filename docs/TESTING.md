@@ -19,7 +19,7 @@ The CI test environment uses Python 3.14.11. The test plugin resolved Home Assis
 
 ## Report schema v1 — required tests before implementation is considered complete
 
-The normative contract is `docs/REPORT_SCHEMA.md` and `docs/schemas/report-v1.schema.json`. The schema artifact uses JSON Schema draft 2020-12. These are planned tests; no executable schema validator or report serializer exists yet.
+The normative contract is `docs/REPORT_SCHEMA.md` and `docs/schemas/report-v1.schema.json`. The runtime v1 validator and deterministic serializer are implemented in `custom_components/github_reporter/report.py`; their executable tests are in `tests/test_report.py`. The v1 JSON Schema artifact is also meta-validated and exercised by the test suite. The cases below describe the v1 contract and retained regression expectations; they are not a statement that the v2 artifact has been validated.
 
 ### Positive cases
 1. Minimal valid report with Core and integration versions, UUIDv4 report ID, UTC timestamp, one `core_metadata` coverage record, and empty omissions.
