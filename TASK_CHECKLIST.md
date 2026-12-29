@@ -1,3 +1,10 @@
+## Repository metadata confirmation — 2026-12-28
+- [x] Confirm GitHub repository description is now populated.
+- [x] Confirm seven relevant GitHub topics are now populated.
+- [x] Confirm HACS brand validation completed successfully on the icon-asset run.
+- [ ] Obtain a fresh HACS validation run after description/topics were set; prior run `52422975263` still logged the earlier missing-metadata failures and is not accepted as validation of the updated settings.
+- [ ] Resolve GitHub license metadata (`license:null`) through an approved default-branch distribution plan.
+
 ## Brand asset and CI follow-up — 2026-12-28
 - [x] Create and add `custom_components/github_reporter/brand/icon.png` (256×256 transparent PNG).
 - [x] Create and add `custom_components/github_reporter/brand/icon@2x.png` (512×512 transparent PNG).
