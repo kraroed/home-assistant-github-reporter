@@ -175,10 +175,10 @@ Historical design-only and pre-implementation checkboxes below are retained as c
 - [x] Add `docs/RELEASE_PROCESS.md`; every release handoff must include a copy-ready tag, title, and complete description.
 - [x] Record the current release-preparation checkpoint in `CURRENT_STATUS.md`.
 - [ ] Verify CI for the final documentation checkpoint.
-- [ ] Recheck tag and release absence before publication.
-- [ ] Ask for explicit approval before creating tag `v0.2.0` or the GitHub release.
-- [ ] Verify Marketplace availability separately after release publication.
-- [ ] Complete local-only schema-v2 generation test in Home Assistant after Marketplace update is available; do not upload a report.
+- [x] Rechecked tag/release immediately before publication; stable `v0.2.0` release was subsequently published and independently verified.
+- [x] Obtained explicit user approval and published stable release `v0.2.0`.
+- [x] User confirmed the `0.2.0` update was installed through the configured custom-repository HACS path. The repository is not listed in the HACS default catalog.
+- [x] Completed the local-only schema-v2 collected-path generation test after version `0.2.0` was installed; no report upload was performed.
 
 ## Live Home Assistant schema-v2 generation — 2026-12-29
 - [x] User confirmed integration version `0.2.0` installed.
