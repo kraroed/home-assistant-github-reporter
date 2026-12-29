@@ -3,9 +3,10 @@
 ## Repository and CI
 
 - Repository: public, default branch `main`.
-- Latest refreshed `main` head at this checkpoint: `34b24d3f859f5c1ab699e42dab557b911a57190b`.
+- Latest refreshed `main` head at this checkpoint: `8ffe4536a418a2842ed5173bcaa1fa0c14cb9ad1`.
 - Exact-head CI run [52448440013](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448440013) passed all four jobs on `2bc110e098959d7537ebc36f7eae5655bbd44d81`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
-- Exact-head push CI run [52448653610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448653610) passed all four jobs on `34b24d3f859f5c1ab699e42dab557b911a57190b`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
+- Exact-head push CI run [52448653610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448653610) passed all four jobs on the immediately preceding documentation head `34b24d3f859f5c1ab699e42dab557b911a57190b`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
+- The current status-only documentation commit `8ffe4536a418a2842ed5173bcaa1fa0c14cb9ad1` was just pushed; its exact-head CI run has not yet appeared in the connector results and must be checked before claiming this head is validated.
 - Earlier exact-head run [52448394364](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448394364) passed all four jobs on `99df24c4922c54a2750a6e2724cfafa1395e7ba9`.
 
 
