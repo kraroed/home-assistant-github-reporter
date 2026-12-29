@@ -1,6 +1,6 @@
 # Marketplace readiness
 
-**Status:** prepared for review; not installable yet.
+**Status:** repository is public; not installable yet because the integration is not on the default branch and remaining readiness gates are open.
 
 This document distinguishes installation through Home Assistant Marketplace's **Add from link** flow from inclusion in the general Marketplace catalog.
 
@@ -19,14 +19,14 @@ For this repository, the following are true on PR #7's feature branch:
 
 The following gates remain:
 
-1. **Repository visibility:** it is currently private. Marketplace cannot add a private repository.
+1. **Repository visibility:** complete. GitHub now confirms the repository is public.
 2. **Default branch:** the current `main` branch contains only the original README. The integration and HACS metadata currently exist on the stacked feature branch `design/manual-github-report-upload`. They must reach the repository's default branch before a normal Add from link installation can use them.
 3. **Brand assets:** no local brand asset directory/icon is present in the feature-branch tree. For custom integrations on Home Assistant 2026.3 and later, brand images belong inside `custom_components/github_reporter/brand/`; a separate pull request to the Home Assistant Brands repository is no longer the normal path. Add at least `icon.png`; use a transparent, trimmed PNG at 256×256 pixels and provide `icon@2x.png` at 512×512 for high-DPI. Optional `logo.png`, `dark_icon.png`, `dark_logo.png`, and corresponding @2x variants are supported. Do not use Home Assistant's own logo or branding. The Marketplace brand site displays pre-install images from the latest release of catalog integrations, so a release will matter for catalog presentation even though Add from link itself can install from the default branch.
 4. **Repository metadata:** the GitHub repository currently has no description and no topics. HACS general publishing guidance expects both.
-5. **HACS validation:** the workflow defines `hacs/action`, but its job is deliberately skipped while the repository is private. It has not passed. Run it against the public candidate and resolve every finding before claiming HACS validation.
+5. **HACS validation:** the workflow defines `hacs/action`. The first CI run after the visibility change, [52416765401](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52416765401), still reported the HACS job as skipped. It has not passed. Trigger a fresh PR workflow with the repository public, then resolve every finding before claiming HACS validation.
 6. **Home Assistant validation:** hassfest and the Python matrix have passed on PR #7's latest exact head, but these checks do not establish Marketplace installation or live Home Assistant behavior.
 
-No repository visibility, default-branch, release, branding, or live Home Assistant change is made by this readiness document.
+Repository visibility was changed to public by the repository owner. No default-branch, release, branding, or live Home Assistant change is made by this readiness document.
 
 ## General Marketplace catalog inclusion
 
@@ -38,7 +38,7 @@ A full GitHub release is not required merely to add a custom repository by link:
 
 1. Finish the stacked implementation/documentation review and exact-head CI.
 2. Add local custom-integration brand assets under `custom_components/github_reporter/brand/` and prepare repository description/topics.
-3. Obtain explicit approval for the required GitHub distribution changes, including making the repository public and integrating the reviewed code into the default branch. Do not merge any existing draft PR without approval.
+3. Repository visibility is now public. Obtain separate explicit approval before integrating the reviewed code into the default branch. Do not merge any existing draft PR without approval.
 4. Run HACS Action on the public candidate and resolve all findings; rerun hassfest and the supported Python test matrix on the candidate default branch.
 5. Add the repository to Home Assistant Marketplace using **Add from link** and install it.
 6. Only after installation is available, ask the user to inspect the mobile Actions editor. Do not execute `github_reporter.upload_report`.
