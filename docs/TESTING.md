@@ -123,3 +123,19 @@ CI now has two Python test legs, both on Python 3.14 (latest available patch, sa
 - Home Assistant Core / pytest-homeassistant 2026.12.4 (current release on 2026-12-28).
 
 The official package's stable release history begins at 2026.11.0; no stable `pytest-homeassistant==2026.8.0` release exists. The minimum was therefore raised from 2026.8.0 to 2026.11.0 so the official test package can be version-matched. The matrix initially exposed two environment compatibility issues: setup-python could not resolve the literal patch selector `3.14.2` on the Ubuntu 26.04 runner, so the workflow uses selector `3.14`; and the minimum-version pytest fixture expected a `habluetooth` helper absent from a newer unconstrained dependency, so CI now pins the manifest-matched dependency for each Core release. Corrected exact-head run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both Python test legs and Home Assistant validation. HACS was skipped because the repository is private; it was not passed.
+
+
+## Schema v2 acceptance matrix — design only
+
+The normative design baseline is [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2_DESIGN.md); the proposed structural artifact is [`schemas/report-v2.schema.json`](schemas/report-v2.schema.json). No v2 tests or implementation are claimed complete.
+
+- Dispatch: accept only exact v1/v1 and v2/v2 identity pairs; reject missing, unknown, or mismatched pairs before network access.
+- V1 regression: existing fixtures and serialized bytes remain unchanged; existing uploads retain `/v1/` paths.
+- V2 envelope: exactly ordered `core_metadata: collected` and `entity_health_summary` coverage; reject missing, duplicate, reordered, extra, or unknown records.
+- Conditional contract: disabled = no payload/no omission; collected = exact four-field payload/no omission; failed = no payload/exactly one controlled omission with count 1.
+- Counts: strict nonnegative integers, booleans rejected, cap enforced, arithmetic invariant enforced at runtime, and omission reason must match failure cause.
+- Service: default false, strict boolean only, and opt-out proves neither preflight nor enumeration is invoked.
+- Collector: zero/mixed states, malformed state, enumeration mismatch/error, property-access traps, over-cap proves `async_all()` is not called, and no partial counts on failure.
+- Benchmark and cap acceptance: measure at 20,000 and test 20,001 under HA Core 2026.11.0 and 2026.12.4; do not use brittle wall-clock assertions.
+- Upload: fixed validated version map, v2 `/v2/`, v1 `/v1/`, create-only behavior unchanged, and all invalid/unknown versions make zero network requests.
+- Run full tests on both Core versions plus hassfest and HACS; verify exact commit/run. User-side live collection and any real upload require separate approval.
