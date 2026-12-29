@@ -92,3 +92,18 @@ A full GitHub release is not required merely to add a custom repository by link:
 - [HACS: Integration requirements](https://hacs.dev/docs/publish/integration/)
 - [HACS: GitHub Action](https://www.hacs.dev/docs/publish/action/)
 - [HACS: Include default repositories](https://www.hacs.dev/docs/publish/include/)
+
+
+## Live HACS reconciliation — 2026-12-29
+
+PR #7 head `72e58a304603fd64bdc94d25be1374cb34a3b6f4` triggered workflow run [52423479153](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52423479153). The fresh HACS job completed and reported **1/10 checks failed**, not the earlier four-check result:
+
+- Repository description: passed.
+- Repository topics: passed.
+- Local integration brand validation: passed.
+- License: failed because GitHub reports that the repository has no recognized license.
+- Manifest categories: warning only; not counted as a failed check.
+
+This isolates the remaining HACS failure to license recognition. The root MIT `LICENSE` file is present on the feature branch, but the repository's default branch `main` does not contain it, so GitHub's license metadata remains null. Do not change the default branch or merge the stacked PRs without explicit approval. The earlier HACS logs that reported missing description/topics/brand are superseded by this fresh run.
+
+Run 52423479153 also completed Home Assistant validation successfully and the HA 2026.12.4 Python test leg successfully. The HA 2026.11.0 Python leg was still in progress at the time of this note; do not claim the workflow passed until that leg and the overall run complete successfully.
