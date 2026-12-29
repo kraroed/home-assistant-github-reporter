@@ -13,6 +13,9 @@ from pathlib import Path
 
 import pytest
 
+if os.environ.get("RUN_ENTITY_HEALTH_BENCHMARK") != "1":
+    pytest.skip("manual benchmark workflow only", allow_module_level=True)
+
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN, __version__ as CORE_VERSION
 
 from custom_components.github_reporter.entity_health import (
