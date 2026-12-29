@@ -405,3 +405,13 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Record HACS validation as skipped (private repository), not passed.
 - [x] Recheck PRs #1–#7: all remain open, draft, and unmerged.
 - [ ] Continue Marketplace distribution preparation; no public visibility, default-branch changes, merges, or releases without explicit approval.
+
+
+## PR #7 exact-head CI closure — 2026-12-28 (latest)
+- [x] Verify current PR #7 head `d83f304437da7d2e43a65c5d1b8a4fe26fe1a2a3` against workflow run [52416191683](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52416191683).
+- [x] Home Assistant validation passed.
+- [x] Python tests passed on HA Core 2026.11.0 and 2026.12.4.
+- [x] HACS validation was skipped because the repository is private; do not count it as passed.
+- [x] Recheck PRs #1–#7: all remain open, draft, and unmerged.
+- [ ] Continue Marketplace preparation without changing repository visibility, default-branch content, release state, or PR merge state absent explicit approval.
+- [ ] Do not request mobile Actions-editor validation until Marketplace installation is available.
