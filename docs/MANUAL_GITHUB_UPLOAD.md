@@ -1,3 +1,19 @@
+## Verified live upload milestone — 2026-12-29
+
+The user approved and completed exactly one real upload from the installed Home Assistant integration. This is separate from the mocked-test evidence above.
+
+- Generated report ID: `108cc0dd-5e00-4120-92c1-3100c979bab4`.
+- Generated at: `2026-12-29T03:46:52Z`; HA Core `2026.12.3`; reporter `0.1.0`; schema v1.
+- Source coverage: `core_metadata` = `collected`; omissions: none. No other diagnostic sources were collected.
+- Destination: private repository `kraroed/home-assistant-reports`, branch `main`.
+- Created path: `home-assistant-reports/v1/2026/12/29/108cc0dd-5e00-4120-92c1-3100c979bab4.json`.
+- Content/blob SHA: `ffecfecadcb432561ad5202536309c80a4b7f32c`.
+- Commit: [`80f64635bf5b990d808f58e31d6579cb74504b53`](https://github.com/kraroed/home-assistant-reports/commit/80f64635bf5b990d808f58e31d6579cb74504b53).
+- File: [verified report](https://github.com/kraroed/home-assistant-reports/blob/main/home-assistant-reports/v1/2026/12/29/108cc0dd-5e00-4120-92c1-3100c979bab4.json).
+- Independent verification fetched the exact path from GitHub, matched the returned blob SHA, checked the report contents against the generated report, and confirmed the commit metadata/diff. The successful create-only write also confirms the configured fine-grained token had the required Contents write access for this destination.
+
+**Evidence boundary:** This confirms the live upload path and one actual publication, not broad Home Assistant diagnostic coverage. Schema v1 remains intentionally limited to Core metadata. The user's one-time upload approval is exhausted; do not perform another upload, test write, retry, or publication unless the user gives fresh explicit approval. Do not request or expose the token.
+
 # Manual GitHub report upload
 
 ## Status
