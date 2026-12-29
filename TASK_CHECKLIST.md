@@ -211,3 +211,12 @@ Historical design-only and pre-implementation checkboxes below are retained as c
 - [x] Stored JSON matched the reviewed report and its disabled coverage state.
 - [x] No retry was needed. The one-time authorization is consumed; fresh approval is required for any further upload or private-repository write.
 - [x] Public documentation records the acceptance without private report identifiers, timestamps, hashes, or payload values.
+## Live schema-v2 collected-path manual upload acceptance — 2026-12-29
+- [x] User authorized one collected-path v2 report upload.
+- [x] Independently fetched the exact private-repository file and confirmed its content/blob SHA matched the upload result.
+- [x] Independently checked the destination commit and confirmed the expected v2 path was created on `main`.
+- [x] Verified stored content matched the reviewed report, including collected entity-health coverage and aggregate payload.
+- [x] Both v2 generation branches and both v2 manual upload branches (collected and disabled) are now user-tested and independently verified.
+- [x] Controlled-failure branches remain automated-test evidence only; no live failure was induced.
+- [x] This upload authorization is consumed. Fresh explicit approval is required for any further upload, retry, or private-repository write.
+- [x] Public documentation excludes private report identifiers, timestamps, hashes, and aggregate values.
