@@ -1,3 +1,6 @@
+## Proposed aggregate entity-health source (not implemented)
+A narrowly scoped `entity_health_summary` is proposed for a future schema v2. It would be opt-in on each report-generation invocation (default off) and expose only total, unavailable, unknown, and other entity counts. It must not export entity IDs, names, domains, values, attributes, registry/device data, timestamps, context, Recorder/history, or logs. Collection would read only the state scalar from Home Assistant's state-machine API and discard per-entity references after aggregation. The proposal and compatibility/test requirements are documented in `docs/ENTITY_HEALTH_SUMMARY_SOURCE.md`. Schema v1 remains unchanged; no collection implementation is claimed.
+
 # Security and privacy model
 
 **Status:** baseline requirements and report schema v1 contract specified; isolated validator/serializer and schema tests implemented on PR #4. Collection, text redaction for future text-bearing sources, and GitHub transport remain pending.
