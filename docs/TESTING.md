@@ -285,3 +285,7 @@ After explicit one-time user authorization, the reviewed v2 report generated wit
 The stored JSON matched the reviewed collected-path report: schema v2, integration version `0.2.0`, ordered `core_metadata: collected` and `entity_health_summary: collected` coverage, the four-field aggregate summary, and empty omissions. Private report identifiers, timestamps, hashes, commit identifiers, and actual aggregate values are intentionally excluded.
 
 Together with the previously recorded disabled-path upload, this completes user-side manual upload acceptance for both v2 generation branches. Both collected and disabled generation branches were also exercised locally in Home Assistant. Controlled-failure branches remain covered by automated tests; no live failure was induced. The one-time authorization for the collected-path upload is consumed, and any further upload, retry, or private-repository write requires fresh explicit approval.
+
+## Exact-head CI after collected-path upload documentation — 2026-12-29
+
+Exact-head push CI run [52617988246](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52617988246) completed successfully on commit `5759445494797d55c45c417f3f34d1dc8c423eb4`. All four required jobs passed: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4. The ordinary CI benchmark job was skipped as expected; the separate two-Core benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both benchmark jobs.
