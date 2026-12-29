@@ -41,3 +41,8 @@
 - No additional report upload or private destination write without fresh explicit approval.
 - No release, visibility change, merge, or destructive action without explicit approval.
 - Keep design, implementation, automated tests, exact-head CI, Marketplace installation, live HA validation, and live GitHub publication as separate evidence categories.
+
+
+## Typed collector outcome clarification
+
+The design now explicitly requires a closed collector result (aggregate success, `record_limit`, or `source_error`) and direct builder mapping of the typed failure to the corresponding coverage/omission. The builder must not infer failure causes from exception text or partial counts. This is design/test clarification only; v2 remains unimplemented.
