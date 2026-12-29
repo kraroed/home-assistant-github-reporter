@@ -33,7 +33,7 @@
     "step": {
       "init": {
         "title": "Report destination preferences",
-        "description": "These preferences are saved for the future report uploader. No report upload is implemented in this foundation.",
+        "description": "These preferences select the branch and dedicated directory used by manual report uploads. No upload occurs until the upload service is explicitly invoked.",
         "data": {
           "branch": "Target branch",
           "report_directory": "Dedicated report directory"

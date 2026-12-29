@@ -1,3 +1,43 @@
+> **Default-branch integration checkpoint — 2026-12-29:** PR #1–#6 have now been merged into `main` in dependency order after confirming their exact implementation heads had successful CI runs. Merge commits: #1 `5dede1ded27cdb8ea025bf1f957c6e5685ee6121`; #2 `57244353b61d92319a78d96426fa7faab585834d`; #3 `bfc7ef7efbbfc443cdefbf774a4c78329f8d4734`; #4 `66698fcdb8e4435c7d499be952a3e4b0cfb324d0`; #5 `27f5c4a3caeb916aea3be82c88baed728f5238b7`; #6 `2682d9c8bf54d2271e7c642fc5ec5f07c6a834f0`. GitHub now recognizes the root MIT license on `main` (`license.key=mit`). PR #7 has been retargeted to `main` and marked ready for review; it remains open and unmerged. Its latest exact-head run before this retarget, `52423680409` on `c9f7c127457ac10e393c891568cda0a1180958b0`, passed Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4), but HACS failed solely because GitHub did not yet recognize the license on the default branch. A fresh HACS run on a new PR #7 merge ref is still required; do not claim HACS passed until it does. PR #7's documentation is being reconciled to this state. No Home Assistant installation/configuration change, release/catalog submission, or real GitHub report upload has occurred. Historical statements below that say PRs #1–#7 are all open/draft/unmerged or that `main` lacks the integration/license are superseded by this checkpoint.
+
+## Repository metadata confirmation — 2026-12-28
+- [x] Confirm GitHub repository description is now populated.
+- [x] Confirm seven relevant GitHub topics are now populated.
+- [x] Confirm HACS brand validation completed successfully on the icon-asset run.
+- [ ] Obtain a fresh HACS validation run after description/topics were set; prior run `52422975263` still logged the earlier missing-metadata failures and is not accepted as validation of the updated settings.
+- [ ] Resolve GitHub license metadata (`license:null`) through an approved default-branch distribution plan.
+
+## Brand asset and CI follow-up — 2026-12-28
+- [x] Create and add `custom_components/github_reporter/brand/icon.png` (256×256 transparent PNG).
+- [x] Create and add `custom_components/github_reporter/brand/icon@2x.png` (512×512 transparent PNG).
+- [x] Keep the artwork independent of Home Assistant's own logo/branding.
+- [ ] Confirm the HACS brand validation check passes on a public-repository PR run.
+- [ ] Set repository description and valid topics in GitHub repository settings; the connected GitHub actions do not expose these settings.
+- [ ] Resolve GitHub license detection after an approved default-branch distribution path makes the existing MIT `LICENSE` visible on `main`.
+- [ ] Reconcile exact-head CI after all documentation changes; run `52422915209` on icon commit `965c6c6292ce0833000aba0d7aa1e0f7c8264106` was queued at last check.
+
+## Public HACS validation follow-up — 2026-12-28
+- [x] Verify repository visibility is public.
+- [x] Recheck PRs #1–#7: all open, draft, and unmerged.
+- [x] Run HACS validation in public context on PR #7 head `3f9076a1e7ce04d5e1a25ceea43cc7e77436a61e` (run `52422499882`).
+- [x] Confirm Home Assistant validation and Python test legs (Core 2026.11.0 and 2026.12.4) passed on that run.
+- [ ] Resolve HACS failure: set a repository description.
+- [ ] Resolve HACS failure: configure valid repository topics.
+- [ ] Resolve HACS failure: make GitHub recognize the existing MIT `LICENSE` file (`license` API metadata currently null).
+- [ ] Resolve HACS failure: add reviewed local brand assets at `custom_components/github_reporter/brand/icon.png` (and high-DPI `icon@2x.png`).
+- [ ] Consider adding supported Home Assistant integration categories to `manifest.json`; HACS currently warns but does not fail this check.
+- [ ] Re-run HACS and the full test/validation matrix after fixes.
+- [ ] Obtain explicit approval before integrating the PR stack into default `main`; no PR merge is authorized by making the repository public.
+
+## Public repository follow-up — 2026-12-28
+- [x] Verify GitHub repository visibility is public.
+- [x] Recheck PRs #1–#7: all remain open, draft, and unmerged.
+- [x] Verify PR #7 current head `4e6ae7f85a25fe6b1bf21c6284fef30a71195864` completed run [52416765401](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52416765401): Home Assistant validation and both Python test legs passed.
+- [ ] Rerun the PR workflow in the public-repository context; HACS validation was skipped in run `52416765401` and is not passed.
+- [ ] Add reviewed local brand assets and repository description/topics.
+- [ ] Obtain explicit approval before integrating the PR stack into the default `main` branch; no PR merge is authorized by the visibility change.
+- [ ] Re-run HACS, hassfest, and the supported Python matrix against the default-branch candidate before Marketplace installation.
+
 # Task checklist
 
 Update this checklist in the same work cycle as implementation, tests, CI, and live validation. Do not mark a task complete based on plans alone.
@@ -9,7 +49,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add MIT license file.
 - [ ] Add contribution guidance and issue templates where useful.
 - [x] Add HACS metadata and a single integration directory.
-- [ ] Submit Home Assistant Brands icon/branding after an approved asset is ready.
+- [ ] Add custom-integration brand assets under `custom_components/github_reporter/brand/` (not a separate Brands-repository submission); validate PNG dimensions and transparency.
 
 ## Architecture and threat model
 - [x] Confirm supported HA/Core/Python versions: minimum Core 2026.11.0 / Python >=3.14.2; additionally tested Core 2026.12.4.
@@ -211,3 +251,224 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Obtain fresh exact-head CI for any subsequent documentation-only commits.
 - [ ] Live HA installation/invocation remains a separate explicit approval gate.
 - [ ] Design GitHub upload as a separate manual action with its own least-privilege, privacy, conflict, verification, and failure contract; do not implement or upload until separately approved.
+
+
+## Manual GitHub report upload — design phase (2026-12-28)
+- [x] Keep local `github_reporter.generate_report` separate from all GitHub network delivery.
+- [x] Add design-only proposal for a distinct `github_reporter.upload_report` action in `docs/MANUAL_GITHUB_UPLOAD_DESIGN.md`.
+- [x] Specify supplied-report validation, configured-destination selection, least-privilege Contents: write, create-only paths, idempotent verification, bounded failures, privacy, and test gates.
+- [x] Verify Core `ConfigEntrySelector` with integration filter on 2026.11.0 and 2026.12.4; frontend display still requires UI validation.
+- [x] Verify `async_register_admin_service` behavior on both Core tags; missing user context bypasses the admin check, so handler must explicitly reject it.
+- [x] Align upload input with a JSON-native object and existing strict validator/serializer instead of requiring pasted JSON text.
+- [x] Confirm existing config-entry data/options and safe report-directory validation can be reused without config-flow changes.
+- [ ] Review and approve the upload design before implementation.
+- [ ] Obtain separate explicit approval before implementing upload or performing any live upload.
+
+
+## Manual GitHub upload design review — 2026-12-28 follow-up
+- [x] Pass PR #7 exact-head required CI run `52392477968` on earlier design head `7565d974938711c2eb558b486533492491ce178a`: HA validation and both Python matrix legs passed; HACS skipped because private.
+- [x] Verify official Home Assistant frontend documentation for the config-entry selector and its integration filter.
+- [x] Verify official object-selector behavior: without `fields`, it is a syntax-highlighted YAML editor; retain strict runtime report validation.
+- [x] Inspect Core `Context` and admin-service wrapper semantics; document that missing `user_id` is not rejected by the helper and that `parent_id` is only a provisional direct-call discriminator.
+- [x] Review official Contents API status codes and correct the design so it does not assume a single duplicate-path response or treat every 422 as an existing file.
+- [x] Update design document and PR description with the findings and exact CI boundary.
+- [x] Obtain exact-head CI for the current PR #7 branch head; run `52400837276` passed on `c76a4b0fd68a9446f01f18f6768a3f63005aaeef`.
+- [ ] Verify multi-destination labels and paste/edit of a complete schema-v1 JSON object in the user's actual mobile HA service UI.
+- [ ] Add automated service-context tests across Core 2026.11.0 and 2026.12.4 before choosing a `parent_id` guard.
+- [ ] Add mocked Contents API response/timeout tests before implementation.
+- [ ] Review and approve the upload design before any uploader implementation; obtain separate approval before a real upload.
+
+## Upload action context propagation correction — 2026-12-28
+- [x] Trace authenticated frontend service calls: `ActiveConnection.context()` creates a context with the logged-in user ID.
+- [x] Trace frontend-started scripts: the WebSocket command passes that user context to `Script.async_run`.
+- [x] Trace script service actions: Home Assistant reuses the script context when invoking child services.
+- [x] Reject `parent_id is None` as a proposed UI-only guard; frontend-started scripts can retain the same user ID and null parent ID as direct service calls.
+- [x] Correct the design contract to authenticated administrator context, not direct-service-UI-only; context-free and non-admin calls must be rejected.
+- [ ] Test direct calls, frontend-started scripts, manual and triggered automations, and context-free calls across both supported Core versions.
+- [ ] Re-run exact-head CI for the latest PR #7 documentation revision.
+
+## Cross-version authorization and mocked upload test review — 2026-12-28
+- [x] Recheck Core `Context`, frontend connection context, frontend script execution, script child-service propagation, and admin service wrapper against HA 2026.11.0 and 2026.12.4.
+- [x] Confirm admin wrapper validates known/admin user only when `context.user_id` is present; explicit missing-user rejection belongs in the upload handler.
+- [x] Reject `parent_id` as a direct-UI-only discriminator; authenticated frontend-started scripts preserve the user context.
+- [x] Add explicit authorization test cases for administrator, non-admin, missing user, unknown user, frontend-started script, and trigger-originated automation.
+- [x] Add mocked Contents API acceptance matrix covering 201, unexpected 200, 409/422, 5xx, timeout, verification GET, exact bytes, and no second PUT.
+- [ ] Implement and pass the authorization tests on both supported Core versions after the design is approved.
+- [ ] Implement and pass the mocked Contents API tests after the design is approved.
+- [ ] Verify destination selector labels and report editor usability in the actual mobile HA UI.
+- [ ] Obtain exact-head CI for the current PR #7 head before considering this documentation revision validated.
+
+## Documentation consistency correction
+- [x] Reconcile introductory access statement and test-plan language with the confirmed cross-version behavior: explicit non-empty user ID plus admin helper; no direct-UI-only claim.
+
+## Selected destination validation review
+- [x] Specify server-side config-entry lookup and fail-closed checks for existence, integration domain, and usable state.
+- [x] Specify revalidation of stored owner/repository/token/branch/report-directory values before network access.
+- [x] Add tests for unknown/foreign/unloaded entry IDs, malformed persisted settings, multiple destinations, payload destination injection, and duplicate repository setup.
+- [ ] Implement and pass destination/config-entry tests after design approval.
+
+## PR #7 current documentation head — exact-head CI closure (2026-12-28)
+- [x] Confirm PR #7 remains open, draft, and unmerged at head `1a2a9ea2cb943138531bd1f1a73f2716006ad3a0`.
+- [x] Pass Home Assistant validation on that exact head in run `52394226525` (job `162066208792`).
+- [x] Pass the full Python test suite on HA Core 2026.11.0 (job `162066208878`) and 2026.12.4 (job `162066208516`) in the same run.
+- [x] Record HACS validation as skipped because the repository is private (job `162066210900`); it is not a pass.
+- [x] Reconcile README and CURRENT_STATUS with the exact-head CI result and current PR #7 head.
+- [ ] Verify multi-destination selector labels and JSON-object editor/paste behavior in the actual mobile Home Assistant UI.
+- [ ] After design approval, implement and test authenticated-context enforcement, selected config-entry validation, and the mocked Contents API response/timeout matrix on both supported Core versions.
+- [ ] Obtain separate explicit approval before uploader implementation or any live GitHub write.
+
+
+## PR #7 design clarification and exact-head CI closure — 2026-12-28
+- [x] Complete exact-head CI run `52400504388` on `7158db5b67254fd4252f59fa905f0c2069366242`: HA validation and both supported Core Python test legs passed; HACS skipped because the repository is private.
+- [x] Resolve initial success-response scope: omit browser URL; return only destination, branch, path, report ID, content SHA, and commit SHA when available.
+- [x] Clarify that the 256 KiB bound is applied to canonical UTF-8 serialization of the parsed JSON-native service object before network access; do not claim raw input rejection before Home Assistant parsing.
+- [ ] Verify destination selector labels and JSON-object editor/paste behavior in the actual mobile Home Assistant UI.
+- [ ] Review and approve design before uploader implementation.
+- [ ] After design approval, implement authorization/context, destination revalidation, and mocked Contents API tests across both supported Core versions.
+- [ ] Obtain separate explicit approval before any real GitHub write.
+
+
+## PR #7 final documentation revision — exact-head CI closure (2026-12-28)
+- [x] Pass Home Assistant validation in exact-head run `52400837276` on `c76a4b0fd68a9446f01f18f6768a3f63005aaeef`.
+- [x] Pass Python tests on HA Core 2026.11.0 and 2026.12.4 in the same run.
+- [x] Record HACS as skipped because the repository is private; do not report it as passed.
+- [x] Update PR #7 description with the exact-head CI result and preserve its design-only/open/draft/unmerged state.
+- [x] Reconcile README and CURRENT_STATUS with the current PR #7 head and exact-head CI result.
+- [ ] Verify multi-destination selector labels and JSON-object editor/paste behavior in the actual mobile Home Assistant UI.
+- [ ] Obtain design approval before uploader implementation.
+- [ ] After design approval, implement and test authenticated-context enforcement, selected config-entry validation, and mocked Contents API behavior on both supported Core versions.
+- [ ] Obtain separate explicit approval before any real GitHub report write.
+
+
+## PR #7 documentation reconciliation follow-up — 2026-12-28
+- [x] Record exact-head CI run `52400837276` passed on documentation head `c76a4b0fd68a9446f01f18f6768a3f63005aaeef` (HA validation and both Python matrix legs passed; HACS skipped because private).
+- [x] Reconcile README, CURRENT_STATUS, and PR description with the completed validation result.
+- [ ] Obtain exact-head CI for the subsequent documentation-only branch head `d215d62a63bc2a7b6ca5fd555ae1768279804137`.
+
+
+## Manual GitHub report upload implementation — 2026-12-28
+- [x] Obtain explicit approval to implement the separate uploader on PR #7.
+- [x] Keep `github_reporter.generate_report` local-only and independent from GitHub delivery.
+- [x] Implement `github_reporter.upload_report` with a selected config-entry selector and JSON-native report object.
+- [x] Require authenticated user context plus Home Assistant administrator authorization.
+- [x] Re-resolve the selected config entry and validate loaded state, integration domain, owner, repository, token, branch, and report directory.
+- [x] Validate and serialize the supplied report using the shared schema-v1 validator before any network request.
+- [x] Add a single create-only Contents API PUT, fixed API host, shared aiohttp session, bounded timeout, and no `sha` field.
+- [x] Add a maximum of one verification GET for ambiguous results and exact-byte comparison; no automatic retry.
+- [x] Add service YAML and implementation documentation.
+- [x] Add mocked transport tests for create success, exact-byte idempotency, conflicting bytes, unexpected 200, timeout, 5xx, 404 verification, 422 verification, invalid report, invalid destination, unloaded entry, and missing user context.
+- [x] Add authenticated administrator success and non-admin rejection tests for the upload action.
+- [x] Expand destination tests to cover malformed owner, repository, token, branch, and report-directory settings.
+- [x] Add a wrong-integration config-entry rejection test.
+- [x] Pass exact-head CI on documentation-inclusive head `e4677b38b860294365ab2b96f84679c3f11f7884`, run `52402924667`: both HA Core test legs and Home Assistant validation passed; HACS was skipped because the repository is private.
+- [x] Harden malformed 201 response handling and disable HTTP redirects for the create and verification requests.
+- [x] Add malformed-201 response verification regression test.
+- [x] Pass exact-head CI for the transport-hardening commit and regression test: run `52403756343` on corrected head `12c0768d2a7ce7ea0418adf853a3ea9118058b26` passed HA validation and both Python test legs; HACS skipped because private.
+- [ ] Perform mobile service-editor validation after CI, without invoking a real upload.
+- [ ] Obtain separate explicit approval before any real GitHub report write. No real upload has occurred.
+
+- [x] Correct initial validation findings before the passing run: fix escaped service constant/translation JSON and construct `Unauthorized` with the Home Assistant `Context` argument.
+
+## Transport hardening follow-up — 2026-12-28
+- [x] Treat unreadable/malformed JSON from a possible `201 Created` response as ambiguous and perform at most one exact-byte verification GET.
+- [x] Disable HTTP redirects on the PUT and verification GET to keep request behavior pinned to the fixed API host.
+- [x] Add a mocked regression test asserting malformed `201` response is verified once and neither request follows redirects.
+- [x] Pass exact-head CI on corrected branch head `12c0768d2a7ce7ea0418adf853a3ea9118058b26`, run `52403756343`: HA validation and both Core test legs passed; HACS skipped because private.
+- [ ] Validate mobile service-editor selector labels and JSON-object paste behavior after CI passes.
+
+
+## PR #7 malformed-201 regression fixture correction — 2026-12-28
+- [x] Inspect completed exact-head CI run `52403437030` on `4b7b578912354f642f93b9a5c3fe41ca335fcabd`.
+- [x] Confirm Home Assistant validation passed and both Core 2026.11.0 / 2026.12.4 test legs failed only at test fixture construction: `_MalformedJsonResponse()` omitted required `status`; each leg otherwise reported 112 passed, 1 failed.
+- [x] Correct the malformed-response fixture to instantiate `_MalformedJsonResponse(201)`.
+- [x] Reconcile manual upload documentation, README, current status, and checklist with the failure and correction.
+- [x] Pass new exact-head CI for the corrected fixture: run `52403756343` passed on head `12c0768d2a7ce7ea0418adf853a3ea9118058b26`.
+- [ ] After CI passes, proceed to user-side mobile HA service-editor validation without invoking upload.
+- [ ] Real GitHub report upload remains a separate explicit approval gate.
+
+
+## PR #7 corrected transport hardening CI result — 2026-12-28
+- [x] Verify exact-head run [52403756343](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52403756343) for corrected head `12c0768d2a7ce7ea0418adf853a3ea9118058b26`.
+- [x] Home Assistant validation passed.
+- [x] Python tests passed on HA Core 2026.11.0 and 2026.12.4.
+- [x] HACS skipped because the repository is private (not counted as passed).
+- [ ] Perform user-side mobile service-editor validation of destination labels and JSON object paste/edit behavior; do not invoke upload.
+- [ ] Obtain separate explicit approval before any real GitHub report write.
+
+
+## Marketplace installation readiness — 2026-12-28
+- [x] Confirm root `README.md`, `hacs.json`, and `info.md` exist on PR #7's feature branch.
+- [x] Confirm exactly one integration directory exists under `custom_components/` and its manifest contains required identity/version metadata.
+- [x] Confirm PR #7 exact-head CI run `52412006324` passed Home Assistant validation and both Python matrix legs.
+- [x] Document Marketplace Add from link requirements separately from general catalog inclusion in `docs/MARKETPLACE_READINESS.md`.
+- [ ] Prepare approved Home Assistant brand icon and complete brand registration/validation.
+- [ ] Set an accurate GitHub repository description and relevant topics after approval.
+- [x] Repository visibility is public (verified 2026-12-28).
+- [ ] Obtain explicit approval before integrating the reviewed implementation into the default `main` branch; keep PRs #1–#7 open/draft/unmerged until then.
+- [ ] Run HACS Action on a public candidate; resolve all findings without ignored checks.
+- [ ] Confirm the complete integration tree is available from the default branch and rerun hassfest plus the supported Python matrix there.
+- [ ] Add the repository through Home Assistant Marketplace → Add from link and install only after the above gates pass.
+- [ ] Only after installation, perform mobile Actions-editor validation without executing the upload service.
+- [ ] Treat a full GitHub release and `hacs/default` catalog submission as a separate optional milestone requiring explicit approval.
+
+
+## PR #7 Marketplace-readiness documentation — exact-head CI closure (2026-12-28)
+- [x] Complete Marketplace readiness documentation for Add from link versus general catalog inclusion.
+- [x] Pass exact-head CI run [52412006324](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52412006324) on head `3ffbf53442f3f7bc868b24f74120a564f9a04dda`.
+- [x] Home Assistant validation passed.
+- [x] Python tests passed on HA Core 2026.11.0 and 2026.12.4.
+- [x] HACS validation was skipped because the repository is private; it is not counted as passed.
+- [ ] Prepare an approved Home Assistant brand asset and validate its registration requirements.
+- [x] Repository visibility is public (verified 2026-12-28).
+- [ ] Obtain explicit approval before changing repository description/topics or default-branch content.
+- [ ] Do not request mobile Actions-editor validation until Marketplace installation is available.
+- [ ] Keep PRs #1–#7 open, draft, and unmerged; no HA installation or real GitHub upload without separate approval.
+
+
+## Post-CI documentation reconciliation — 2026-12-28
+- [x] Record exact-head CI run `52412006324` passed on validated head `3ffbf53442f3f7bc868b24f74120a564f9a04dda`: HA validation and both supported Core test legs passed; HACS skipped because private.
+- [x] Reconcile README, CURRENT_STATUS, and TASK_CHECKLIST with that result and Marketplace blockers.
+- [x] Verify PR #7 remains open, draft, and unmerged; verify PRs #1–#7 remain open, draft, and unmerged.
+- [ ] Obtain a workflow run for current documentation-only PR #7 head `c5a914b165661f48cd6fbd17ab0f6ed57e615a30` before describing that exact head as CI-passed.
+
+
+## Custom integration branding requirements — 2026-12-28
+- [x] Verify current Home Assistant guidance: since Core 2026.3, custom integrations ship brand images locally in `custom_components/<domain>/brand/`; a separate Brands repository PR is not the normal route.
+- [x] Verify Marketplace catalog brand preview uses assets from the latest release of catalog integrations; this is distinct from installing a custom repository by link.
+- [ ] Create and review original transparent, trimmed PNG brand assets: `icon.png` 256×256 and `icon@2x.png` 512×512; optional logo and dark-mode variants.
+- [ ] Add assets to `custom_components/github_reporter/brand/` only after approval; do not use Home Assistant's logo or branded imagery.
+
+
+## PR #7 exact-head CI — 2026-12-28
+- [x] Verify latest PR #7 head `e435449e9eb936534d92ed1c42a7c51393e8d350` completed workflow run [52414075838](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52414075838).
+- [x] Home Assistant validation passed.
+- [x] Python tests passed on HA Core 2026.11.0 and 2026.12.4.
+- [x] Record HACS validation as skipped (private repository), not passed.
+- [x] Recheck PRs #1–#7: all remain open, draft, and unmerged.
+- [ ] Continue Marketplace distribution preparation; no public visibility, default-branch changes, merges, or releases without explicit approval.
+
+
+## PR #7 exact-head CI closure — 2026-12-28 (latest)
+- [x] Verify current PR #7 head `d83f304437da7d2e43a65c5d1b8a4fe26fe1a2a3` against workflow run [52416191683](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52416191683).
+- [x] Home Assistant validation passed.
+- [x] Python tests passed on HA Core 2026.11.0 and 2026.12.4.
+- [x] HACS validation was skipped because the repository is private; do not count it as passed.
+- [x] Recheck PRs #1–#7: all remain open, draft, and unmerged.
+- [ ] Continue Marketplace preparation without changing repository visibility, default-branch content, release state, or PR merge state absent explicit approval.
+- [ ] Do not request mobile Actions-editor validation until Marketplace installation is available.
+
+
+## Documentation-only head after exact-head CI — 2026-12-28
+- [x] Reconcile README, CURRENT_STATUS, and TASK_CHECKLIST with exact-head run `52416191683` on validated head `d83f304437da7d2e43a65c5d1b8a4fe26fe1a2a3`.
+- [x] Preserve the distinction between the validated head and later documentation-only commits.
+- [ ] Obtain a workflow run for current documentation-only head after the documentation reconciliation commits before describing that head as exact-head CI-passed.
+
+
+## Marketplace/HACS checkpoint — 2026-12-29
+
+- [x] Re-run HACS validation after repository description, topics, and local brand assets were applied.
+- [x] Confirm description, topics, and local brand checks now pass in HACS run 52423479153.
+- [x] Isolate the sole HACS failure: GitHub license recognition remains unavailable because the default branch does not contain the root MIT LICENSE file.
+- [x] Reconcile `docs/MARKETPLACE_READINESS.md` and `CURRENT_STATUS.md` with the fresh result.
+- [ ] Obtain explicit approval for any default-branch/stack integration needed to make GitHub recognize the license and enable Marketplace installation.
+- [ ] Obtain a successful exact-head workflow run for the latest documentation head; the code test legs and Home Assistant validation passed on the preceding head `72e58a304603fd64bdc94d25be1374cb34a3b6f4`, run 52423479153, but HACS failed on license recognition.

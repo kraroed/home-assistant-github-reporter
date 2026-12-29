@@ -12,7 +12,11 @@ from homeassistant.core import Context
 from homeassistant.exceptions import HomeAssistantError, ServiceNotFound, Unauthorized
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.github_reporter.const import DOMAIN, SERVICE_GENERATE_REPORT
+from custom_components.github_reporter.const import (
+    DOMAIN,
+    SERVICE_GENERATE_REPORT,
+    SERVICE_UPLOAD_REPORT,
+)
 from custom_components.github_reporter.report import validate_report
 
 
@@ -38,6 +42,7 @@ async def test_setup_registers_service_without_generating_report(hass) -> None:
         assert await hass.config_entries.async_setup(entry.entry_id)
 
     assert hass.services.has_service(DOMAIN, SERVICE_GENERATE_REPORT)
+    assert hass.services.has_service(DOMAIN, SERVICE_UPLOAD_REPORT)
     build.assert_not_awaited()
 
 
@@ -195,6 +200,7 @@ async def test_service_stays_registered_until_last_entry_unloads(hass) -> None:
 
     assert await hass.config_entries.async_unload(second.entry_id)
     assert not hass.services.has_service(DOMAIN, SERVICE_GENERATE_REPORT)
+    assert not hass.services.has_service(DOMAIN, SERVICE_UPLOAD_REPORT)
 
     with pytest.raises(ServiceNotFound):
         await hass.services.async_call(
