@@ -125,6 +125,35 @@ CI now has two Python test legs, both on Python 3.14 (latest available patch, sa
 The official package's stable release history begins at 2026.11.0; no stable `pytest-homeassistant==2026.8.0` release exists. The minimum was therefore raised from 2026.8.0 to 2026.11.0 so the official test package can be version-matched. The matrix initially exposed two environment compatibility issues: setup-python could not resolve the literal patch selector `3.14.2` on the Ubuntu 26.04 runner, so the workflow uses selector `3.14`; and the minimum-version pytest fixture expected a `habluetooth` helper absent from a newer unconstrained dependency, so CI now pins the manifest-matched dependency for each Core release. Corrected exact-head run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both Python test legs and Home Assistant validation. HACS was skipped because the repository is private; it was not passed.
 
 
+## Schema v2 concrete structural test vectors — design only
+
+Use one canonical valid v2 fixture per status branch, then mutate one property per negative case so failures identify the contract being tested. Validate schema instances with `Draft202012Validator(schema, format_checker=FormatChecker())`; run `Draft202012Validator.check_schema(schema)` independently before instance tests.
+
+### Canonical valid fixtures
+
+1. **Disabled:** exact envelope; coverage ordered as `core_metadata: collected`, `entity_health_summary: disabled`; no summary property; empty omissions.
+2. **Collected empty:** same envelope; entity-health status `collected`; summary values all zero; empty omissions.
+3. **Collected mixed:** counts sum exactly to total, including nonzero unavailable, unknown, and other values; empty omissions.
+4. **Failed at limit:** entity-health status `failed`; no summary; exactly one omission with `source_id=entity_health_summary`, `reason=record_limit`, `count=1`.
+5. **Failed source error:** same failed shape with `reason=source_error`.
+
+### Structural negative cases
+
+- Envelope: remove each required root property in turn; add an unknown root key; use null or the wrong primitive/object/array type.
+- Identity: unknown schema ID; version other than 2; mismatched ID/version; boolean or fractional schema version. Test integral numeric version representation separately because v1 compatibility intentionally permits mathematically integral numbers.
+- Identifiers/time: malformed UUID; UUID with non-v4 version or invalid variant; invalid calendar date; missing timezone; non-UTC offset; missing terminal `Z`; malformed timestamp; timestamp longer than 40 characters.
+- Nested closure: add unknown keys to `home_assistant`, `reporter`, either coverage record, omission, or summary; remove required nested fields.
+- Coverage: missing either record; reverse order; duplicate either ID; unknown ID; extra third record; wrong core status; unknown entity-health status; missing status.
+- Disabled branch: add a summary; add any omission.
+- Collected branch: omit summary; add any omission; remove each of the four summary fields; add a fifth field.
+- Failed branch: add summary; omit omission; add two omissions; use unknown omission source or reason; omit count; use count other than 1.
+- Counts: negative, above 20,000, fractional, string, null, and boolean values for each field. Include all-zero and exact-cap structural positives.
+- Numeric parity: structural schema may accept integral floats for JSON Schema `integer` and `const: 1`; separately assert runtime rejection of entity count `3.0`, omission count `1.0`, booleans, and all other non-`int` count values.
+- Runtime-only invariants: totals that do not equal the three component counts; a `record_limit` omission for a source-error fixture and vice versa; structurally valid failed reports whose controlled omission reason does not match the collector's typed failure result.
+- Serialization/transport: duplicate JSON object keys; encoded payload at 262,144 bytes and one byte above; malformed UTF-8 input; invalid/mismatched versions must cause zero network calls.
+
+Keep schema-structural assertions separate from runtime assertions: the schema is not expected to enforce arithmetic or typed failure-cause matching. Preserve all existing v1 fixture bytes and path expectations unchanged.
+
 ## Schema v2 acceptance matrix — design only
 
 The normative design baseline is [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2_DESIGN.md); the proposed structural artifact is [`schemas/report-v2.schema.json`](schemas/report-v2.schema.json). No v2 tests or implementation are claimed complete.
