@@ -46,4 +46,5 @@ Do not infer live behavior from unit tests, hassfest, HACS, or CI.
 ## Documentation and handoff
 - Update `CURRENT_STATUS.md`, `TASK_CHECKLIST.md`, `ROADMAP.md`, and relevant architecture/data/security docs in the same work cycle.
 - Record limitations and unresolved questions; do not hide incomplete gates.
-- Every project response ends with a suggested chat title and a complete copy-ready `Refresh memory — ...` prompt.
+- **Every project response MUST include both a suggested chat title and a complete, standalone, copy-ready `Refresh memory — ...` prompt.** This is a mandatory two-part handoff, not an either/or choice. Never send only a suggested title.
+- Put the complete prompt in a `WritingBlock`. It must be usable as the first message in a new chat and contain the repository identity, current confirmed state, exact branch/commit/PR/CI information where relevant, next task, and safety/approval boundaries. Keep it current; do not use a stale generic template.
