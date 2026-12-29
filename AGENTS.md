@@ -43,4 +43,5 @@ These rules apply to the standalone Home Assistant GitHub Reporter integration.
 - The user primarily works from an iPhone and does not use Terminal. Prefer GitHub-hosted changes, HACS/Marketplace workflows, and one small actionable user step at a time.
 - Distinguish CI evidence from actual installed/live HA behavior.
 - Explain when the user must install, configure, restart, inspect, or approve.
-- Every project response must end with a suggested chat title and a complete, copy-ready memory-refresh handoff prompt.
+- **Mandatory response handoff:** Every assistant response in this project MUST end with both (1) a suggested chat title and (2) a complete, standalone, copy-ready `Refresh memory — ...` continuation prompt. The prompt is required every time; a suggested title alone is insufficient and must never substitute for the prompt.
+- Put the complete continuation prompt in a `WritingBlock` so the user can copy it. Include enough current project state, exact repository/branch/commit/PR/CI details when relevant, the next action, and all applicable user approvals and safety boundaries to resume without guessing. Do not provide only a fragment, a generic reminder, or a title.
