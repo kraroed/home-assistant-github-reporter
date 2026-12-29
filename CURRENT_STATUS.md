@@ -1,4 +1,6 @@
-> **Live reconciliation — 2026-12-28:** PR #7 head `46a074f1c5c9ac668a8b224cf189966e8aca8847` passed exact-head CI run [52411498612](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52411498612): Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private. PRs #1–#7 were individually verified open, draft, and unmerged. The repository is private; the default `main` branch contains only `README.md`, while the complete integration tree is on PR #7's stacked feature branch. Marketplace installation is therefore blocked by visibility and default-branch content. No release, merge, visibility change, live HA installation, or real upload has occurred.
+> **Latest exact-head CI reconciliation — 2026-12-28:** PR #7 head `3ffbf53442f3f7bc868b24f74120a564f9a04dda`, run [52412006324](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52412006324), completed successfully. Home Assistant validation and Python tests on HA Core 2026.11.0 and 2026.12.4 passed. HACS validation was skipped because the repository is private; it did not pass. This run validates the complete Marketplace-readiness documentation head. The repository remains private, its default `main` branch still lacks the integration tree, and PRs #1–#7 remain open, draft, and unmerged. No visibility change, merge, release, HA installation, or real report upload occurred.
+
+> **Live reconciliation — 2026-12-28:** PR #7 head `3ffbf53442f3f7bc868b24f74120a564f9a04dda` passed exact-head CI run [52412006324](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52412006324): Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private. PRs #1–#7 were individually verified open, draft, and unmerged. The repository is private; the default `main` branch contains only `README.md`, while the complete integration tree is on PR #7's stacked feature branch. Marketplace installation is therefore blocked by visibility and default-branch content. No release, merge, visibility change, live HA installation, or real upload has occurred.
 
 > **Current update — 2026-12-28:** Corrected PR #7 head `12c0768d2a7ce7ea0418adf853a3ea9118058b26` passed exact-head CI run [52403756343](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52403756343): Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private. This validates the malformed-201 fixture correction, malformed-response verification path, and redirect suppression. PRs #1–#7 remain open, draft, and unmerged. No live HA change or real GitHub report write has occurred.
 
@@ -25,7 +27,7 @@ PRs #1–#7 remain **open, draft, and unmerged**. PR #6 is stacked on PR #5. Pre
 | [#4](https://github.com/kraroed/home-assistant-github-reporter/pull/4) | `feature/report-v1-validator` | `8b5cad2dc04df078960a9085b57f56fdcf3c74f3` | Runtime validator and deterministic serializer |
 | [#5](https://github.com/kraroed/home-assistant-github-reporter/pull/5) | `feature/core-metadata-report-builder` | `f7239778b1d8f311b8a4639fc86e2304c834e6d3` | Typed metadata builder, adapter, official test harness and compatibility matrix |
 | [#6](https://github.com/kraroed/home-assistant-github-reporter/pull/6) | `feature/manual-local-report-service` | `8bfb65b39b2eab3394e315a3b10b0ad51da81e3d` | Explicit local-only report-generation service |
-| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | `46a074f1c5c9ac668a8b224cf189966e8aca8847` | Manual GitHub upload implementation and tests |
+| [#7](https://github.com/kraroed/home-assistant-github-reporter/pull/7) | `design/manual-github-report-upload` | `3ffbf53442f3f7bc868b24f74120a564f9a04dda` | Manual GitHub upload implementation and tests |
 
 ## Marketplace readiness
 
@@ -53,7 +55,7 @@ The repository metadata `permissions.push` check proves account-level repository
 - PR #3 head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`, run `52382455049`: Python tests and Home Assistant validation passed.
 - PR #4 head `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`, run `52384461440`: Python tests and Home Assistant validation passed.
 - PR #5 exact head `f7239778b1d8f311b8a4639fc86e2304c834e6d3`, run `52389135692`: HA 2026.11.0 tests, HA 2026.12.4 tests, and Home Assistant validation passed; HACS was skipped because the repository is private.
-- PR #7 latest head `46a074f1c5c9ac668a8b224cf189966e8aca8847`, run `52411498612`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private.
+- PR #7 latest head `3ffbf53442f3f7bc868b24f74120a564f9a04dda`, run `52412006324`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed; HACS was skipped because the repository is private.
 - HACS was skipped because the repository is private; it was not passed.
 
 ## Scope and safety boundary
