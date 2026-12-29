@@ -165,3 +165,8 @@ The latest observed PR #7 head `e435449e9eb936534d92ed1c42a7c51393e8d350` passed
 ## Documentation-only head after exact-head CI — 2026-12-28
 
 The exact-head run `52416191683` passed on `d83f304437da7d2e43a65c5d1b8a4fe26fe1a2a3`. The follow-up documentation commits reconciled README, CURRENT_STATUS, and TASK_CHECKLIST and advanced the branch. No workflow run is currently associated with the latest documentation-only head. Do not describe `c5136f5508c2ba7fe376947ecd2bfe34f316ab22` as exact-head CI-passed.
+
+
+## Fresh HACS validation — 2026-12-29
+
+Workflow run [52423479153](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52423479153) ran on PR #7 head `72e58a304603fd64bdc94d25be1374cb34a3b6f4`. HACS completed with 1/10 checks failed: repository description, topics, and local brand validation passed; only license recognition failed because GitHub still reports no recognized license on the default branch. Manifest categories generated a warning, not a failure. Earlier missing-description/topics/brand results are superseded. Home Assistant validation and HA 2026.12.4 tests passed; HA 2026.11.0 tests were still running when this note was prepared. Overall exact-head CI is therefore pending, not passed. See `docs/MARKETPLACE_READINESS.md` for detail.
