@@ -1,3 +1,15 @@
+## Current verified checkpoint — 2026-12-29
+- [x] Refresh live GitHub state: public `main` head `aab32bb8155d9da2d051c7001c1cb26f85ee8dad`; PRs #1–#7 merged.
+- [x] Verify exact-head push CI [52445250456](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52445250456): HACS validation, Home Assistant validation, HA Core 2026.11.0 tests, and HA Core 2026.12.4 tests all passed.
+- [x] Reconcile the verified Marketplace install, configured private destination, schema-v1 local generation, and one independently verified upload in the living docs. The upload's one-time approval is consumed; obtain fresh explicit approval before any further upload/retry/test write/private destination change.
+- [x] Keep `entity_health_summary` clearly marked as proposed only; no provider, schema-v2 validator, service option, or runtime collection is implemented.
+- [ ] Complete and review the schema-v2 contract and compatibility plan before coding.
+- [ ] Validate the proposed 20,000-state cap with benchmarks and supported-HA-version tests before treating it as an implementation limit.
+- [ ] Implement only after design review; preserve v1 validation/upload compatibility and add adversarial privacy/resource tests.
+- [ ] Obtain separate user approval before any HA runtime change or live validation of a new source.
+
+Historical checklist entries below are retained for traceability; earlier PR states, branch heads, and CI checkpoints are superseded by the verified checkpoint above.
+
 ## Next reporting source — design proposal only (2026-12-29)
 - [x] Verify exact-head CI on documentation head `3489d973b46e8c8a1a3e84c34119807b55046835`: run [52444781688](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52444781688), all four jobs passed.
 - [x] Review current source catalog, closed v1 schema, runtime validator, report builder, service contract, and security/privacy constraints.
