@@ -63,17 +63,29 @@ No persistent option, always-on listener, scheduled collection, automatic upload
 - Counting/enumeration fails: coverage `failed`; no payload; one `source_error` omission with count `1`.
 - Runtime validation must enforce the closed four-field payload, non-negative integer values (booleans rejected), and the arithmetic invariant. Unknown schema IDs/versions must be rejected.
 
+## Current-code compatibility findings (reviewed 2026-12-29)
+
+The existing implementation is intentionally v1-only:
+
+- `custom_components/github_reporter/report.py` defines one v1 schema ID/version, one v1 source allowlist, and a v1-only validator/serializer.
+- `report_builder.py` and `services.py` currently construct and return only Core-metadata schema-v1 reports.
+- `github_upload.py` validates through the v1 serializer and currently hardcodes the `/v1/` date-partition path.
+
+Therefore the earlier phrase “schema-version agnostic at the transport layer” must not be read as a description of current behavior. Before v2 can be uploaded, the implementation must add explicit exact-version dispatch and derive the path version from the validated document. Existing v1 reports must continue to validate and serialize unchanged, and their current `/v1/` paths must remain unchanged. No migration, overwrite, or automatic retry is part of this proposal.
+
 ## Schema and compatibility work required before implementation
 
 1. Add a v2 JSON Schema and runtime validator while preserving v1 validation.
 2. Dispatch validation/serialization by exact schema ID/version; reject unknown versions.
 3. Permit the new source ID only in v2 and only with the exact four-count payload.
 4. Define v2 coverage and omission semantics; reject missing, duplicate, extra, negative, boolean, non-integer, or inconsistent counts.
-5. Keep the upload service create-only and schema-version agnostic at the transport layer; it must validate either supported report version before any network request.
-6. Add service input validation and make the opt-in default false.
-7. Add unit tests for opt-out (proves no state enumeration), opt-in counts, zero states, unavailable/unknown boundaries, enumeration failure, over-limit behavior, malicious objects, and no leakage of IDs/names/attributes/state values.
-8. Run the full CI matrix on HA Core 2026.11.0 and 2026.12.4 plus Home Assistant and HACS validation.
-9. Document the exact data collected and the per-report opt-in before any user-side live validation.
+5. Add a single schema dispatcher that selects the exact v1 or v2 validator/serializer by both schema ID and version. The upload service must call this dispatcher before any network request; unknown or mismatched versions fail closed.
+6. Keep upload create-only. Derive the date-partitioned path segment from the validated schema version (`v1` for existing reports, `v2` for v2); preserve the existing v1 path exactly. Do not overwrite, migrate, or silently reserialize stored v1 reports.
+7. Add service input validation and make the opt-in default false.
+8. Add unit tests for opt-out (proves neither count preflight nor state enumeration occurs), opt-in counts, zero states, unavailable/unknown boundaries, enumeration failure, over-limit behavior, malicious objects, and no leakage of IDs/names/attributes/state values.
+9. Add regression tests proving v1 validation, serialization, and `/v1/` upload paths remain byte/behavior compatible; add v2 validation and `/v2/` path tests, including rejection before network access for unknown/mismatched schema versions.
+10. Run the full CI matrix on HA Core 2026.11.0 and 2026.12.4 plus Home Assistant and HACS validation.
+11. Document the exact data collected and the per-report opt-in before any user-side live validation.
 
 ## Explicit non-goals
 
