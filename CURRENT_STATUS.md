@@ -61,3 +61,11 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [ ] Latest main checkpoint `06e132455f322074f1382faaa50034526aeaefc7` run [52449773429](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449773429) is still in progress. Home Assistant validation, HACS validation, and HA Core 2026.12.4 tests passed; HA Core 2026.11.0 tests remain in progress.
 - [x] Rechecked `requirements_test.txt` on main: it still contains only `jsonschema>=4.23,<5`. The optional RFC 3339 format-validator dependency is not installed yet. This remains an unimplemented pre-implementation test-environment gate, not a passed validation.
 - [x] Reviewed the proposed v2 schema conditionals against the documented disabled/collected/failed matrix. Structural rules cover the required ordered two-record coverage, closed objects, and payload presence/absence; arithmetic and typed failure-reason matching remain runtime-only requirements as documented. No executable schema validation was performed.
+
+
+## Latest validation review — 2026-12-29
+
+- [x] The format-checker gate in `docs/TESTING.md` now identifies `jsonschema[format]>=4.23,<5` as the preferred test-only dependency declaration, requires an active `date-time` checker assertion, and requires an impossible-calendar-date negative control. No dependency file or runtime code was changed.
+- [ ] Exact-head run [52449942570](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449942570) on `20de92c39d8a0a2379ed9b6ccc9a303dfbdf2473` was still in progress at the latest check: Home Assistant validation and HACS validation passed; Python test jobs for HA Core 2026.11.0 and 2026.12.4 remained in progress.
+- [ ] New documentation commit `53a0f084a4386b63fcb9b4da7c2ff3b9ce3da86c` requires its own exact-head CI check.
+- [ ] V2 schema meta-validation, instance tests, runtime tests, and cap benchmarks remain unperformed; current CI still exercises v1 implementation only.
