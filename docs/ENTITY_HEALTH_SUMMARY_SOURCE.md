@@ -55,6 +55,21 @@ No persistent option, always-on listener, scheduled collection, automatic upload
 - Empty installations are valid: all four counts may be zero.
 - Enforce the arithmetic invariant in both runtime validation and tests.
 
+## Proposed schema-v2 envelope contract
+
+Use the fixed schema identity `urn:github:kraroed:home-assistant-github-reporter:report:2` with integer `schema_version: 2`. Preserve all existing v1 envelope fields and their meanings, and add only one optional root property, `entity_health_summary`, with exactly the four count fields above. The v2 root remains closed to unknown properties.
+
+The v2 `source_coverage` array must contain exactly one `core_metadata` record and exactly one `entity_health_summary` record; no duplicates or unknown source IDs. Core metadata remains collected. The entity-health record and payload must agree:
+
+| Entity-health coverage | Payload | Omission |
+|---|---|---|
+| `disabled` | Absent | Absent |
+| `collected` | Present with exactly four fields | Absent |
+| `failed` (over limit) | Absent | Exactly one `record_limit`, count `1` |
+| `failed` (count/enumeration error) | Absent | Exactly one `source_error`, count `1` |
+
+For a successful collection, every count is an integer from 0 through 20,000; `total_entities` is at most 20,000; unavailable and unknown counts are each at most total; and `other_entities` is the remaining count. The runtime validator must enforce `total_entities = unavailable_entities + unknown_entities + other_entities`; JSON Schema can enforce field types/ranges and closed objects, but the arithmetic and cross-field coverage/payload/omission consistency require runtime validation. Booleans must be rejected as integers.
+
 ## Proposed v2 status and omission semantics
 
 - Opt-in disabled: source coverage `disabled`; no payload and no omission; neither count preflight nor enumeration is called.
