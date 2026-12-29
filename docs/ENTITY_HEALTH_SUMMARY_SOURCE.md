@@ -25,7 +25,8 @@ A schema-v2 report is required because v1 is closed and its source ID and payloa
 
 ## Collection boundary
 
-- Use the Home Assistant Core state-machine read API `hass.states.async_all()` from the event loop.
+- First call the count-only state-machine API `hass.states.async_entity_ids_count()` from the event loop. The proposed hard cap is **20,000 tracked states per collection**; this is a provisional design bound, not implemented or benchmark-validated.
+- If the preflight count exceeds 20,000, fail closed before calling `async_all()`; emit no partial counts. If within the cap, call `hass.states.async_all()` and inspect only each returned state's `.state` scalar. Do not yield between preflight and enumeration.
 - Read only each returned state's `state` scalar, comparing it to Home Assistant's `STATE_UNAVAILABLE` and `STATE_UNKNOWN` constants.
 - Do not access or serialize `entity_id`, domain, object ID, friendly name, attributes, timestamps, context, registry data, device data, or integration/config-entry data.
 - Do not log state values or individual entity information.
@@ -47,11 +48,20 @@ No persistent option, always-on listener, scheduled collection, automatic upload
 
 ## Failure and bounds
 
-- If state enumeration or counting fails, emit coverage status `failed`, no count payload, and a controlled `source_error` omission. Never include exception text.
-- Establish and test a conservative maximum number of states to examine before implementation. If exceeded, fail this source closed with a controlled `record_limit` omission; do not return partial counts as if they were complete.
+- If count preflight or state enumeration fails, emit coverage status `failed`, no count payload, and a controlled `source_error` omission. Never include exception text.
+- If the preflight count exceeds the proposed 20,000-state cap, do not call `async_all()`; emit coverage status `failed`, no count payload, and a controlled `record_limit` omission. The omission count is exactly `1` (one omitted source payload), not the number of entities/states.
+- The 20,000 cap is provisional. Benchmark at the cap and test just-over-cap behavior before implementation; an over-limit test must prove `async_all()` is never called. Do not raise the cap without benchmark evidence.
 - Keep report payload under the existing 256 KiB limit and validate all counts as non-negative integers, rejecting booleans and overflow.
 - Empty installations are valid: all four counts may be zero.
 - Enforce the arithmetic invariant in both runtime validation and tests.
+
+## Proposed v2 status and omission semantics
+
+- Opt-in disabled: source coverage `disabled`; no payload and no omission; neither count preflight nor enumeration is called.
+- Collection succeeds: coverage `collected`; exactly the four count fields are present; no omission.
+- Count exceeds 20,000: coverage `failed`; no payload; one `record_limit` omission with count `1`.
+- Counting/enumeration fails: coverage `failed`; no payload; one `source_error` omission with count `1`.
+- Runtime validation must enforce the closed four-field payload, non-negative integer values (booleans rejected), and the arithmetic invariant. Unknown schema IDs/versions must be rejected.
 
 ## Schema and compatibility work required before implementation
 
