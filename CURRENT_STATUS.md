@@ -77,3 +77,13 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] `docs/TESTING.md` now specifies the preferred test-only dependency `jsonschema[format]>=4.23,<5`, requires asserting that the active `FormatChecker` has a `date-time` checker, and requires an impossible-calendar-date negative control. This is a documentation decision only; `requirements_test.txt` remains unchanged.
 - [ ] Current main head `5a59269c14805b2de653596b390eb7d0a3f29b62` has queued exact-head run [52450106610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450106610); no job conclusions were available at the latest check.
 - [ ] Proposed v2 schema meta-validation, instance tests, runtime tests, and 20,000-state benchmarks remain unperformed. No implementation or dependency changes are authorized by this design review.
+
+
+## Current documentation-head CI queue — 2026-12-29
+
+- [x] Run [52449942570](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449942570) passed all four jobs on `20de92c39d8a0a2379ed9b6ccc9a303dfbdf2473`.
+- [ ] Run [52450085528](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450085528) on `53a0f084a4386b63fcb9b4da7c2ff3b9ce3da86c`: Home Assistant and HACS passed; both Python test jobs were still in progress at latest check.
+- [ ] Run [52450106610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450106610) on `5a59269c14805b2de653596b390eb7d0a3f29b62`: Home Assistant validation passed; HACS and both Python test jobs were still in progress at latest check.
+- [ ] Latest `main` head `7ed21ade96d204d269944431c518a583d547799c` has queued run [52450151801](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450151801); all four jobs were queued at latest check.
+- [ ] The 20,000-state maximum is provisional in both design and schema artifact until real benchmarks on both supported Core versions are recorded. If changed, synchronize all four schema numeric maxima, source documentation, vectors, and status/checklist together.
+- [ ] V2 remains design-only; no schema meta-validation, executable v2 tests, runtime implementation, or cap benchmark has been performed.
