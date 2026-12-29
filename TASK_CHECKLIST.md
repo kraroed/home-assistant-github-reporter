@@ -22,5 +22,12 @@
 
 ## Latest documentation-head CI checkpoint — 2026-12-29
 - [x] Refresh latest `main` head `dfe3d63d3b7a61b9e2bcee85694f91ca06db4e1d`.
-- [ ] Exact-head CI run [52448870674](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448870674) is in progress. HACS validation passed; Home Assistant validation and both Python test jobs were still in progress at the latest inspection. Recheck all four job conclusions before marking this gate complete.
+- [x] Exact-head CI run [52448870674](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448870674) passed all four jobs: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4.
 - [ ] Continue v2 design-only validation gates; current CI does not load or behaviorally validate the proposed v2 schema artifact.
+
+
+## Latest refreshed exact-head CI checkpoint — 2026-12-29
+- [x] Refresh live `main` head `5a116e25cbaf35b561e1c8529bd0fa840c108a27`.
+- [x] Exact-head push CI run [52448974145](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448974145) passed all four jobs: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4.
+- [x] Rechecked preceding exact-head run [52448870674](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448870674); all four jobs passed.
+- [ ] Continue schema-v2 design-only gates. Passing repository CI does not validate the proposed v2 schema artifact or its runtime invariants.
