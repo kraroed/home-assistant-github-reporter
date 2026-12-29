@@ -71,6 +71,16 @@ Never read or emit entity IDs, domains, object IDs, friendly names, attributes, 
 
 The 20,000 cap must be benchmarked at the cap and tested at 20,001 on both supported Home Assistant Core versions (2026.11.0 and 2026.12.4). Include zero-state, mixed-state, malformed-state, enumeration-mismatch, property-access-trap, and no-enumeration-when-disabled tests. Do not introduce fragile fixed-duration CI assertions; benchmark separately and record measured environment/results before finalizing the cap.
 
+### Reproducible benchmark protocol (required before finalizing the cap)
+
+- Run the same benchmark harness against the exact supported Core pins 2026.11.0 and 2026.12.4, on the same runner class and Python version where possible. Record OS/architecture, Python version, Core version, dependency lock/resolution, runner class, and commit.
+- Populate a real Home Assistant state machine with deterministic ordinary states (not mocks for the timed path) at 0, 1,000, 10,000, and 20,000 entries. Keep fixture creation outside the timed region.
+- Perform two untimed warm-ups, then at least ten measured repetitions per size. Report median and maximum elapsed time for preflight, enumeration, aggregation, and end-to-end collection separately; record peak additional memory where the harness can measure it reliably. Do not turn timing values into a brittle CI pass/fail assertion.
+- Confirm measured state count equals expected count for every successful run and that the aggregate arithmetic invariant holds. Repeat with mixed unavailable/unknown/ordinary states so classification work is represented.
+- Test 20,001 separately: assert controlled `record_limit`, zero partial payload, and that `async_all()` was never called. This is a correctness test, not a performance measurement.
+- Compare the results across both Core versions. If 20,000 creates unacceptable latency or memory pressure, lower the cap and update the schema's four numeric maxima, source documentation, test vectors, and status/checklist references together. Do not raise the cap solely because a synthetic benchmark is fast.
+- Record raw repetitions and summarized results in a benchmark artifact or a dedicated non-secret project document. Until real measurements are recorded, 20,000 remains provisional and no performance claim may be made.
+
 ## 6. Implementation architecture
 
 - Keep the existing v1 validator/serializer and v1 report construction behavior intact.
