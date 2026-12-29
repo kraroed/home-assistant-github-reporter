@@ -219,4 +219,18 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Exact-head run [52567764112](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52567764112) completed successfully on `5d6ab0fc08b2f8d385dae24088fc1b4062703bcc`.
 - [x] All four required jobs passed: HACS validation, Home Assistant validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
 - [x] The entity-health benchmark matrix was skipped as expected in ordinary CI; its separate two-Core benchmark run remains [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412).
-- [ ] The documentation evidence update in this commit requires its own exact-head CI verification.
+- [x] The documentation evidence update was verified by exact-head run [52568525562](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52568525562), which completed successfully.
+
+
+## Live schema-v2 manual upload acceptance — 2026-12-29
+
+- [x] User ran the `github_reporter.upload_report` action for the reviewed v2 disabled-path report after explicit, one-time authorization.
+- [x] Independently fetched the exact file from the private destination repository and confirmed its content SHA matched the action result.
+- [x] Independently fetched the reported commit and confirmed it added the expected v2 report path on `main`.
+- [x] Stored content matched the reviewed disabled-path report: schema v2, integration 0.2.0, core metadata collected, entity-health summary disabled, no omissions.
+- [x] This completes live user-side acceptance of v2 generation (collected and disabled branches) and one manual v2 upload. The upload authorization is consumed; any additional upload or private-repository write requires fresh explicit approval.
+- Private report ID, timestamp, content SHA, commit SHA, and aggregate values are intentionally omitted from this public status document.
+
+## Exact-head CI after v2 upload documentation — 2026-12-29
+
+- [x] Documentation checkpoint `136ac206a96dd8a312267f29be9d3d0965e125b8` passed exact-head run [52568525562](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52568525562).
