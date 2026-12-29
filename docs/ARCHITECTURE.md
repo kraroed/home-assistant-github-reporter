@@ -1,5 +1,7 @@
 # Architecture
 
+> **Superseding implementation status — 2026-12-28:** PR #6 implements the explicit local-only `github_reporter.generate_report` service. Exact-head run `52391237345` on `7b7179926204229faef159b19e79122967228c1f` passed Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4); HACS was skipped because the repository is private. Older statements below describing the service as proposed/not implemented or PR #6 CI as pending are historical and superseded. No GitHub upload client/action exists. The next phase is a separate upload design review; implementation and any upload remain separate approval gates.
+
 **Status:** integration foundation, strict report schema v1 validator/serializer, and typed Core metadata factory/adapter are implemented on stacked draft branches. PR #5 exact-head run `52388503976` passed both official Python test matrix legs (Core 2026.11.0 and 2026.12.4) and Home Assistant validation; HACS was skipped because the repository is private. No user-facing report-generation service or upload path is implemented.
 
 ## Implemented foundation

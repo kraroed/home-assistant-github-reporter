@@ -1,0 +1,3 @@
+generate_report:
+  name: Generate report
+  description: Generate and return a minimal Home Assistant Core metadata report. No file is written and no data is uploaded.

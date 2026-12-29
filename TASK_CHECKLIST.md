@@ -167,9 +167,47 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add minimum HA 2026.11.0 and current HA 2026.12.4 matrix on Python 3.14.2.
 - [x] Pass both version-matched Python test matrix legs and Home Assistant validation at PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d`, run `52388503976`.
 - [x] Fix version-specific fixture dependency mismatch by pinning each Core release's manifest-matched `habluetooth` version (7.1.2 / 7.2.1).
-- [ ] Reconcile status, README, architecture, testing, and PR description after the matrix result.
+- [x] Reconcile status, README, architecture, testing, and PR description after the matrix result.
 - [ ] Obtain fresh exact-head CI after documentation updates.
 - [ ] Only then implement the local report-generation action in a separate draft PR.
 
 - [x] Correct setup-python selector from literal `3.14.2` to `3.14` after the Ubuntu 26.04 runner could not resolve that exact patch version.
 - [x] Pass corrected exact-head minimum/current HA test matrix in run `52388503976` on head `8af0c855e35428ef0578d2bb679b35e7477b612d`.
+
+
+## Local report-generation service (PR #6)
+- [x] Add explicit `github_reporter.generate_report` service with `SupportsResponse.ONLY` and empty strict schema.
+- [x] Use admin service helper and document context-free system-call semantics.
+- [x] Return JSON-native response after shared validator/serializer and 256 KiB bound.
+- [x] Register once across loaded config entries; unregister after final unload.
+- [x] Add service documentation and focused tests for response, fresh IDs, extra fields, authorization, safe errors, no config-entry reads, and multi-entry lifecycle.
+- [ ] Pass focused/full tests and Home Assistant validation on Core 2026.11.0 and 2026.12.4.
+- [ ] Reconcile docs and record exact-head CI after any corrections.
+- [ ] Live HA installation/invocation remains a separate approval gate.
+
+- [x] Correct CI-discovered `AwesomeVersion` normalization in the metadata adapter.
+- [x] Give lifecycle test entries distinct UUIDs.
+- [ ] Verify both corrections in the new exact-head CI run.
+
+
+## PR #6 lifecycle CI correction — 2026-12-28
+- [x] Inspect failed exact-head run `52390079083` on `68fe6848edfbf0ce99e19bbccdf113abee2a7e21`.
+- [x] Confirm Home Assistant validation passed; both HA 2026.11.0 and 2026.12.4 test legs failed only in `test_service_stays_registered_until_last_entry_unloads`.
+- [x] Diagnose fixture ordering: adding both entries before setting up the first allows HA's initial integration setup to load both; the test then incorrectly attempts to set up an already-loaded second entry.
+- [x] Correct test to add/setup the first entry before adding and setting up the second entry.
+- [x] Commit correction as `6ab6eb35a451faa592940d87c155e329cdfa6383`.
+- [ ] Pass exact-head CI run `52391077992` on reconciled head `c2ad03729756d3474f4cae070d8988d8ece39f67`, including both HA matrix legs and Home Assistant validation.
+- [ ] Update PR #6 description and mark implementation validation complete only after exact-head CI passes.
+- [ ] Live HA installation/invocation remains a separate explicit approval gate.
+
+
+## PR #6 local report service — exact-head CI closure (2026-12-28)
+- [x] Correct the multi-entry lifecycle test ordering after the initial exact-head failure.
+- [x] Pass Home Assistant validation on PR #6 exact head `7b7179926204229faef159b19e79122967228c1f`, run `52391237345`.
+- [x] Pass the complete Python test suite on HA Core 2026.11.0 on the same exact head and run.
+- [x] Pass the complete Python test suite on HA Core 2026.12.4 on the same exact head and run.
+- [x] Record HACS as skipped because the repository is private; it is not a passed check.
+- [x] Reconcile README, current status, architecture, manual-generation, and local-service status notes with the completed exact-head run.
+- [ ] Obtain fresh exact-head CI for any subsequent documentation-only commits.
+- [ ] Live HA installation/invocation remains a separate explicit approval gate.
+- [ ] Design GitHub upload as a separate manual action with its own least-privilege, privacy, conflict, verification, and failure contract; do not implement or upload until separately approved.

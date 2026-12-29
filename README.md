@@ -1,8 +1,10 @@
 # Home Assistant GitHub Reporter
 
+> **Current validation (2026-12-28):** PR #6 exact-head run [52391237345](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52391237345) passed on `7b7179926204229faef159b19e79122967228c1f`: Home Assistant validation and both Python test legs (Core 2026.11.0 and 2026.12.4) passed. HACS was skipped because the repository is private. The local report-generation service is CI-validated; live Home Assistant installation/invocation remains unvalidated and requires separate approval. The next milestone is design-only: a separate explicit manual GitHub upload action, not implementation or upload.
+
 A standalone, privacy-first Home Assistant custom integration for publishing selected Home Assistant diagnostic and operational reports to GitHub.
 
-**Development status:** the integration foundation, strict schema-v1 validator/serializer, and isolated typed Core metadata report builder/adapter are implemented on open draft PRs. PR #5 exact-head CI run `52388503976` passed on `8af0c855e35428ef0578d2bb679b35e7477b612d`: both Python test legs (Home Assistant 2026.11.0 and 2026.12.4) and Home Assistant validation passed. HACS was skipped because the repository is private. General collection, a report-generation service, and upload are not implemented.
+**Development status:** the integration foundation, strict schema-v1 validator/serializer, typed Core metadata report builder/adapter, and explicit local-only report service are implemented on open draft PRs. PR #5 exact-head CI passed both HA test matrix legs and Home Assistant validation on head `f7239778b1d8f311b8a4639fc86e2304c834e6d3` (run `52389135692`); HACS was skipped because the repository is private. PR #6's first exact-head run `52390079083` passed Home Assistant validation but both Python test legs exposed a lifecycle-test setup-order issue. The test has been corrected by commit `6ab6eb35a451faa592940d87c155e329cdfa6383`. Exact-head run `52391077992` is in progress on the subsequent reconciled documentation head `c2ad03729756d3474f4cae070d8988d8ece39f67`. General HA data collection and GitHub upload are not implemented.
 
 ## Scope
 
@@ -15,11 +17,11 @@ This project reports Home Assistant data only. Multiple GitHub destinations may 
 - Requires the authenticated GitHub account to have push access to the selected private repository. GitHub's read-only repository metadata response does not prove that the fine-grained token has Contents: write; the first actual upload will verify that token scope.
 - Stores the token in config-entry data and destination preferences in options.
 - Does not make a GitHub request on Home Assistant startup.
-- An isolated adapter can construct a minimal report containing only Core and reporter integration version strings. It is not called during startup, does not collect other HA data, and is not wired to a service or upload path.
+- The explicit `github_reporter.generate_report` service returns a validated, JSON-native schema-v1 report containing only the approved Core metadata. It is not called during startup and does not upload, write files, persist history, or schedule work.
 
 ## Report contract
 
-A strict, minimal JSON report schema v1 is documented in [docs/REPORT_SCHEMA.md](docs/REPORT_SCHEMA.md), with a machine-readable [JSON Schema](docs/schemas/report-v1.schema.json). The isolated standard-library runtime validator and deterministic serializer are implemented on draft PR #4, with independent Draft 2020-12 schema tests. The typed factory and narrow HA metadata adapter are implemented on draft PR #5. No general Home Assistant data collector, explicit report-generation service, or upload path is implemented. Version 1 contains only minimal version metadata, source coverage, and bounded omission metadata.
+A strict, minimal JSON report schema v1 is documented in [docs/REPORT_SCHEMA.md](docs/REPORT_SCHEMA.md), with a machine-readable [JSON Schema](docs/schemas/report-v1.schema.json). The isolated standard-library runtime validator and deterministic serializer are implemented on draft PR #4, with independent Draft 2020-12 schema tests. The typed factory and narrow HA metadata adapter are implemented on draft PR #5. The local-only report-generation service is implemented on draft PR #6. No general Home Assistant data collector or GitHub upload path is implemented. Version 1 contains only minimal version metadata, source coverage, and bounded omission metadata.
 
 ## Installation for development
 
@@ -33,7 +35,7 @@ The initial config flow only reads repository metadata to verify private visibil
 
 ## Next milestone
 
-An explicit local-only report-generation service is designed in [docs/MANUAL_REPORT_GENERATION.md](docs/MANUAL_REPORT_GENERATION.md), but is not implemented. The supported test matrix is HA Core 2026.11.0 (minimum) and 2026.12.4, using the official version-matched `pytest-homeassistant` package on Python 3.14 (the runner-selected patch satisfies Core's >=3.14.2 requirement). It would return one minimal Core-metadata report only when explicitly invoked; no file persistence, startup collection, scheduling, or GitHub upload is part of that milestone.
+The implemented local-only report-generation service is documented in [docs/LOCAL_REPORT_SERVICE.md](docs/LOCAL_REPORT_SERVICE.md) and [docs/MANUAL_REPORT_GENERATION.md](docs/MANUAL_REPORT_GENERATION.md). The supported test matrix is HA Core 2026.11.0 (minimum) and 2026.12.4, using the official version-matched `pytest-homeassistant` package on Python 3.14 (the runner-selected patch satisfies Core's >=3.14.2 requirement). The service returns one minimal Core-metadata report only when explicitly invoked; no file persistence, startup collection, scheduling, or GitHub upload is part of this milestone. PR #6's corrected lifecycle test is awaiting exact-head CI.
 
 ## Documentation
 
@@ -49,4 +51,4 @@ An explicit local-only report-generation service is designed in [docs/MANUAL_REP
 
 ## Safety
 
-Report generation and upload are not yet implemented as user-facing actions. The isolated metadata builder is not invoked during setup or startup. The proposed manual generation service is design-only; it would not upload or persist reports. No Home Assistant configuration or devices are modified.
+Report generation is available only through explicit invocation of the local service; the isolated metadata builder is not invoked during setup/startup. The service does not upload or persist reports. GitHub upload remains unimplemented and requires a separate design and approval. No Home Assistant configuration or devices are modified.

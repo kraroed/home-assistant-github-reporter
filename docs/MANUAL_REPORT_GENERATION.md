@@ -1,6 +1,8 @@
-# Manual local report generation — design
+# Manual local report generation
 
-**Status:** proposed design; not implemented. This document specifies the next isolated vertical slice after the typed Core metadata builder. It does not authorize a live Home Assistant installation, a report upload, or an automatic collection path.
+> **Superseding status — 2026-12-28:** The local-only report-generation service is implemented on draft PR #6 and exact-head CI passed in run `52391237345` on head `7b7179926204229faef159b19e79122967228c1f`: HA 2026.11.0 tests, HA 2026.12.4 tests, and Home Assistant validation passed. HACS was skipped because the repository is private. Older pending/queued CI references later in this document are historical. This does not claim live installation or invocation in the user's HA instance; that still requires explicit approval. GitHub upload remains a separate future design.
+
+**Status:** the local-only service is implemented in draft PR #6; exact-head CI and review are pending. This document records its normative contract. It does not authorize a live Home Assistant installation, a report upload, or an automatic collection path.
 
 ## Goal
 
@@ -8,7 +10,7 @@ Allow a Home Assistant administrator to explicitly request a minimal schema-v1 r
 
 The first version contains only the already-approved `core_metadata` source: Home Assistant Core version and this integration's version. It must not read entities, devices, areas, labels, states, services, integrations inventory, configuration, logs, recorder data, or any other Home Assistant information.
 
-## Proposed interaction
+## Implemented interaction
 
 - Register one integration action named `github_reporter.generate_report` with `SupportsResponse.ONLY` and an empty schema that rejects extra fields.
 - Register it as an administrator-only action using Home Assistant's `async_register_admin_service` helper. The handler returns a JSON-serializable dictionary containing the report document; failures are raised as safe Home Assistant service exceptions.
@@ -19,7 +21,7 @@ The first version contains only the already-approved `core_metadata` source: Hom
 - The caller receives the structured JSON document in the response. No file is written, no report is retained after the response, and no GitHub request is made.
 - A repeated invocation creates a new UUIDv4 and timestamp. The report content remains limited to the schema-v1 allowlist.
 
-Current Home Assistant developer guidance documents response-capable actions through `SupportsResponse.ONLY`; action responses are JSON-serializable dictionaries and errors are raised as exceptions. The developer guidance also provides `async_register_admin_service` for administrator-only actions. The project has not yet declared its minimum supported HA version, so the exact API imports/signatures must still be checked against that declared minimum before implementation. If the supported-version decision makes these APIs unavailable or inconsistent, stop and revise this design; do not silently substitute persistent storage or an upload.
+Current Home Assistant developer guidance documents response-capable actions through `SupportsResponse.ONLY`; action responses are JSON-serializable dictionaries and errors are raised as exceptions. The developer guidance also provides `async_register_admin_service` for administrator-only actions. The declared minimum is Home Assistant Core 2026.11.0. The exact API imports/signatures were checked against Core 2026.11.0 and 2026.12.4 before implementation. Both versions provide these APIs; the corrected exact-head test matrix for the preceding report-builder PR passed on both versions.
 
 ## Hard safety boundaries
 
@@ -86,16 +88,16 @@ The test suite has migrated to Home Assistant's official version-matched `pytest
 
 The official package migration replaces `pytest-homeassistant-custom-component`, changes imports to `pytest_homeassistant`, and removes the obsolete Bluetooth fixture override. The `hass` fixture enables custom integrations by default, so redundant `enable_custom_integrations` fixture parameters are removed.
 
-### Remaining implementation gates
-1. Verify the service-response behavior and lifecycle API contract against Core 2026.11.0 and 2026.12.4 source.
-2. Implement service registration and lifecycle in a separate draft PR, with focused unit and lifecycle tests on both matrix versions.
+### Remaining validation gates
+1. Pass the focused service tests and full suite on Core 2026.11.0 and 2026.12.4.
+2. Pass Home Assistant validation/hassfest and reconcile exact-head CI evidence.
 3. Keep live installation and invocation in the user's HA instance behind a separate explicit approval gate.
 
 The service should be registered once while at least one config entry is loaded and removed when the final active config entry unloads. Additional entries must not register duplicate handlers. Registration must not call the metadata adapter or generate a report. The handler delegates to the existing metadata adapter, factory, validator, and serializer; it must not duplicate schema construction.
 
 `async_register_admin_service` checks administrator access for callers with a user context. Context-free system/automation calls follow the helper's own semantics; tests and documentation must not claim that every context-free call is rejected.
 
-No service implementation, live HA installation, report persistence, or upload is authorized by this design update.
+The service implementation is present only on open draft PR #6. CI run `52390079083` passed Home Assistant validation but exposed a lifecycle test-order issue on both Python matrix legs. The test now sets up the first entry before adding the second. Corrected exact-head run `52390928103` is queued on head `e7a51b557f38651d64446b131d028bb13f513b9a`; do not claim CI validation until both matrix legs and Home Assistant validation pass. No live HA installation, report persistence, or upload is authorized.
 
 ## Home Assistant developer references
 - [Actions in integrations — response data and `SupportsResponse`](https://developers.home-assistant.io/docs/core/integration/actions/)
