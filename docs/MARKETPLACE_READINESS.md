@@ -1,3 +1,22 @@
+## Latest public HACS validation — 2026-12-28
+
+Repository visibility is confirmed public. PR #7 head `3f9076a1e7ce04d5e1a25ceea43cc7e77436a61e` completed workflow run [52422499882](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52422499882). Home Assistant validation and both Python test legs passed; HACS validation executed and failed 4/10 checks:
+
+- **Description:** repository description is empty.
+- **License:** GitHub's repository API reports `license: null`, although the branch contains a root `LICENSE` file with the MIT License text. This needs investigation; do not replace the license text blindly.
+- **Topics:** no valid repository topics are configured.
+- **Brands:** `custom_components/github_reporter/brand/icon.png` is missing and the integration is not listed in the Home Assistant brands repository.
+
+The HACS action also warned that `manifest.json` has no `categories`; that warning was not one of the four failed validations. Add supported categories as a quality improvement after confirming the current Home Assistant category vocabulary.
+
+Suggested GitHub description: `Privacy-first Home Assistant integration for generating and manually publishing schema-validated diagnostic reports to GitHub.`
+
+Suggested topics: `home-assistant`, `home-assistant-integration`, `home-assistant-custom-component`, `github`, `diagnostics`, `reporting`, `privacy`.
+
+The connected GitHub actions available in this session can read repository metadata and create/update repository files, but do not expose repository-description/topic settings or binary asset upload. Those two metadata settings and the PNG brand assets therefore remain unapplied. No PR was merged and default `main` remains unchanged.
+
+---
+
 # Marketplace readiness
 
 **Status:** repository is public; not installable yet because the integration is not on the default branch and remaining readiness gates are open.
