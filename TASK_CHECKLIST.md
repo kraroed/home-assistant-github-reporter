@@ -460,3 +460,13 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Reconcile README, CURRENT_STATUS, and TASK_CHECKLIST with exact-head run `52416191683` on validated head `d83f304437da7d2e43a65c5d1b8a4fe26fe1a2a3`.
 - [x] Preserve the distinction between the validated head and later documentation-only commits.
 - [ ] Obtain a workflow run for current documentation-only head after the documentation reconciliation commits before describing that head as exact-head CI-passed.
+
+
+## Marketplace/HACS checkpoint — 2026-12-29
+
+- [x] Re-run HACS validation after repository description, topics, and local brand assets were applied.
+- [x] Confirm description, topics, and local brand checks now pass in HACS run 52423479153.
+- [x] Isolate the sole HACS failure: GitHub license recognition remains unavailable because the default branch does not contain the root MIT LICENSE file.
+- [x] Reconcile `docs/MARKETPLACE_READINESS.md` and `CURRENT_STATUS.md` with the fresh result.
+- [ ] Obtain explicit approval for any default-branch/stack integration needed to make GitHub recognize the license and enable Marketplace installation.
+- [ ] Obtain a successful exact-head workflow run for the latest documentation head; the code test legs and Home Assistant validation passed on the preceding head `72e58a304603fd64bdc94d25be1374cb34a3b6f4`, run 52423479153, but HACS failed on license recognition.
