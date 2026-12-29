@@ -44,7 +44,7 @@ The invariant is `total_entities = unavailable_entities + unknown_entities + oth
 | `failed` due to cap | Absent | Exactly one `record_limit`, count 1 |
 | `failed` due to collection error | Absent | Exactly one `source_error`, count 1 |
 
-The JSON Schema enforces structural closure, primitive types, numeric ranges, exact coverage shape/order, and the conditional presence/absence of the payload and omission. Runtime validation additionally enforces arithmetic consistency and the failure-reason relationship. A validator must not accept a structurally valid but internally contradictory report.
+The JSON Schema enforces structural closure, primitive types, numeric ranges, exact coverage shape/order, and the conditional presence/absence of the payload and omission. Runtime validation additionally enforces arithmetic consistency and the failure-reason relationship. A validator must not accept a structurally valid but internally contradictory report. The artifact must pass `Draft202012Validator.check_schema()` and instance validation with `FormatChecker()` before implementation sign-off. Because JSON Schema's `integer` type accepts mathematically integral JSON numbers such as `3.0`, the runtime contract must explicitly define numeric representation: count fields are strict integers (reject booleans and integral floats) if that remains the intended Python API, and tests must demonstrate that the runtime rejects any value the structural schema alone cannot distinguish. Keep schema-version integer semantics consistent with the documented v1 compatibility rule.
 
 ## 4. Per-report user control
 
