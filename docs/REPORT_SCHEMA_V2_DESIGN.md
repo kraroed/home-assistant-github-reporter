@@ -167,3 +167,7 @@ At 20,000 states, median preflight was approximately 0.001 ms on both versions; 
 Both 20,001-state correctness checks returned the typed `record_limit` outcome, with enumeration confirmed not called and no partial report payload.
 
 **Decision:** retain **20,000** as the benchmark-validated per-invocation maximum. The measured latency and temporary allocation are consistent across both supported Core versions. Do not raise the cap without new benchmark evidence; rerun if the collection implementation materially changes.
+
+
+## Final exact-head CI checkpoint
+Exact-head run [52453160824](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453160824) passed all four required jobs on `cf8abd6dbe8693d3a8fdda1d0ecb7601f0683a92`. This verifies the reconciled v2 implementation and benchmark decision documentation on both supported Core test versions, with Home Assistant and HACS validation also passing.

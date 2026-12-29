@@ -229,3 +229,7 @@ Benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-rep
 At 20,000, maximum end-to-end times were 1.594 ms and 1.661 ms; median aggregation times were 1.133 ms and 1.141 ms; median enumeration times were 0.150 ms and 0.169 ms. Peak additional memory for one collection was 160,472 bytes on both versions. The separate 20,001-state checks returned `record_limit` without calling `async_all()`.
 
 **Cap decision:** retain 20,000 as benchmark-validated. The memory figure measures temporary allocations during collection, not the state machine's pre-existing state storage. No fixed timing threshold is enforced; rerun the protocol before raising the cap or if the collection implementation materially changes.
+
+
+## Final implementation and documentation CI checkpoint
+Exact-head run [52453160824](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453160824) passed all four required jobs on commit `cf8abd6dbe8693d3a8fdda1d0ecb7601f0683a92`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4. The separate benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) also passed both Core-specific benchmark jobs.

@@ -156,4 +156,4 @@ Historical design-only and pre-implementation checkboxes below are retained as c
 - [x] Confirmed peak additional collection allocation: 160,472 bytes on both Core versions.
 - [x] Confirmed 20,001 states returns record_limit without async_all enumeration on both versions.
 - [x] Retain 20,000 as the benchmark-validated maximum. Do not raise without new measurements.
-- [ ] Complete exact-head CI for the documentation and constant-comment update.
+- [x] Exact-head run [52453160824](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52453160824) passed all four required jobs on `cf8abd6dbe8693d3a8fdda1d0ecb7601f0683a92`.
