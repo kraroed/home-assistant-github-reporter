@@ -41,3 +41,7 @@
 - [x] Exact-head run [52449172283](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449172283) completed successfully on `95453e09a1da8ba3ad24cbb8b124505654020615`; all four jobs passed.
 - [x] Exact-head run [52449239496](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449239496) completed successfully on `f5ebd22ec7d869eac33dd7e2c2cb597b044fb67c`; all four jobs passed.
 - [x] `CURRENT_STATUS.md` reconciled to reflect these completed outcomes; its follow-up commit requires separate exact-head CI verification.
+
+## Typed collector outcome review — 2026-12-29
+- [x] Clarify in `docs/REPORT_SCHEMA_V2_DESIGN.md` that the collector exposes a closed typed outcome (aggregate success, `record_limit`, or `source_error`) and that the builder maps the failure variant directly rather than inferring from exception text or partial counts.
+- [ ] Test builder preservation of each typed collector failure outcome and reject report-level status/omission contradictions independently in the runtime validator.
