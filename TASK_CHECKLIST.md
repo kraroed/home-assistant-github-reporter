@@ -165,3 +165,17 @@ Historical design-only and pre-implementation checkboxes below are retained as c
 - [x] Confirm separate benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both matrix jobs and reviewed its artifacts.
 - [x] Preserve PR #8 as draft/open/unmerged; no user-side live collection or report upload was attempted.
 - [ ] Obtain separate user approval before live HA collection testing or any report upload.
+
+
+## v0.2.0 release preparation — 2026-12-29
+
+- [x] Update the integration manifest to version `0.2.0`; commit `c328cc20cce6e08431fbf85657f976b522e87df3`.
+- [x] Verify exact-head CI run [52543739281](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52543739281) passed all four required jobs on the manifest commit.
+- [x] Reconcile README to describe the merged schema-v2 implementation and the unreleased 0.2.0 candidate.
+- [x] Add `docs/RELEASE_PROCESS.md`; every release handoff must include a copy-ready tag, title, and complete description.
+- [x] Record the current release-preparation checkpoint in `CURRENT_STATUS.md`.
+- [ ] Verify CI for the final documentation checkpoint.
+- [ ] Recheck tag and release absence before publication.
+- [ ] Ask for explicit approval before creating tag `v0.2.0` or the GitHub release.
+- [ ] Verify Marketplace availability separately after release publication.
+- [ ] Complete local-only schema-v2 generation test in Home Assistant after Marketplace update is available; do not upload a report.
