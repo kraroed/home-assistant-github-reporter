@@ -31,3 +31,7 @@
 - [x] Exact-head push CI run [52448974145](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448974145) passed all four jobs: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4.
 - [x] Rechecked preceding exact-head run [52448870674](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448870674); all four jobs passed.
 - [ ] Continue schema-v2 design-only gates. Passing repository CI does not validate the proposed v2 schema artifact or its runtime invariants.
+
+## Documentation consistency review — 2026-12-29
+- [x] Correct `docs/TESTING.md` so the v1 schema section accurately states that the runtime validator/serializer and v1 schema tests are implemented; distinguish those completed v1 tests from the unvalidated v2 artifact.
+- [ ] Verify exact-head CI for the resulting documentation commits; the current workflow still does not execute v2 schema tests.
