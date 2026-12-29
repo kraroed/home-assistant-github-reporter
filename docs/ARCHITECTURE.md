@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** integration foundation and report schema v1 contract are implemented on their stacked draft branches. PR #4 adds an isolated runtime validator and deterministic serializer with independent schema tests. Report collection and upload do not exist yet.
+**Status:** integration foundation, strict report schema v1 validator/serializer, and typed Core metadata factory/adapter are implemented on stacked draft branches. PR #5 exact-head run `52388503976` passed both official Python test matrix legs (Core 2026.11.0 and 2026.12.4) and Home Assistant validation; HACS was skipped because the repository is private. No user-facing report-generation service or upload path is implemented.
 
 ## Implemented foundation
 
@@ -95,7 +95,7 @@ Schema v1 permits only the `core_metadata` source. Additional providers require 
 - Separate collection failures from upload failures in the result model.
 - Keep failed uploads retryable without recollecting sensitive data unnecessarily; define whether a sanitized payload may be retained locally and cap its retention before implementation.
 
-## GitHub write model
+## Explicit local report generation (proposed; not implemented)\n\nThe proposed first user-facing reporting action is documented in [MANUAL_REPORT_GENERATION.md](MANUAL_REPORT_GENERATION.md). It is an administrator-invoked Home Assistant service that returns one validated schema-v1 Core metadata document as a service response. It must not persist the report, read destination credentials, make network requests, or run during setup/startup. Implementation is blocked on declaring the minimum supported Home Assistant version and verifying the service-response and authorization APIs on that version. The service-response design must be revised before implementation if those APIs are not supported.\n\n## GitHub write model
 
 - Use GitHub REST Contents API create/update for a dedicated report file path.
 - The first implementation uses a fine-grained personal access token scoped to the single selected repository and Contents: write. Do not request workflow, administration, issues, pull requests, or other write permissions.
@@ -125,3 +125,28 @@ The pure module `custom_components/github_reporter/report.py` now implements:
 - Final encoded payload-size enforcement.
 
 The module is deliberately isolated: it does not access Home Assistant objects, config entries, network clients, or GitHub. Integration setup does not call it. It is not a collector, report factory, service, or uploader. Automated tests are in `tests/test_report.py`; exact-head CI evidence is recorded in `CURRENT_STATUS.md` after completion.
+
+
+## Typed Core metadata report construction
+
+PR #5 adds `custom_components/github_reporter/report_builder.py`, a pure factory that accepts only two explicit scalar version strings: Home Assistant Core version and reporter integration version. It constructs the exact schema-v1 document, creates a fresh UUIDv4, timestamps in UTC, and calls the shared validator before returning the report. Deterministic timestamp/UUID injection is available for tests.
+
+The factory does not inspect Home Assistant objects or config entries and is not called by `async_setup_entry`. The narrow caller is implemented in `custom_components/github_reporter/metadata.py`; it reads only the Core version constant and loader-backed integration manifest version, then passes those two scalar strings to the factory. It does not pass arbitrary metadata dictionaries. No collection, service, scheduler, GitHub client, or upload path is connected.
+
+
+## Home Assistant Core metadata runtime adapter
+
+PR #5 also adds `custom_components/github_reporter/metadata.py`. Its async adapter obtains the Core version from `homeassistant.const.__version__` and the reporter integration version from Home Assistant's loader via `async_get_integration(hass, DOMAIN)` and `Integration.version`. It passes only those two scalar strings into the pure schema-v1 factory. A missing/non-string manifest version is rejected, and loader failures propagate to the caller.
+
+The adapter is not invoked by `async_setup_entry` or startup. It does not read config entries, collect other HA data, schedule work, make network requests, or upload. Automated tests mock the loader boundary and verify the exact allowlist. This is not yet live-runtime confirmation on the user's HA installation.
+
+
+## PR #5 exact-head validation and current boundary
+The typed factory and runtime metadata adapter are implemented and tested. Exact-head run `52385808696` for `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` passed Python tests and Home Assistant validation; HACS was skipped because this repository is private. The adapter remains deliberately disconnected from `async_setup_entry`, startup, config-entry reads, scheduling, general collection, GitHub transport, and upload. The next component should be an explicitly invoked local report-generation action, designed independently from any later GitHub upload action.
+
+
+## Supported runtime and test harness decision
+
+The supported minimum is Home Assistant Core 2026.11.0 with Python 3.14.2 or newer; the second tested version is Core 2026.12.4. Direct inspection of upstream tag `2026.11.0` confirmed `homeassistant.core.SupportsResponse.ONLY`, `homeassistant.helpers.service.async_register_admin_service`, and `requires-python = ">=3.14.2"` in Core's `pyproject.toml`. Exact-head run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both official version-matched `pytest-homeassistant` test legs and Home Assistant validation. CI uses Python selector `3.14` and matches `habluetooth` to each Core manifest pin: 7.1.2 for 2026.11.0 and 7.2.1 for 2026.12.4. HACS was skipped because the repository is private.
+
+The official package replaces the legacy community package, provides the `pytest_homeassistant` import namespace, enables custom integrations through the `hass` fixture by default, and does not need the obsolete Bluetooth fixture override. Do not install it alongside `pytest-homeassistant-custom-component`.

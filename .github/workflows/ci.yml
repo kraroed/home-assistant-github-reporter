@@ -12,8 +12,16 @@ permissions:
 
 jobs:
   tests:
-    name: Python tests
+    name: Python tests (HA ${{ matrix.ha-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ha-version: "2026.11.0"
+            habluetooth-version: "7.1.2"
+          - ha-version: "2026.12.4"
+            habluetooth-version: "7.2.1"
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -24,7 +32,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements_test.txt
       - name: Install test dependencies
-        run: python -m pip install -r requirements_test.txt
+        run: |
+          python -m pip install "pytest-homeassistant==${{ matrix.ha-version }}"
+          # Match the Bluetooth dependency pinned by this HA release's manifest.
+          # The pytest-homeassistant fixture still patches habluetooth.util.recover_adapter.
+          python -m pip install "habluetooth==${{ matrix.habluetooth-version }}"
+          python -m pip install -r requirements_test.txt
       - name: Compile Python files
         run: python -m compileall -q custom_components tests
       - name: Run tests

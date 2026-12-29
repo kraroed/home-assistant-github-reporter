@@ -65,6 +65,19 @@ Every object rejects unknown properties. No free-text fields, arbitrary extensio
 
 **Normative artifacts:** `docs/REPORT_SCHEMA.md` and `docs/schemas/report-v1.schema.json`.
 
+## ADR-010 — Explicit local report generation before delivery
+**Status:** Proposed; implementation not authorized by this design alone.
+
+The first user-facing report action should generate one minimal schema-v1 Core metadata report only when explicitly invoked by an administrator. The proposed interface is an administrator-only Home Assistant action registered with `async_register_admin_service` and `SupportsResponse.ONLY`, returning a JSON-serializable report response. It must reject extra input, not write a file, retain the report, read destination credentials, make a network request, or run during setup/startup/reload. A single domain-level registration must be lifecycle-managed across multiple config entries. GitHub upload remains a separate later action and approval gate.
+
+**Rationale:** let the user inspect the exact bounded report locally before any delivery mechanism is implemented. This preserves a clean separation between data construction and publication.
+
+**Compatibility decision:** supported minimum Home Assistant Core 2026.11.0 / Python 3.14.2 or newer; the second tested release is Core 2026.12.4. The 2026.11.0 source tag contains `SupportsResponse.ONLY` and `async_register_admin_service`, and requires Python >=3.14.2. Exact-head CI run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both version-matched Python test legs and Home Assistant validation. CI pins `habluetooth` to the matching Core manifest versions. HACS was skipped because the repository is private.
+
+**Implementation gates:** verify the API and lifecycle contracts, then implement lifecycle and response tests in a separate draft PR. Live HA installation and GitHub upload remain separate approval gates.
+
+**Normative design:** `docs/MANUAL_REPORT_GENERATION.md`.
+
 ## Official references
 - [Home Assistant config entries](https://developers.home-assistant.io/docs/core/integration/config_entries/)
 - [Home Assistant options flow](https://developers.home-assistant.io/docs/core/integration/options_flow/)

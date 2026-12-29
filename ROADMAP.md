@@ -29,7 +29,7 @@ This is a quality-gated roadmap, not a deadline commitment. Each phase advances 
 - Redaction and size caps.
 - GitHub Contents API upload, deterministic path, verification and bounded local history.
 
-**Acceptance:** positive and negative API tests, privacy fixtures, exact-commit CI, and explicit user validation in HA.
+**Acceptance:** local service tests, privacy fixtures, exact-commit CI, and explicit user validation in HA.
 
 ## Phase 4 — Reliability and multiple profiles
 **Goal:** make reporting robust and manageable.
@@ -45,3 +45,24 @@ This is a quality-gated roadmap, not a deadline commitment. Each phase advances 
 
 ## Phase 7 — Release readiness
 **Goal:** publish only after reproducible quality and privacy gates, live installation tests, and explicit user approval.
+
+
+## Phase 3 — typed Core metadata report construction (PR #5)
+**Status:** typed schema-v1 Core metadata factory and narrow HA metadata adapter implemented on `feature/core-metadata-report-builder`, stacked on PR #4. Exact-head Python tests and Home Assistant validation passed in run `52385808696`; HACS skipped because the repository is private.
+
+- Factory accepts only explicit Core/integration version strings; no raw Home Assistant objects or arbitrary dictionaries.
+- Constructs the fixed v1 allowlist, fresh UUIDv4, UTC timestamp, and validates before returning.
+- A narrow HA runtime metadata adapter now reads only the Core and integration version scalars. It remains disconnected from setup, broad collection, scheduling, GitHub transport, and upload.
+- Exact-head Python tests and hassfest are complete. Next: design an explicitly invoked local report-generation action; keep GitHub upload as a separate, later milestone. Live HA validation requires user approval.
+
+
+### Runtime metadata adapter follow-up (PR #5)
+The pure report factory is now paired with a narrow Home Assistant adapter that reads only Core version and this integration's manifest-backed version, then passes those scalars to the factory. It remains disconnected from integration startup, data collection, scheduling, and GitHub writes. Exact-head CI is pending; live HA verification remains a separate user-approved gate.
+
+
+## Current Phase 3 status — PR #5
+The typed Core metadata report builder and its narrow Home Assistant metadata adapter are implemented and exact-head CI-passed on `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` (run `52385808696`). Python tests and Home Assistant validation passed; HACS was skipped because the repository is private. The adapter is not called at startup and does not collect broader HA data, schedule work, make network requests, or upload. The next design milestone is an explicit local report-generation action. GitHub upload remains a separate future design and approval gate.
+
+
+## Test framework migration and compatibility gate — 2026-12-28
+The legacy community pytest package has been replaced with Home Assistant's official version-matched `pytest-homeassistant`. Exact-head run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both Core 2026.11.0 and 2026.12.4 Python test legs and Home Assistant validation. The workflow matches `habluetooth` to each Core release's manifest pin (7.1.2 and 7.2.1 respectively). HACS was skipped because the repository is private. Next: reconcile all living docs and PR metadata, verify the service API/lifecycle contracts, then implement the explicitly invoked local-only report action in a separate draft PR. No upload or live HA changes are included.

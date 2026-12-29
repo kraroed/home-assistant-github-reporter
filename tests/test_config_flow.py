@@ -8,7 +8,7 @@ import pytest
 
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.data_entry_flow import FlowResultType
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.github_reporter.const import (
     CONF_OWNER,
@@ -19,7 +19,7 @@ from custom_components.github_reporter.const import (
 
 
 @pytest.mark.asyncio
-async def test_config_flow_validates_before_creating_entry(hass, enable_custom_integrations) -> None:
+async def test_config_flow_validates_before_creating_entry(hass) -> None:
     with patch(
         "custom_components.github_reporter.config_flow.async_validate_repository"
     ) as validate:

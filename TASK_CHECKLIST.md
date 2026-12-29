@@ -12,7 +12,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Submit Home Assistant Brands icon/branding after an approved asset is ready.
 
 ## Architecture and threat model
-- [ ] Confirm supported HA/Core/Python versions.
+- [x] Confirm supported HA/Core/Python versions: minimum Core 2026.11.0 / Python >=3.14.2; additionally tested Core 2026.12.4.
 - [x] Select provisional fine-grained PAT authentication and document token scope.
 - [x] Define one-config-entry-per-private-repository destination model.
 - [x] Specify versioned report schema v1 and stable schema identifier.
@@ -48,7 +48,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 
 ## Home Assistant data providers
 - [x] Specify Core metadata as the sole initial report source.
-- [ ] Implement Core version metadata provider.
+- [x] Implement isolated Core/integration version metadata adapter; no broader Core data collection.
 - [ ] Config-entry/integration setup summaries (separate privacy review first).
 - [ ] Entity availability aggregates and explicit allowlisted metadata.
 - [ ] Automation/script status summaries.
@@ -79,7 +79,7 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Add tests confirming the checked-in JSON Schema artifact is parseable and has closed-object/version constraints.
 - [ ] Pass Python tests and Home Assistant validation on PR #4's latest exact head.
 - [x] Reconcile implementation and tests with the JSON Schema using independent Draft 2020-12 conformance and format checks (corrective exact-head CI pending).
-- [ ] Implement a typed Core metadata provider and report construction factory; keep it separate from integration startup.
+- [x] Implement typed Core metadata report factory and narrow HA metadata adapter; keep both separate from integration startup.
 - [ ] Wire no automatic collection or upload; manual generation/upload remains a later milestone.
 
 
@@ -107,3 +107,69 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Reconcile current status and architecture documentation with implemented validator/serializer.
 - [ ] Pass run `52384348811` on PR #4 head `677fc77a0df81de7d531e2492c140e37ad9ea58e`.
 - [ ] After CI passes, implement the typed Core metadata provider and report factory in isolation; do not connect to setup, automatic collection, or upload.
+
+
+## Typed Core metadata report builder — 2026-12-28
+- [x] Pass PR #4 exact-head CI run `52384461440` on `8b5cad2dc04df078960a9085b57f56fdcf3c74f3`: Python tests and Home Assistant validation passed; HACS skipped because the repository is private.
+- [x] Add a typed, pure Core metadata report factory that accepts only explicitly supplied version scalars.
+- [x] Construct only the schema-v1 allowlisted fields and validate the document before returning it.
+- [x] Normalize timezone-aware timestamps to UTC; reject naive timestamps.
+- [x] Generate a fresh UUIDv4 by default and permit deterministic injection only for tests.
+- [x] Add builder tests for exact output, timestamp handling, UUID handling, invalid versions, and fresh identifiers.
+- [x] Pass Python tests and Home Assistant validation on PR #5 exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` in run `52385808696`.
+- [x] Implement and unit-test the narrow HA runtime metadata adapter using Core `__version__` and loader-backed `Integration.version`; keep it disconnected from setup and upload.
+- [ ] Perform a real HA installation/runtime test only after user approval; no upload without separate explicit approval.
+
+
+## Home Assistant Core metadata runtime adapter — 2026-12-28
+- [x] Confirm Home Assistant Core version source: `homeassistant.const.__version__`.
+- [x] Confirm integration version source: `homeassistant.loader.async_get_integration(hass, DOMAIN)` and its manifest-backed `Integration.version`.
+- [x] Add a narrow adapter that passes only those two scalar values to the typed report factory.
+- [x] Test successful version sourcing and allowlisted output.
+- [x] Test missing manifest version rejection and loader failure propagation.
+- [x] Keep adapter disconnected from `async_setup_entry`, collection scheduling, GitHub transport, and uploads.
+- [x] Pass Python tests and Home Assistant validation on PR #5 latest exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` in run `52385808696`.
+- [ ] Perform live HA runtime verification only after user approval; do not upload data.
+
+
+## PR #5 exact-head CI closure — 2026-12-28
+- [x] Python tests passed on exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06`, run `52385808696`, job `162037589443`.
+- [x] Home Assistant validation passed on the same exact head, job `162037589949`.
+- [x] Record HACS validation as skipped because the repository is private; do not describe it as passed (job `162037592007`).
+- [x] Reconcile current status, architecture, roadmap, testing guide, and README with the implemented adapter and exact-head result.
+- [ ] Review/design an explicit local report-generation action with no startup or scheduled collection.
+- [ ] Only after that design is reviewed, design a separate manual GitHub upload action and its least-privilege, privacy, idempotency, and failure tests.
+- [ ] Live HA runtime verification and any report upload remain separate user-approved gates.
+
+
+## Documentation follow-up CI gate
+- [x] Reconcile the README and living project documentation with PR #5 implementation and prior CI evidence.
+- [ ] Pass Python tests and Home Assistant validation on the new documentation-only PR #5 head; do not rely on run `52385808696`, which tested the earlier implementation head.
+
+
+## Manual local report generation design — 2026-12-28
+- [x] Specify an explicitly invoked local-only report-generation service response in `docs/MANUAL_REPORT_GENERATION.md`.
+- [x] Specify no startup collection, scheduling, network, file persistence, credential reads, or upload.
+- [ ] Decide and document minimum supported HA Core/Python versions.
+- [ ] Verify service-response and authorization API contracts on supported versions.
+- [ ] Implement and test the service only after those decisions; no live HA installation without user approval.
+- [ ] Keep GitHub upload as a separate future design and approval gate.
+
+## Documentation update CI gate
+- [ ] Pass Python tests and Home Assistant validation on the new documentation/design head; the successful run `52386272374` tested the prior head `6c5481e4748d81c68aff887ebf827a0f77e86a42` only.
+
+
+## Official HA test harness migration — 2026-12-28
+- [x] Replace legacy `pytest-homeassistant-custom-component` dependency with version-selected official `pytest-homeassistant` in CI.
+- [x] Change `MockConfigEntry` import to `pytest_homeassistant.common`.
+- [x] Remove obsolete custom Bluetooth fixture override.
+- [x] Remove redundant `enable_custom_integrations` fixture parameters from config-flow tests.
+- [x] Add minimum HA 2026.11.0 and current HA 2026.12.4 matrix on Python 3.14.2.
+- [x] Pass both version-matched Python test matrix legs and Home Assistant validation at PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d`, run `52388503976`.
+- [x] Fix version-specific fixture dependency mismatch by pinning each Core release's manifest-matched `habluetooth` version (7.1.2 / 7.2.1).
+- [ ] Reconcile status, README, architecture, testing, and PR description after the matrix result.
+- [ ] Obtain fresh exact-head CI after documentation updates.
+- [ ] Only then implement the local report-generation action in a separate draft PR.
+
+- [x] Correct setup-python selector from literal `3.14.2` to `3.14` after the Ubuntu 26.04 runner could not resolve that exact patch version.
+- [x] Pass corrected exact-head minimum/current HA test matrix in run `52388503976` on head `8af0c855e35428ef0578d2bb679b35e7477b612d`.

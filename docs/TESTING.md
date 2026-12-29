@@ -98,3 +98,28 @@ Current test coverage includes:
 The PR #4 exact-head CI result must be recorded only after the latest branch SHA completes. PR #3 run `52382455049` passed on its own exact head `ebd725c9ef7f9f20e64a5eb93ba932501e37d42e`; that run does not validate PR #4 implementation.
 
 Independent Draft 2020-12 schema validation is included in the test suite through the test-only `jsonschema` dependency. The runtime package remains standard-library-only.
+
+
+## Typed Core metadata builder tests
+
+PR #5 adds `tests/test_report_builder.py`. The factory tests assert the exact schema-v1 allowlist and verify UTC normalization, rejection of naive timestamps and non-v4 IDs, validator rejection of malformed version strings, and fresh UUIDv4 generation. The builder remains pure and is not wired into Home Assistant setup or GitHub transport. Exact-head CI run `52385808696` for PR #5 head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06` passed the Python tests and Home Assistant validation jobs. HACS was skipped because the repository is private. No live HA validation is implied.
+
+
+## Home Assistant Core metadata adapter tests
+
+PR #5 adds `tests/test_metadata.py` for the runtime adapter. Tests verify that the adapter uses the Core version constant and loader-provided integration version, produces only the schema-v1 allowlisted fields, rejects a missing/non-string integration version, and propagates loader errors. The loader is mocked; these are automated unit tests, not a live Home Assistant installation test. Exact-head CI run `52385808696` passed after the adapter and documentation commits on `3aea05cdcc3e1e72e975e6e723883821a0e6ea06`; Python tests and Home Assistant validation passed, HACS skipped because the repository is private. These unit tests mock the loader and are not a live HA installation test.
+
+
+## PR #5 exact-head CI result
+Run `52385808696` validated exact head `3aea05cdcc3e1e72e975e6e723883821a0e6ea06`: Python tests job `162037589443` passed and Home Assistant validation job `162037589949` passed. HACS job `162037592007` was skipped because the repository is private. The result does not establish live compatibility on the user's Home Assistant installation; no install or runtime change was performed.
+
+
+## Official pytest-homeassistant migration and compatibility matrix
+
+The legacy `pytest-homeassistant-custom-component` dependency has been removed with the official Home Assistant `pytest-homeassistant` package. The official contributor guide specifies matching the package release to the Home Assistant version under test, not installing both packages together, importing helpers from `pytest_homeassistant`, and relying on the `hass` fixture to enable custom integrations by default. The old Bluetooth fixture override is removed because this integration has no Bluetooth helper dependency. CI pins `habluetooth` to the exact dependency declared by each Core release's Bluetooth manifest: 7.1.2 for Core 2026.11.0 and 7.2.1 for Core 2026.12.4.
+
+CI now has two Python test legs, both on Python 3.14 (latest available patch, satisfying the Core minimum of 3.14.2):
+- Home Assistant Core / pytest-homeassistant 2026.11.0 (proposed minimum; first stable official package release).
+- Home Assistant Core / pytest-homeassistant 2026.12.4 (current release on 2026-12-28).
+
+The official package's stable release history begins at 2026.11.0; no stable `pytest-homeassistant==2026.8.0` release exists. The minimum was therefore raised from 2026.8.0 to 2026.11.0 so the official test package can be version-matched. The matrix initially exposed two environment compatibility issues: setup-python could not resolve the literal patch selector `3.14.2` on the Ubuntu 26.04 runner, so the workflow uses selector `3.14`; and the minimum-version pytest fixture expected a `habluetooth` helper absent from a newer unconstrained dependency, so CI now pins the manifest-matched dependency for each Core release. Corrected exact-head run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both Python test legs and Home Assistant validation. HACS was skipped because the repository is private; it was not passed.
