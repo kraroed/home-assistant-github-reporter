@@ -125,6 +125,17 @@ CI now has two Python test legs, both on Python 3.14 (latest available patch, sa
 The official package's stable release history begins at 2026.11.0; no stable `pytest-homeassistant==2026.8.0` release exists. The minimum was therefore raised from 2026.8.0 to 2026.11.0 so the official test package can be version-matched. The matrix initially exposed two environment compatibility issues: setup-python could not resolve the literal patch selector `3.14.2` on the Ubuntu 26.04 runner, so the workflow uses selector `3.14`; and the minimum-version pytest fixture expected a `habluetooth` helper absent from a newer unconstrained dependency, so CI now pins the manifest-matched dependency for each Core release. Corrected exact-head run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both Python test legs and Home Assistant validation. HACS was skipped because the repository is private; it was not passed.
 
 
+## JSON Schema format-checker dependency gate
+
+The current test dependency file installs `jsonschema` without its optional format extras. Constructing `FormatChecker()` is not sufficient evidence that every format implementation is active: optional validators may be unavailable and some format checks may then be skipped. In particular, the schema's timestamp regex checks the UTC-Z shape but cannot reject impossible calendar dates by itself.
+
+Before v2 schema-instance tests are accepted:
+- Add the required date-time format implementation as an explicit test dependency (for example, the supported `jsonschema[format]` extra or a direct pinned `rfc3339-validator` dependency); keep runtime dependencies unchanged.
+- Add a test proving the selected `FormatChecker` rejects an impossible calendar date whose text otherwise matches the schema timestamp pattern (for example, month 99 or an impossible day).
+- Add a valid UTC timestamp positive control and invalid timestamp negatives for missing timezone, non-UTC offset, and invalid calendar date.
+- Treat missing optional format implementations as a test setup failure rather than silently accepting skipped format checks.
+- Keep runtime timestamp validation independently tested; JSON Schema format checking supplements rather than replaces it.
+
 ## Schema v2 concrete structural test vectors — design only
 
 Use one canonical valid v2 fixture per status branch, then mutate one property per negative case so failures identify the contract being tested. Validate schema instances with `Draft202012Validator(schema, format_checker=FormatChecker())`; run `Draft202012Validator.check_schema(schema)` independently before instance tests.
