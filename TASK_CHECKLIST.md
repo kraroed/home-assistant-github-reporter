@@ -486,3 +486,17 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Do not invoke upload unless the user separately and explicitly authorizes a real report publication.
 - [ ] If upload is later approved, first review the exact report contents and destination; the first live upload is the only evidence of fine-grained token Contents: write scope. No token or report content should be pasted into chat unnecessarily.
 - [x] Reconcile current GitHub state: main head `4c4665aa59e3a6da7bb77cf3b80daee967198406`; PRs #1–#7 merged; exact-head CI run `52443610515` passed all four jobs.
+
+
+## Verified end-to-end Home Assistant upload — 2026-12-29
+- [x] Confirm Marketplace installation and configured private destination from user-reported live HA state.
+- [x] Confirm user-generated schema-v1 report `108cc0dd-5e00-4120-92c1-3100c979bab4`: HA Core 2026.12.3, reporter 0.1.0, only `core_metadata` collected, no omissions.
+- [x] Obtain explicit approval for exactly one real upload; user executed `github_reporter.upload_report`.
+- [x] Confirm upload target `kraroed/home-assistant-reports` / `main` and exact dated report path.
+- [x] Independently fetch the published GitHub file and verify exact blob SHA `ffecfecadcb432561ad5202536309c80a4b7f32c` and content.
+- [x] Independently verify commit `80f64635bf5b990d808f58e31d6579cb74504b53` and its file-addition diff.
+- [x] Record that successful publication validates actual token Contents write access for this destination.
+- [x] Preserve scope limitation: this is an end-to-end pipeline proof, not broad diagnostics; schema v1 still collects only Core metadata.
+- [x] Mark the one-time upload authorization as consumed; require fresh explicit approval before any subsequent upload, retry, test write, or publication.
+- [x] Verify reporter `main` head `b2422260d2e1e144bbcf08ea3f0e48cac7327ba3` and exact-head CI run [52444121666](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52444121666): all four jobs passed (HA validation, Core 2026.11.0 tests, Core 2026.12.4 tests, HACS).
+- [ ] Expand report sources only through separately designed, privacy-reviewed, schema-versioned work; do not infer broader collection from this milestone.
