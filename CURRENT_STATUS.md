@@ -3,11 +3,11 @@
 ## Repository and CI
 
 - Repository: public, default branch `main`.
-- Latest refreshed `main` head before this status update: `5a116e25cbaf35b561e1c8529bd0fa840c108a27`.
+- Latest refreshed `main` head before this status update: `981d58fbd6ddac505d1cc4850576c06c432983e1`.
 - Exact-head CI run [52448440013](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448440013) passed all four jobs on `2bc110e098959d7537ebc36f7eae5655bbd44d81`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
 - Exact-head push CI run [52448653610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448653610) passed all four jobs on the immediately preceding documentation head `34b24d3f859f5c1ab699e42dab557b911a57190b`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
 - Exact-head push CI run [52448870674](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448870674) completed successfully on `dfe3d63d3b7a61b9e2bcee85694f91ca06db4e1d`; all four jobs passed: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4.
-- Exact-head push CI run [52448974145](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448974145) completed successfully on `5a116e25cbaf35b561e1c8529bd0fa840c108a27`; all four jobs passed. The follow-up checklist-only commit `ec3aae246a8df58a446a5f8b233a73ab2ac89536` records both completed runs; its own exact-head CI must be checked separately.
+- Exact-head push CI run [52448974145](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448974145) completed successfully on `5a116e25cbaf35b561e1c8529bd0fa840c108a27`; all four jobs passed. The follow-up checklist-only commit `ec3aae246a8df58a446a5f8b233a73ab2ac89536` records both completed runs. Subsequent documentation-only commits clarified the v1 test status and recorded that consistency review. Exact-head run [52449172283](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449172283) for intermediate status commit `95453e09a1da8ba3ad24cbb8b124505654020615` was queued at the latest check; the later docs commits `309b05f49c87f122dc822240e9514f38d617c761` and `981d58fbd6ddac505d1cc4850576c06c432983e1` still require their own exact-head CI checks.
 - Earlier exact-head run [52448394364](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448394364) passed all four jobs on `99df24c4922c54a2750a6e2724cfafa1395e7ba9`.
 
 
