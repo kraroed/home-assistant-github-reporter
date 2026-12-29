@@ -7,6 +7,7 @@
 - [x] Specify strict per-report opt-in default false, conditional payload/omission rules, arithmetic invariant, aggregate-only collection, and fail-closed behavior.
 - [x] Parse proposed v2 schema JSON; this does not establish JSON Schema meta-validation or instance behavior because the current test suite does not load it.
 - [ ] Add Draft 2020-12 meta-validation (`Draft202012Validator.check_schema`) and positive/negative instance tests with `FormatChecker` for v2.
+- [ ] Ensure JSON Schema date-time format validation is actually installed and active (test dependency extra or explicit RFC 3339 validator); prove impossible calendar dates are rejected rather than silently skipping optional format checks.
 - [ ] Define and test schema/runtime numeric parity for schema version, entity counts, and omission count (including integral floats accepted structurally but rejected at runtime), strict boolean rejection, count arithmetic, and omission reason/status consistency.
 - [ ] Benchmark 20,000-state cap on both supported HA Core versions; retain provisional status until measured.
 - [ ] Follow the reproducible benchmark protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`: same runner/Python where possible, real state-machine fixtures, separate preflight/enumeration/aggregation timings, at least ten measured repetitions after warm-up, and recorded environment/raw results.
