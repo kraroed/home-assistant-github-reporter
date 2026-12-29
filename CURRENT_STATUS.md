@@ -26,6 +26,8 @@
 - The proposed source is per-report opt-in, default false, and exposes only four aggregate counts. No entity identifiers, names, domains, attributes, or individual state values may be read or emitted.
 - Proposed 20,000-state cap remains provisional pending benchmark evidence on HA Core 2026.11.0 and 2026.12.4.
 - Structural review now explicitly distinguishes schema-level integral-number acceptance from stricter runtime integer validation, including omission `count`.
+
+- The latest schema review added concrete positive/negative v2 instance vectors in `docs/TESTING.md` and a reproducible benchmark protocol in `docs/REPORT_SCHEMA_V2_DESIGN.md`. Structural schema validation, runtime arithmetic/failure-cause validation, and performance benchmarking remain unexecuted gates.
 - Required before implementation: Draft 2020-12 schema meta-validation; positive/negative schema-instance tests with `FormatChecker`; runtime parity tests for numeric edge cases, arithmetic, and omission reason/status; benchmark; explicit design sign-off.
 
 ## Approval and safety boundaries
