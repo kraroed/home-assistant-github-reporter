@@ -1,7 +1,13 @@
 name: Entity health benchmark
 
 on:
-  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'custom_components/github_reporter/entity_health.py'
+      - 'custom_components/github_reporter/report_v2.py'
+      - 'custom_components/github_reporter/report_builder_v2.py'
+      - 'tests/test_entity_health_benchmark.py'
+      - '.github/workflows/entity-health-benchmark.yml'
 
 permissions:
   contents: read

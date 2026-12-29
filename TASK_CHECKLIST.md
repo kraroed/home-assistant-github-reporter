@@ -142,6 +142,6 @@
 - [x] Measure 0, 1,000, 10,000, and 20,000 real StateMachine states after two warm-ups, with ten raw repetitions per size.
 - [x] Record preflight, enumeration, aggregation, end-to-end median/maximum, peak additional memory, runner/Python/Core/commit metadata.
 - [x] Add 20,001 over-cap correctness test proving async_all is not called.
-- [x] Keep the benchmark out of ordinary CI; manual workflow only.
-- [ ] Run the manual workflow and retrieve both artifacts.
+- [x] Keep the benchmark out of the standard test job; run it in its own PR path-filtered workflow.
+- [ ] Retrieve both artifacts from the dedicated benchmark workflow triggered by relevant PR changes.
 - [ ] Review results and decide whether the provisional 20,000 cap is acceptable; synchronize schema and documentation if it changes.

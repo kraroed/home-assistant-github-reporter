@@ -92,4 +92,4 @@ The v2 builder, typed collector, per-report opt-in, and fixed v1/v2 upload routi
 
 
 ## Two-Core benchmark harness — ready for manual execution
-A dedicated `workflow_dispatch` workflow now benchmarks the real Home Assistant StateMachine on both supported Core pins. It records raw timing repetitions and memory artifacts without fixed performance thresholds, and verifies the 20,001 no-enumeration path. Ordinary CI skips this benchmark. The workflow has not yet been run; cap finalization remains blocked on artifact review.
+A dedicated path-filtered pull-request workflow now benchmarks the real Home Assistant StateMachine on both supported Core pins. It records raw timing repetitions and memory artifacts without fixed performance thresholds, and verifies the 20,001 no-enumeration path. Ordinary CI skips this benchmark. The workflow must complete and its artifacts be reviewed before cap finalization.

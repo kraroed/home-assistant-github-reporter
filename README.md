@@ -54,4 +54,4 @@ No report upload occurs automatically on startup or during report generation. Do
 
 
 ### Reproducible v2 collection benchmark
-A separate manual GitHub Actions workflow benchmarks the real Home Assistant StateMachine at 0, 1,000, 10,000, and 20,000 states on both supported Core versions. It records raw timings and memory as artifacts and checks that 20,001 states are rejected without enumeration. It does not run as part of ordinary CI. Use GitHub Actions → **Entity health benchmark** → **Run workflow** to produce the two benchmark artifacts. Until those artifacts are reviewed, the 20,000 cap remains provisional.
+A separate path-filtered GitHub Actions workflow benchmarks the real Home Assistant StateMachine at 0, 1,000, 10,000, and 20,000 states on both supported Core versions. It records raw timings and memory as artifacts and checks that 20,001 states are rejected without enumeration. It runs as a separate workflow when the collector, builder, benchmark harness, or benchmark workflow changes in a pull request; it is not part of the ordinary Python test job. Until those artifacts are reviewed, the 20,000 cap remains provisional.
