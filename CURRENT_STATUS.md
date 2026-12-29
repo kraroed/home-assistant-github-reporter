@@ -53,3 +53,11 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Documentation checkpoint `a83cc2442081a1523a4660bd0edac1cee1a41335` completed exact-head CI run [52449482124](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449482124) successfully; Home Assistant validation, HACS validation, and Python tests on HA Core 2026.11.0 and 2026.12.4 all passed.
 - [x] The subsequent typed-outcome documentation checkpoint `449d6cef88a6731883f795bacda307395adba1e1` completed exact-head CI run [52449548900](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449548900) successfully.
 - [ ] The successful CI runs validate existing v1 code and repository checks only; they do not load or behaviorally test the proposed v2 schema artifact. V2 structural/runtime tests and benchmarks remain outstanding.
+
+
+## CI and dependency audit checkpoint — 2026-12-29
+
+- [x] The earlier documentation-only checkpoint `502b7b7a9c255c87285d2ec0457824dcd91ab298` completed exact-head run [52449769456](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449769456) successfully; all four jobs passed.
+- [ ] Latest main checkpoint `06e132455f322074f1382faaa50034526aeaefc7` run [52449773429](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449773429) is still in progress. Home Assistant validation, HACS validation, and HA Core 2026.12.4 tests passed; HA Core 2026.11.0 tests remain in progress.
+- [x] Rechecked `requirements_test.txt` on main: it still contains only `jsonschema>=4.23,<5`. The optional RFC 3339 format-validator dependency is not installed yet. This remains an unimplemented pre-implementation test-environment gate, not a passed validation.
+- [x] Reviewed the proposed v2 schema conditionals against the documented disabled/collected/failed matrix. Structural rules cover the required ordered two-record coverage, closed objects, and payload presence/absence; arithmetic and typed failure-reason matching remain runtime-only requirements as documented. No executable schema validation was performed.
