@@ -3,10 +3,11 @@
 ## Repository and CI
 
 - Repository: public, default branch `main`.
-- Latest refreshed `main` head at this checkpoint: `dfe3d63d3b7a61b9e2bcee85694f91ca06db4e1d`.
+- Latest refreshed `main` head before this status update: `5a116e25cbaf35b561e1c8529bd0fa840c108a27`.
 - Exact-head CI run [52448440013](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448440013) passed all four jobs on `2bc110e098959d7537ebc36f7eae5655bbd44d81`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
 - Exact-head push CI run [52448653610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448653610) passed all four jobs on the immediately preceding documentation head `34b24d3f859f5c1ab699e42dab557b911a57190b`: Home Assistant validation, HACS validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
-- Exact-head push CI run [52448870674](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448870674) is in progress on `dfe3d63d3b7a61b9e2bcee85694f91ca06db4e1d`. HACS validation passed; Home Assistant validation and both Python test legs were still in progress at the latest job inspection. Do not claim exact-head CI success until all four jobs conclude successfully.
+- Exact-head push CI run [52448870674](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448870674) completed successfully on `dfe3d63d3b7a61b9e2bcee85694f91ca06db4e1d`; all four jobs passed: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4.
+- Exact-head push CI run [52448974145](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448974145) completed successfully on `5a116e25cbaf35b561e1c8529bd0fa840c108a27`; all four jobs passed. The follow-up checklist-only commit `ec3aae246a8df58a446a5f8b233a73ab2ac89536` records both completed runs; its own exact-head CI must be checked separately.
 - Earlier exact-head run [52448394364](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52448394364) passed all four jobs on `99df24c4922c54a2750a6e2724cfafa1395e7ba9`.
 
 
