@@ -45,3 +45,8 @@ Before a source becomes supported, document:
 
 ## Exclusions
 No full HA state dump, full config/YAML, secrets, arbitrary files, raw Recorder database/history, full logs, unrestricted entity attributes, trace payloads, or credentials.
+
+
+## Schema v2 decision — 2026-12-29
+
+`entity_health_summary` remains **Specified / proposed only**, not implemented or live-confirmed. The reviewed contract is [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2_DESIGN.md); the structural schema proposal is [`schemas/report-v2.schema.json`](schemas/report-v2.schema.json). All new reports are proposed to use schema v2, with the entity-health source disabled by default on each invocation. V1 validation and `/v1/` upload compatibility must remain intact. The 20,000-state limit is provisional pending benchmarks on both supported Core versions. No other candidate source is promoted by this decision.
