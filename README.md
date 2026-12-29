@@ -56,6 +56,7 @@ Read the project handbook before contributing:
 - [Roadmap](ROADMAP.md)
 - [Development workflow](DEVELOPMENT_WORKFLOW.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Architecture decisions](docs/DECISIONS.md)
 - [Security and privacy](docs/SECURITY_AND_PRIVACY.md)
 - [Data source catalog](docs/DATA_SOURCES.md)
 - [Testing strategy](docs/TESTING.md)

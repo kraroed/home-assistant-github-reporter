@@ -1,0 +1,64 @@
+# Architecture decision records
+
+This file records decisions and their status. Revisit a decision only with new evidence and update the rationale and affected docs.
+
+## ADR-001 — Home Assistant-only product boundary
+**Status:** Accepted.
+
+The reporter collects and publishes Home Assistant diagnostic and operational information only. It is not a generic reporting framework. Multiple repositories/profiles are destinations for Home Assistant reports, not for unrelated software projects. RustGIS and non-Home-Assistant projects are out of scope.
+
+## ADR-002 — One config entry per GitHub repository destination
+**Status:** Accepted for the first implementation; review if Home Assistant subentry support materially improves usability.
+
+Each config entry represents one destination repository and its scoped credential. This allows users to add multiple destinations through the normal integration UI without implementing repeatable config subentries in the initial release.
+
+**Consequence:** credentials may be repeated when the same token is deliberately used for multiple destinations. Prefer a token restricted to the one destination repository.
+
+## ADR-003 — Fine-grained personal access token for the first release
+**Status:** Accepted provisionally.
+
+Use a fine-grained GitHub personal access token scoped to the selected repository and Contents: write. The GitHub Contents API create/update endpoint documents Contents repository permission: write for fine-grained tokens. Do not request Workflows permission or any issue, pull-request, administration, or release permissions.
+
+**Rationale:** a user-owned HA installation and one-repository write path do not initially justify the operational complexity of registering and maintaining a GitHub App. Revisit GitHub App auth if broader distribution, token lifecycle, or multi-user administration makes it materially better.
+
+**Consequence:** document token creation, repository selection, expiry, rotation, and revocation. Never ask users to paste tokens into chat or reports.
+
+## ADR-004 — Credentials in config-entry data; preferences in options
+**Status:** Accepted.
+
+Store required credentials in config-entry `data`. Store optional source selection, report path, branch, format, and schedule in `options`. Implement reauthentication for invalid/expired credentials and reload behavior appropriate to options changes.
+
+**Rationale:** this follows current Home Assistant config-entry and options-flow guidance.
+
+## ADR-005 — Manual report upload before automation
+**Status:** Accepted for the first vertical slice.
+
+The first working report pipeline is manually triggered. Configuring a destination, enabling the integration, HA startup, and HA restart must not upload diagnostic content. Scheduling and event-triggered uploads are later phases, each opt-in.
+
+**Rationale:** prove collection, privacy, destination validation, and upload behavior under user supervision before adding autonomous delivery.
+
+## ADR-006 — Separate local diagnostics redaction and outbound report pipeline
+**Status:** Accepted.
+
+Use Home Assistant's diagnostics redaction helper for the integration's own downloadable diagnostics. Independently enforce a source/field allowlist, schema validation, redaction, and payload bounds for reports uploaded to GitHub. Neither path may expose the credential.
+
+**Rationale:** the built-in diagnostics export and the product's outbound report are distinct data flows with different threat surfaces.
+
+## ADR-007 — Minimal first report
+**Status:** Accepted as the first vertical-slice target.
+
+Start with Core version, reporter version, report timestamp, and source coverage/omissions. Add Supervisor, OS, integrations, entities, automations, devices, backups, and recorder only after their stable supported interfaces and privacy contracts are documented and tested.
+
+**Rationale:** prove the full pipeline with low-sensitivity metadata before expanding the collection surface.
+
+## ADR-008 — Private repository destination for the initial validation
+**Status:** Accepted for development validation; public-destination product support remains undecided.
+
+All first live uploads must target a private test repository. Do not add public-destination support until disclosure, config UX, and irreversible-publication risks are explicitly reviewed.
+
+## Official references
+- [Home Assistant config entries](https://developers.home-assistant.io/docs/core/integration/config_entries/)
+- [Home Assistant options flow](https://developers.home-assistant.io/docs/core/integration/options_flow/)
+- [Home Assistant diagnostics](https://developers.home-assistant.io/docs/core/integration/diagnostics/)
+- [GitHub Contents API](https://docs.github.com/en/rest/repos/contents)
+- [GitHub fine-grained personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
