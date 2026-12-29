@@ -1,3 +1,16 @@
+## Public HACS validation follow-up — 2026-12-28
+- [x] Verify repository visibility is public.
+- [x] Recheck PRs #1–#7: all open, draft, and unmerged.
+- [x] Run HACS validation in public context on PR #7 head `3f9076a1e7ce04d5e1a25ceea43cc7e77436a61e` (run `52422499882`).
+- [x] Confirm Home Assistant validation and Python test legs (Core 2026.11.0 and 2026.12.4) passed on that run.
+- [ ] Resolve HACS failure: set a repository description.
+- [ ] Resolve HACS failure: configure valid repository topics.
+- [ ] Resolve HACS failure: make GitHub recognize the existing MIT `LICENSE` file (`license` API metadata currently null).
+- [ ] Resolve HACS failure: add reviewed local brand assets at `custom_components/github_reporter/brand/icon.png` (and high-DPI `icon@2x.png`).
+- [ ] Consider adding supported Home Assistant integration categories to `manifest.json`; HACS currently warns but does not fail this check.
+- [ ] Re-run HACS and the full test/validation matrix after fixes.
+- [ ] Obtain explicit approval before integrating the PR stack into default `main`; no PR merge is authorized by making the repository public.
+
 ## Public repository follow-up — 2026-12-28
 - [x] Verify GitHub repository visibility is public.
 - [x] Recheck PRs #1–#7: all remain open, draft, and unmerged.
