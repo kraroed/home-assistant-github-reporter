@@ -382,3 +382,10 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [ ] Obtain explicit approval before changing repository description/topics, visibility, or default-branch content.
 - [ ] Do not request mobile Actions-editor validation until Marketplace installation is available.
 - [ ] Keep PRs #1–#7 open, draft, and unmerged; no HA installation or real GitHub upload without separate approval.
+
+
+## Post-CI documentation reconciliation — 2026-12-28
+- [x] Record exact-head CI run `52412006324` passed on validated head `3ffbf53442f3f7bc868b24f74120a564f9a04dda`: HA validation and both supported Core test legs passed; HACS skipped because private.
+- [x] Reconcile README, CURRENT_STATUS, and TASK_CHECKLIST with that result and Marketplace blockers.
+- [x] Verify PR #7 remains open, draft, and unmerged; verify PRs #1–#7 remain open, draft, and unmerged.
+- [ ] Obtain a workflow run for current documentation-only PR #7 head `c5a914b165661f48cd6fbd17ab0f6ed57e615a30` before describing that exact head as CI-passed.
