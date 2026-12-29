@@ -161,7 +161,7 @@ async def test_entity_health_benchmark(hass, monkeypatch: pytest.MonkeyPatch) ->
         },
         "timing_thresholds_enforced": False,
     }
-    version = os.environ.get("HA_CORE_VERSION", "unknown").replace(".", "_")
+    version = os.environ.get("HA_CORE_VERSION", "unknown")
     Path(f"benchmark-results-{version}.json").write_text(
         json.dumps(result, indent=2) + "\n",
         encoding="utf-8",
