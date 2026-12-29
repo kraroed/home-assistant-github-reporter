@@ -58,3 +58,9 @@
 - [ ] Latest main run [52449773429](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449773429) remains in progress; HA Core 2026.11.0 test job is the only unfinished job at the latest check.
 - [x] Confirmed `requirements_test.txt` still lacks the optional RFC 3339 date-time format-validator dependency; add it only after design sign-off/implementation gate.
 - [x] Manually reviewed the schema's conditional payload branches; runtime arithmetic and typed failure-cause validation remain separate required tests. No executable schema tests were run.
+
+
+## Latest validation review — 2026-12-29
+- [x] Documented preferred test-only dependency `jsonschema[format]>=4.23,<5`, active `date-time` checker assertion, and impossible-calendar-date negative control in `docs/TESTING.md`.
+- [ ] Exact-head run [52449942570](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52449942570) on `20de92c39d8a0a2379ed9b6ccc9a303dfbdf2473` had both HA validation jobs passed; Python test jobs for 2026.11.0 and 2026.12.4 were still running at latest check.
+- [ ] Verify exact-head CI for the subsequent documentation commit; v2 schema/runtime tests and benchmarks remain unperformed.
