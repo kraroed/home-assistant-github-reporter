@@ -1,4 +1,4 @@
-## Schema v2 design baseline — 2026-12-29
+## Schema v2 design baseline — 2026-12-29 (refreshed after exact-head CI)
 - [x] Refresh live `main` head `f1950da76c4594c7cc05e88c6a55a72046c85a50`.
 - [x] Exact-head CI run [52447147709](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52447147709) passed all four jobs: HACS, Home Assistant validation, HA Core 2026.11.0 tests, and HA Core 2026.12.4 tests.
 - [x] Consolidate normative design in `docs/REPORT_SCHEMA_V2_DESIGN.md` and add proposed structural artifact `docs/schemas/report-v2.schema.json`.
@@ -6,7 +6,8 @@
 - [x] Specify exact `(schema_id, schema_version)` dispatch and preserve v1 validation/serialization and `/v1/` upload paths.
 - [x] Specify strict per-report opt-in default false, conditional payload/omission rules, arithmetic invariant, aggregate-only collection, and fail-closed behavior.
 - [x] Parse proposed v2 schema JSON; this does not establish JSON Schema meta-validation or instance behavior because the current test suite does not load it.
-- [ ] Add Draft 2020-12 meta-validation and comprehensive valid/invalid v2 schema-instance tests.
+- [ ] Add Draft 2020-12 meta-validation (`Draft202012Validator.check_schema`) and positive/negative instance tests with `FormatChecker` for v2.
+- [ ] Define and test schema/runtime numeric parity, including integral-float behavior, strict boolean rejection, count arithmetic, and omission reason/status consistency.
 - [ ] Benchmark 20,000-state cap on both supported HA Core versions; retain provisional status until measured.
 - [ ] Review/sign off the consolidated design before implementation.
 - [ ] Implement v2 validator/serializer dispatch and maintain byte/behavior-compatible v1 regression tests.
