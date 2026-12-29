@@ -190,3 +190,15 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [ ] Obtain explicit user approval before creating the `v0.2.0` tag and GitHub release.
 - [ ] After publication, independently verify the release/tag and then verify HACS/Marketplace availability. Do not conflate publication with Marketplace availability or installed version.
 - [ ] User-side local schema-v2 collection test remains pending; no Home Assistant restart/configuration change or further report upload is authorized.
+
+## Live Home Assistant schema-v2 generation acceptance — 2026-12-29
+
+- [x] User confirmed Home Assistant integration version `0.2.0` is installed.
+- [x] User ran `github_reporter.generate_report` with `include_entity_health_summary: true` on Home Assistant Core `2026.12.4`.
+- [x] The returned report identified schema v2 exactly: `urn:github:kraroed:home-assistant-github-reporter:report:2` and `schema_version: 2`; reporter integration version was `0.2.0`.
+- [x] Coverage contained exactly two records in the required order: `core_metadata: collected` followed by `entity_health_summary: collected`.
+- [x] The collected summary contained exactly the four required aggregate count fields. All were nonnegative integers, the arithmetic invariant held (unavailable + unknown + other = total), and all values were within the benchmark-validated 20,000-state cap.
+- [x] `omissions` was empty. No per-entity identifiers, names, or attributes appeared in the returned report.
+- [x] This is live user-side evidence for the v2 **collected** generation path only. It is separate from automated tests, exact-head CI, and the two-Core benchmark. It does not independently re-test the disabled/failure branches or upload path.
+- [x] No report upload or private-repository write was performed. The previous one-time upload authorization remains consumed; another upload requires fresh explicit approval.
+- Public documentation intentionally omits the report ID, generation timestamp, and actual Home Assistant aggregate values.
