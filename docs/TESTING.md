@@ -130,7 +130,8 @@ The official package's stable release history begins at 2026.11.0; no stable `py
 The current test dependency file installs `jsonschema` without its optional format extras. Constructing `FormatChecker()` is not sufficient evidence that every format implementation is active: optional validators may be unavailable and some format checks may then be skipped. In particular, the schema's timestamp regex checks the UTC-Z shape but cannot reject impossible calendar dates by itself.
 
 Before v2 schema-instance tests are accepted:
-- Add the required date-time format implementation as an explicit test dependency (for example, the supported `jsonschema[format]` extra or a direct pinned `rfc3339-validator` dependency); keep runtime dependencies unchanged.
+- Preferred test-only dependency declaration: `jsonschema[format]>=4.23,<5` in `requirements_test.txt`. This selects the format-validator extra while preserving the existing jsonschema version range; do not add it to runtime requirements. If the supported CI environment cannot install that extra, use an explicitly pinned `rfc3339-validator` dependency instead and document the reason.
+- At test startup, assert that the active `FormatChecker` has a registered `date-time` checker; fail setup if it is unavailable rather than silently skipping the format.
 - Add a test proving the selected `FormatChecker` rejects an impossible calendar date whose text otherwise matches the schema timestamp pattern (for example, month 99 or an impossible day).
 - Add a valid UTC timestamp positive control and invalid timestamp negatives for missing timezone, non-UTC offset, and invalid calendar date.
 - Treat missing optional format implementations as a test setup failure rather than silently accepting skipped format checks.
