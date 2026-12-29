@@ -269,3 +269,12 @@ Together with the previously recorded live collected-path check, this establishe
 ## Exact-head CI reconciliation — 2026-12-29
 
 Exact-head run [52567764112](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52567764112) completed successfully on commit `5d6ab0fc08b2f8d385dae24088fc1b4062703bcc`. All four required jobs passed: HACS validation, Home Assistant validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4. The ordinary CI benchmark matrix was skipped as expected; the separate two-Core benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both benchmark jobs. The documentation update recording this evidence requires its own exact-head CI run.
+
+
+## Live Home Assistant schema-v2 manual upload acceptance — 2026-12-29
+
+After the live disabled-path generation check, the user explicitly authorized one manual upload of that reviewed v2 report using `github_reporter.upload_report`. The action returned a destination, versioned report path, content SHA, and commit SHA. The exact file was independently retrieved from the private destination repository; its blob SHA matched the action result. The commit was independently retrieved and its diff confirmed creation of the expected v2 report path on `main`.
+
+The stored JSON matched the reviewed report: schema v2, integration version `0.2.0`, `core_metadata: collected`, `entity_health_summary: disabled`, no entity-health payload, and empty omissions. This completes live user-side acceptance of the v2 disabled generation branch and one manual v2 upload. Together with the earlier live collected-path generation test, both generation branches and the v2 manual upload path have now been exercised. This does not constitute live testing of controlled-failure generation branches; those remain covered by automated tests. The one-time upload authorization is consumed; any additional upload requires fresh explicit approval.
+
+Private report identifiers, timestamps, content hashes, commit hashes, and report payload values are intentionally excluded from this public documentation.
