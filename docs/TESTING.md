@@ -182,3 +182,17 @@ The normative design baseline is [`REPORT_SCHEMA_V2_DESIGN.md`](REPORT_SCHEMA_V2
 - Benchmark and cap acceptance: measure at 20,000 and test 20,001 under HA Core 2026.11.0 and 2026.12.4; do not use brittle wall-clock assertions.
 - Upload: fixed validated version map, v2 `/v2/`, v1 `/v1/`, create-only behavior unchanged, and all invalid/unknown versions make zero network requests.
 - Run full tests on both Core versions plus hassfest and HACS; verify exact commit/run. User-side live collection and any real upload require separate approval.
+
+
+## Schema v2 structural validation — implementation started
+
+The consolidated v2 design has explicit user approval. Implementation is proceeding on the focused branch feature/schema-v2-validation.
+
+The first implementation slice adds:
+- A test-only jsonschema[format]>=4.23,<5 dependency so the RFC 3339 date-time format checker is actually installed.
+- Draft 2020-12 meta-schema validation for docs/schemas/report-v2.schema.json.
+- Structural positive/negative instance vectors for disabled, collected, and failed coverage states; exact coverage order; closed objects; conditional payload/omission rules; count bounds/types; and timestamp validation.
+- A negative control for the impossible calendar date 2026-02-30T20:00:00Z and checks for the active date-time checker.
+- Explicit tests that document JSON Schema's integral-float acceptance for schema_version, entity counts, and omission count. The stricter runtime rejection of floats for counts remains a separate upcoming validator test gate.
+
+These tests validate the structural schema artifact only. They do not implement v2 report generation, runtime validation, collection, or upload. The provisional 20,000-state cap remains unbenchmarked.

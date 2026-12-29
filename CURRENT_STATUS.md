@@ -105,3 +105,12 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Confirmed the documented intentional schema/runtime distinction: JSON Schema `integer` and numeric `const` can accept integral numeric representations such as `2.0`/`1.0`, while runtime validation must reject floats for entity counts and omission count; schema version retains v1-compatible integral-number behavior.
 - [x] Confirmed `generated_at` is constrained to UTC `Z` syntax by pattern and relies on an installed date-time format checker for actual calendar/time validation. The test-only dependency remains documented but uninstalled; `requirements_test.txt` remains unchanged.
 - [ ] V2 schema meta-validation, positive/negative instance tests, runtime validator/collector tests, and benchmark runs remain outstanding. The 20,000-state cap is provisional. No implementation is authorized until explicit design sign-off.
+
+
+## Schema v2 implementation authorization — 2026-12-29
+
+- [x] User explicitly approved the consolidated schema-v2 design. This clears the design sign-off gate for implementation.
+- [x] Created focused branch feature/schema-v2-validation from d4b27aa64311f131bff416721627281b6ac2aa74.
+- [ ] First implementation slice: test-only JSON Schema format dependency, Draft 2020-12 meta-validation, and positive/negative structural instance tests.
+- [ ] Runtime v2 validator/serializer dispatch, report construction, opt-in service, collector, upload version routing, and benchmark remain future gates.
+- No Home Assistant runtime changes/restart or report upload is authorized by design approval. No PR merge or release is authorized.

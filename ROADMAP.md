@@ -72,3 +72,7 @@ The typed Core metadata report builder and its narrow Home Assistant metadata ad
 
 ## Test framework migration and compatibility gate — 2026-12-28
 The legacy community pytest package has been replaced with Home Assistant's official version-matched `pytest-homeassistant`. Exact-head run `52388503976` on PR #5 head `8af0c855e35428ef0578d2bb679b35e7477b612d` passed both Core 2026.11.0 and 2026.12.4 Python test legs and Home Assistant validation. The workflow matches `habluetooth` to each Core release's manifest pin (7.1.2 and 7.2.1 respectively). HACS was skipped because the repository is private. Next: reconcile all living docs and PR metadata, verify the service API/lifecycle contracts, then implement the explicitly invoked local-only report action in a separate draft PR. No upload or live HA changes are included.
+
+
+## Schema v2 implementation — approval received 2026-12-29
+The user approved the consolidated schema-v2 design. Implementation is authorized on feature/schema-v2-validation, branched from d4b27aa64311f131bff416721627281b6ac2aa74. Begin with executable Draft 2020-12 schema meta-validation and positive/negative structural vectors using the installed date-time format checker. Subsequent gates remain runtime dispatch/validation, aggregate collector, explicit per-report opt-in service, upload version routing, v1 regression, and benchmark of the provisional 20,000-state cap on both supported Core versions. Approval does not authorize HA runtime changes/restart, real report uploads, PR merge, or release.

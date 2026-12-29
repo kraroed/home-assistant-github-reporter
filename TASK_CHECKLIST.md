@@ -92,3 +92,12 @@
 - [x] Manual v2 schema/design matrix review completed; no executable JSON Schema meta-validation or instance tests were performed.
 - [x] Explicitly documented schema/runtime numeric distinction and UTC timestamp format-checker requirement; test dependency is not installed and `requirements_test.txt` is unchanged.
 - [ ] V2 schema/runtime tests, collector tests, and two-Core benchmark remain outstanding; 20,000 cap provisional; implementation blocked on explicit design sign-off.
+
+
+## Schema v2 implementation authorization — 2026-12-29
+- [x] User approved the consolidated v2 design; implementation may proceed.
+- [x] Created branch feature/schema-v2-validation from approved docs head d4b27aa64311f131bff416721627281b6ac2aa74.
+- [ ] Add test-only jsonschema[format]>=4.23,<5 and executable Draft 2020-12 schema meta-validation.
+- [ ] Add v2 structural positive/negative instance tests and prove the active RFC 3339 date-time checker rejects impossible dates.
+- [ ] Keep runtime implementation, service/collector changes, upload version routing, and two-Core benchmark as separate subsequent acceptance gates.
+- [ ] Preserve v1 behavior and compatibility; no HA runtime changes, uploads, merges, or releases without separate approval.
