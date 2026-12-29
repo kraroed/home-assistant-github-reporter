@@ -244,3 +244,9 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [x] Controlled-failure generation/upload behavior remains covered by automated tests; no live failure was induced.
 - [x] The one-time authorization for this collected-path upload is consumed. Any further upload, retry, or private-repository write requires fresh explicit approval.
 - Private report identifiers, timestamps, content hashes, commit hashes, and aggregate values are intentionally excluded from this public status document.
+
+## Exact-head CI for collected-path upload documentation — 2026-12-29
+
+- [x] Exact-head push CI run [52617988246](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52617988246) completed successfully on documentation commit `5759445494797d55c45c417f3f34d1dc8c423eb4`.
+- [x] All four required jobs passed: HACS validation, Home Assistant validation, Python tests on HA Core 2026.11.0, and Python tests on HA Core 2026.12.4.
+- [x] The ordinary CI entity-health benchmark job was skipped as expected; separate two-Core benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both benchmark jobs.
