@@ -1,0 +1,45 @@
+name: Entity health benchmark
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Entity health benchmark (HA ${{ matrix.ha-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ha-version: "2026.11.0"
+            habluetooth-version: "7.1.2"
+          - ha-version: "2026.12.4"
+            habluetooth-version: "7.2.1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements_test.txt
+      - name: Install benchmark dependencies
+        run: |
+          python -m pip install "pytest-homeassistant==${{ matrix.ha-version }}"
+          python -m pip install "habluetooth==${{ matrix.habluetooth-version }}"
+          python -m pip install -r requirements_test.txt
+      - name: Run reproducible benchmark
+        env:
+          HA_CORE_VERSION: ${{ matrix.ha-version }}
+        run: pytest -q -s tests/test_entity_health_benchmark.py
+      - name: Upload raw benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: entity-health-benchmark-${{ matrix.ha-version }}
+          path: benchmark-results-${{ matrix.ha-version }}.json
+          if-no-files-found: error
+          retention-days: 30
