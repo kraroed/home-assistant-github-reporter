@@ -114,3 +114,11 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [ ] First implementation slice: test-only JSON Schema format dependency, Draft 2020-12 meta-validation, and positive/negative structural instance tests.
 - [ ] Runtime v2 validator/serializer dispatch, report construction, opt-in service, collector, upload version routing, and benchmark remain future gates.
 - No Home Assistant runtime changes/restart or report upload is authorized by design approval. No PR merge or release is authorized.
+
+## Runtime schema-v2 validator checkpoint
+- [x] Added exact (schema_id, schema_version) dispatch for v1 and v2; unsupported/mismatched pairs fail closed.
+- [x] Kept the v1 validator body intact behind the dispatcher; added a separate v2 runtime validator.
+- [x] V2 runtime enforces exact ordered coverage, closed objects, conditional payload/omission matrix, strict Python integer counts (booleans/floats rejected), 20,000 provisional maximum, arithmetic invariant, and controlled omission shape/reason.
+- [x] Added runtime dispatch, v2 branch, numeric, arithmetic, duplicate-key, and v1 byte-regression tests.
+- [ ] Exact-head CI and actual test outcomes pending. The provisional cap remains unbenchmarked.
+- [ ] Report builder, typed collector, explicit opt-in service, and upload version path dispatch remain future implementation gates.

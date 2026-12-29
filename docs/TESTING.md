@@ -196,3 +196,6 @@ The first implementation slice adds:
 - Explicit tests that document JSON Schema's integral-float acceptance for schema_version, entity counts, and omission count. The stricter runtime rejection of floats for counts remains a separate upcoming validator test gate.
 
 These tests validate the structural schema artifact only. They do not implement v2 report generation, runtime validation, collection, or upload. The provisional 20,000-state cap remains unbenchmarked.
+
+## Runtime schema-v2 validation tests
+The runtime validator now has a separate test module covering exact schema-pair dispatch, disabled/collected/failed status behavior, strict Python integer counts, boolean and integral-float rejection, the provisional 20,000 bound, arithmetic consistency, closed objects, ordered coverage, duplicate JSON keys, and v1 serialization-byte compatibility. These tests do not cover the collector, service option, builder mapping of typed failure results, or v2 upload path; those remain separate gates.

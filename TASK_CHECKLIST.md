@@ -101,3 +101,13 @@
 - [ ] Add v2 structural positive/negative instance tests and prove the active RFC 3339 date-time checker rejects impossible dates.
 - [ ] Keep runtime implementation, service/collector changes, upload version routing, and two-Core benchmark as separate subsequent acceptance gates.
 - [ ] Preserve v1 behavior and compatibility; no HA runtime changes, uploads, merges, or releases without separate approval.
+
+## Runtime schema-v2 validation implementation
+- [x] Exact schema ID/version dispatcher for v1/v2; unknown and mismatched pairs fail closed.
+- [x] Separate runtime v2 validator; v1 validator body retained.
+- [x] Enforce strict integer entity counts, no booleans/floats, max 20,000 provisional, arithmetic consistency, exact coverage ordering, closed objects, and status/omission contract.
+- [x] Add v2 runtime tests and v1 serialization byte-regression test.
+- [ ] Verify exact-head CI on both supported Core versions.
+- [ ] Implement v2 report builder and typed aggregate collector separately.
+- [ ] Implement explicit per-report opt-in service and fixed upload version mapping.
+- [ ] Benchmark cap on both Core versions before finalizing 20,000.
