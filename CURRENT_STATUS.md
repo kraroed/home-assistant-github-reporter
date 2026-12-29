@@ -126,3 +126,12 @@ See [docs/MARKETPLACE_READINESS.md](docs/MARKETPLACE_READINESS.md) for official 
 ## Documentation-only follow-up after exact-head CI — 2026-12-28
 
 The completed run [52412006324](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52412006324) passed on code/documentation head `3ffbf53442f3f7bc868b24f74120a564f9a04dda`. Subsequent README, CURRENT_STATUS, and TASK_CHECKLIST reconciliation commits advanced PR #7 to `c5a914b165661f48cd6fbd17ab0f6ed57e615a30`. The new head contains documentation-only changes; no workflow run is currently associated with it, so do not describe `c5a914b165661f48cd6fbd17ab0f6ed57e615a30` as exact-head CI-passed. The validated implementation remains unchanged. PRs #1–#7 remain open, draft, and unmerged.
+
+
+## Marketplace branding clarification — 2026-12-28
+
+Current Home Assistant guidance (Core 2026.3+) places custom integration icons/logos inside `custom_components/github_reporter/brand/`; a separate Home Assistant Brands repository submission is no longer the normal custom-integration path. The current publishing guide shows this folder as part of the custom integration tree and says Marketplace pre-install imagery is sourced from the latest release of catalog integrations. Minimum practical asset set: transparent/trimmed `icon.png` (256×256) and `icon@2x.png` (512×512); optional logo and dark-mode variants. Do not use Home Assistant's own brand assets. Sources: https://contributors.home-assistant.io/marketplace/guides/integrations/ and https://contributors.home-assistant.io/blog/2026/02/24/brands-proxy-api/.
+
+Suggested GitHub repository description (not applied): **Privacy-first Home Assistant integration for generating and manually publishing schema-validated diagnostic reports to GitHub.**
+
+Suggested topics (not applied): `home-assistant`, `home-assistant-integration`, `home-assistant-custom-component`, `github`, `diagnostics`, `reporting`, `privacy`.
