@@ -220,3 +220,7 @@ Historical design-only and pre-implementation checkboxes below are retained as c
 - [x] Controlled-failure branches remain automated-test evidence only; no live failure was induced.
 - [x] This upload authorization is consumed. Fresh explicit approval is required for any further upload, retry, or private-repository write.
 - [x] Public documentation excludes private report identifiers, timestamps, hashes, and aggregate values.
+
+## Exact-head CI after collected-path upload documentation — 2026-12-29
+- [x] Run [52617988246](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52617988246) passed all four required jobs on exact commit `5759445494797d55c45c417f3f34d1dc8c423eb4`: HACS validation, Home Assistant validation, and Python tests on HA Core 2026.11.0 and 2026.12.4.
+- [x] Ordinary CI benchmark job skipped as expected; separate two-Core benchmark run [52452660412](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52452660412) passed both jobs.
