@@ -85,3 +85,10 @@
 - [x] All four jobs passed on runs [52450085528](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450085528), [52450106610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450106610), [52450145153](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450145153), [52450147695](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450147695), and [52450151801](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450151801).
 - [ ] Runs [52450202441](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450202441) and [52450206305](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450206305) still had their HA Core 2026.11.0 Python test jobs in progress at latest check; other jobs passed.
 - [ ] Keep v2 design-only until explicit sign-off. No dependency or runtime changes, schema validation, v2 tests, or benchmark have occurred.
+
+
+## Final design-only audit checkpoint — 2026-12-29
+- [x] Exact-head run [52450374182](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450374182) passed all four jobs on `b5327df634375c3509163e1a0905413f2f62d5a6`.
+- [x] Manual v2 schema/design matrix review completed; no executable JSON Schema meta-validation or instance tests were performed.
+- [x] Explicitly documented schema/runtime numeric distinction and UTC timestamp format-checker requirement; test dependency is not installed and `requirements_test.txt` is unchanged.
+- [ ] V2 schema/runtime tests, collector tests, and two-Core benchmark remain outstanding; 20,000 cap provisional; implementation blocked on explicit design sign-off.

@@ -96,3 +96,12 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [ ] Run [52450202441](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450202441) on `b8dba26bd9f918b90730ae693a8b7c759707c182`: Home Assistant validation, HACS validation, and HA Core 2026.12.4 tests passed; HA Core 2026.11.0 tests were still in progress at latest check.
 - [ ] V2 remains design-only. `requirements_test.txt` is unchanged; the format-checker dependency is a documented post-sign-off gate. No v2 schema meta-validation, instance/runtime tests, or cap benchmarks have been performed.
 - [ ] The 20,000-state cap remains provisional pending benchmark evidence on both supported Core versions.
+
+
+## Final design-only audit checkpoint — 2026-12-29
+
+- [x] Exact-head run [52450374182](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450374182) completed successfully on `b5327df634375c3509163e1a0905413f2f62d5a6`; all four jobs passed: HA validation, HACS validation, and Python tests on HA Core 2026.11.0 and 2026.12.4.
+- [x] Manual cross-check of the proposed v2 structural schema against the design matrix found the intended closed envelope, fixed two-record coverage order, and conditional payload/omission presence rules. No executable Draft 2020-12 meta-validation or instance test was run; this is a document inspection only.
+- [x] Confirmed the documented intentional schema/runtime distinction: JSON Schema `integer` and numeric `const` can accept integral numeric representations such as `2.0`/`1.0`, while runtime validation must reject floats for entity counts and omission count; schema version retains v1-compatible integral-number behavior.
+- [x] Confirmed `generated_at` is constrained to UTC `Z` syntax by pattern and relies on an installed date-time format checker for actual calendar/time validation. The test-only dependency remains documented but uninstalled; `requirements_test.txt` remains unchanged.
+- [ ] V2 schema meta-validation, positive/negative instance tests, runtime validator/collector tests, and benchmark runs remain outstanding. The 20,000-state cap is provisional. No implementation is authorized until explicit design sign-off.
