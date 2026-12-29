@@ -79,3 +79,9 @@
 - [ ] Latest head `7ed21ade96d204d269944431c518a583d547799c` run [52450151801](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450151801) was queued at latest check.
 - [ ] Keep the 20,000-state cap explicitly provisional until benchmarked on both Core versions; synchronize schema maxima and all references if the final cap changes.
 - [ ] V2 implementation remains blocked on explicit design sign-off.
+
+
+## Exact-head CI reconciliation — 2026-12-29
+- [x] All four jobs passed on runs [52450085528](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450085528), [52450106610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450106610), [52450145153](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450145153), [52450147695](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450147695), and [52450151801](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450151801).
+- [ ] Runs [52450202441](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450202441) and [52450206305](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450206305) still had their HA Core 2026.11.0 Python test jobs in progress at latest check; other jobs passed.
+- [ ] Keep v2 design-only until explicit sign-off. No dependency or runtime changes, schema validation, v2 tests, or benchmark have occurred.

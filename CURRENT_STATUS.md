@@ -87,3 +87,12 @@ The design now explicitly requires a closed collector result (aggregate success,
 - [ ] Latest `main` head `7ed21ade96d204d269944431c518a583d547799c` has queued run [52450151801](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450151801); all four jobs were queued at latest check.
 - [ ] The 20,000-state maximum is provisional in both design and schema artifact until real benchmarks on both supported Core versions are recorded. If changed, synchronize all four schema numeric maxima, source documentation, vectors, and status/checklist together.
 - [ ] V2 remains design-only; no schema meta-validation, executable v2 tests, runtime implementation, or cap benchmark has been performed.
+
+
+## Exact-head CI reconciliation — 2026-12-29
+
+- [x] Runs [52450085528](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450085528), [52450106610](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450106610), [52450145153](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450145153), [52450147695](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450147695), and [52450151801](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450151801) all completed with all four jobs passing.
+- [ ] Run [52450206305](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450206305) on `6862597638aceb1f4395b01fcc420c530f472a95`: Home Assistant validation, HACS validation, and HA Core 2026.12.4 tests passed; HA Core 2026.11.0 tests were still in progress at latest check.
+- [ ] Run [52450202441](https://github.com/kraroed/home-assistant-github-reporter/actions/runs/52450202441) on `b8dba26bd9f918b90730ae693a8b7c759707c182`: Home Assistant validation, HACS validation, and HA Core 2026.12.4 tests passed; HA Core 2026.11.0 tests were still in progress at latest check.
+- [ ] V2 remains design-only. `requirements_test.txt` is unchanged; the format-checker dependency is a documented post-sign-off gate. No v2 schema meta-validation, instance/runtime tests, or cap benchmarks have been performed.
+- [ ] The 20,000-state cap remains provisional pending benchmark evidence on both supported Core versions.
