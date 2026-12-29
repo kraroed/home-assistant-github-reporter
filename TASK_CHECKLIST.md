@@ -476,3 +476,13 @@ Update this checklist in the same work cycle as implementation, tests, CI, and l
 - [x] Reconcile `docs/MARKETPLACE_READINESS.md` and `CURRENT_STATUS.md` with the fresh result.
 - [ ] Obtain explicit approval for any default-branch/stack integration needed to make GitHub recognize the license and enable Marketplace installation.
 - [ ] Obtain a successful exact-head workflow run for the latest documentation head; the code test legs and Home Assistant validation passed on the preceding head `72e58a304603fd64bdc94d25be1374cb34a3b6f4`, run 52423479153, but HACS failed on license recognition.
+
+
+## User-confirmed Home Assistant runtime validation — 2026-12-29
+- [x] User confirmed Marketplace installation and successful integration configuration.
+- [x] User confirmed destination options: private repository `kraroed/home-assistant-reports`, branch `main`, report directory `home-assistant-reports`.
+- [x] User successfully invoked `github_reporter.generate_report`; HA Core 2026.12.3, integration 0.1.0, schema v1, `core_metadata` collected, no omissions.
+- [x] User confirmed `github_reporter.upload_report` appears in the mobile Actions editor with destination config-entry selector and JSON report input.
+- [ ] Do not invoke upload unless the user separately and explicitly authorizes a real report publication.
+- [ ] If upload is later approved, first review the exact report contents and destination; the first live upload is the only evidence of fine-grained token Contents: write scope. No token or report content should be pasted into chat unnecessarily.
+- [x] Reconcile current GitHub state: main head `4c4665aa59e3a6da7bb77cf3b80daee967198406`; PRs #1–#7 merged; exact-head CI run `52443610515` passed all four jobs.
